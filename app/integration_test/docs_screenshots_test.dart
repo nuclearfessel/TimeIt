@@ -11,6 +11,12 @@ import 'package:timeit/services/settings_store.dart';
 import 'package:timeit/services/timer_store.dart';
 import 'package:timeit/theme/app_theme.dart';
 
+/// Matches historical docs/README screenshot pixel sizes.
+const _portraitPx = Size(1272, 2772);
+const _landscapePx = Size(2772, 1272);
+const _portraitLogical = Size(390, 844);
+const _landscapeLogical = Size(850, 390);
+
 Widget _app({
   required Widget home,
   required SettingsStore settings,
@@ -36,14 +42,29 @@ Future<(SettingsStore, TimerStore)> _seed() async {
   return (settings, store);
 }
 
+Future<void> _prepareFrame(
+  WidgetTester tester, {
+  required Size logical,
+  required Size physical,
+}) async {
+  final view = tester.view;
+  view.devicePixelRatio = physical.width / logical.width;
+  view.physicalSize = physical;
+  addTearDown(view.resetPhysicalSize);
+  addTearDown(view.resetDevicePixelRatio);
+  await tester.binding.setSurfaceSize(logical);
+}
+
 Future<void> _capture(
   IntegrationTestWidgetsFlutterBinding binding,
   WidgetTester tester,
   String name,
   Widget home,
-  SettingsStore settings,
-) async {
-  await tester.binding.setSurfaceSize(const Size(390, 844));
+  SettingsStore settings, {
+  Size logical = _portraitLogical,
+  Size physical = _portraitPx,
+}) async {
+  await _prepareFrame(tester, logical: logical, physical: physical);
   await tester.pumpWidget(_app(settings: settings, home: home));
   await tester.pumpAndSettle(const Duration(milliseconds: 500));
   await binding.convertFlutterSurfaceToImage();
@@ -78,7 +99,11 @@ void main() {
 
   testWidgets('04-settings', (tester) async {
     final (settings, _) = await _seed();
-    await tester.binding.setSurfaceSize(const Size(390, 844));
+    await _prepareFrame(
+      tester,
+      logical: _portraitLogical,
+      physical: _portraitPx,
+    );
     await tester.pumpWidget(
       _app(settings: settings, home: SettingsScreen(settings: settings)),
     );
@@ -124,14 +149,21 @@ void main() {
       binding,
       tester,
       '02-run-portrait',
-      RunScreen(timer: WorkoutTimer.newSimple()..name = 'HIIT 40/20', settings: settings),
+      RunScreen(
+        timer: WorkoutTimer.newSimple()..name = 'HIIT 40/20',
+        settings: settings,
+      ),
       settings,
     );
   });
 
   testWidgets('03-run-active', (tester) async {
     final (settings, _) = await _seed();
-    await tester.binding.setSurfaceSize(const Size(390, 844));
+    await _prepareFrame(
+      tester,
+      logical: _portraitLogical,
+      physical: _portraitPx,
+    );
     await tester.pumpWidget(
       _app(
         settings: settings,
@@ -157,19 +189,20 @@ void main() {
 
   testWidgets('08-run-landscape', (tester) async {
     final (settings, _) = await _seed();
-    await tester.binding.setSurfaceSize(const Size(844, 430));
-    await tester.pumpWidget(
-      _app(
+    // Emulator device screenshots ignore Flutter surface size and stay
+    // portrait; pin physical pixels so the saved PNG matches docs HTML
+    // (2772×1272) used by .shot-wide on GitHub Pages.
+    await _capture(
+      binding,
+      tester,
+      '08-run-landscape',
+      RunScreen(
+        timer: WorkoutTimer.newSimple()..name = 'HIIT 40/20',
         settings: settings,
-        home: RunScreen(
-          timer: WorkoutTimer.newSimple()..name = 'HIIT 40/20',
-          settings: settings,
-        ),
       ),
+      settings,
+      logical: _landscapeLogical,
+      physical: _landscapePx,
     );
-    await tester.pumpAndSettle();
-    await binding.convertFlutterSurfaceToImage();
-    await tester.pumpAndSettle();
-    await binding.takeScreenshot('08-run-landscape');
   });
 }
