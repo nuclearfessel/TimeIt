@@ -23,5 +23,12 @@ abstract final class TimeItSize {
 
   static const double appBarHeight = 56;
   static const double fabPaddingX = 22;
+  static const double fabGap = 10;
   static const double phaseBandMinHeight = 120;
+
+  static const double switchWidth = 52;
+  static const double switchHeight = 32;
+
+  static const double linkPaddingX = 4;
+  static const double linkPaddingY = 8;
 }

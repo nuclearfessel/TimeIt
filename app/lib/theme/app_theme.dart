@@ -218,7 +218,7 @@ class AppTheme {
         extendedPadding: const EdgeInsets.symmetric(
           horizontal: TimeItSize.fabPaddingX,
         ),
-        extendedIconLabelSpacing: 10,
+        extendedIconLabelSpacing: TimeItSize.fabGap,
         extendedTextStyle: TimeItTypography.button,
       ),
       filledButtonTheme: FilledButtonThemeData(

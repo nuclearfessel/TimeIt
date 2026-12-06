@@ -150,7 +150,8 @@ class HomeScreen extends StatelessWidget {
               ? null
               : Padding(
                   padding: const EdgeInsets.only(right: 16, bottom: 12),
-                  child: FloatingActionButton.extended(
+                  child: TimeItFabExtended(
+                    label: 'New timer',
                     onPressed: () async {
                       final kind = await showModalBottomSheet<TimerKind>(
                         context: context,
@@ -199,11 +200,6 @@ class HomeScreen extends StatelessWidget {
                         await _create(context, kind);
                       }
                     },
-                    icon: const Icon(Icons.add, weight: 700),
-                    label: const Text(
-                      'New timer',
-                      style: TextStyle(fontWeight: FontWeight.w700),
-                    ),
                   ),
                 ),
         );

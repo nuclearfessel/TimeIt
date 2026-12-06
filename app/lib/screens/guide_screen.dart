@@ -756,17 +756,7 @@ class _ExternalLink extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Align(
-      alignment: Alignment.centerLeft,
-      child: TextButton(
-        onPressed: onTap,
-        style: TextButton.styleFrom(
-          foregroundColor: PhaseColors.work,
-          padding: const EdgeInsets.symmetric(horizontal: 4),
-        ),
-        child: Text(label),
-      ),
-    );
+    return TimeItTextLink(label: label, onPressed: onTap);
   }
 }
 

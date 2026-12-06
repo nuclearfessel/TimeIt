@@ -39,6 +39,8 @@
     ],
     "related": [
       "IconButton",
+      "FabExtended",
+      "TextLink",
       "PhaseChip"
     ]
   },

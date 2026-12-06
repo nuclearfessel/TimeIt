@@ -15,6 +15,9 @@ TimeItPhaseChip(phase: TimeItPhase.work, onPressed: () {});
 | --- | --- | --- |
 | `TimeItButton` | Button / Filled `3:55` (+ Outlined/Text) | `Button.contract.json` |
 | `TimeItIconButton` | Icon Button `3:56` | `IconButton.contract.json` |
+| `TimeItFabExtended` | FAB / Extended `8:522` | `FabExtended.contract.json` |
+| `TimeItSwitch` | Switch `8:567` | `Switch.contract.json` |
+| `TimeItTextLink` | Text Link `8:543` | `TextLink.contract.json` |
 | `TimeItPhaseChip` | Phase Chip `1:172` | `PhaseChip.contract.json` |
 | `TimeItCard` | Card / Surface `1:149` | `Card.contract.json` |
 | `TimeItTextField` | Text Field `1:156` | `TextField.contract.json` |

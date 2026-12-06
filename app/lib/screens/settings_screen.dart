@@ -74,31 +74,16 @@ class SettingsScreen extends StatelessWidget {
               const SizedBox(height: 28),
               _SectionLabel('Sound'),
               const SizedBox(height: 4),
-              SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                title: const Text('Lower music during workout'),
-                subtitle: Text(
-                  'Other audio, especially music, stays quieter the whole time a workout is running',
-                  style: TextStyle(
-                    color: colors.mute,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
+              _PrefSwitch(
+                title: 'Lower music during workout',
+                subtitle:
+                    'Other audio, especially music, stays quieter the whole time a workout is running',
                 value: settings.lowerMusicDuringWorkout,
                 onChanged: settings.setLowerMusicDuringWorkout,
               ),
-              SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                title: const Text('Alert sounds'),
-                subtitle: Text(
-                  'Start beeps, end beeps, and workout complete',
-                  style: TextStyle(
-                    color: colors.mute,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
+              _PrefSwitch(
+                title: 'Alert sounds',
+                subtitle: 'Start beeps, end beeps, and workout complete',
                 value: settings.alertSounds,
                 onChanged: settings.setAlertSounds,
               ),
@@ -143,48 +128,27 @@ class SettingsScreen extends StatelessWidget {
                 onChanged: settings.setFinishTone,
               ),
               const SizedBox(height: 8),
-              SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                title: const Text('Vibrate on alert'),
-                subtitle: Text(
-                  'Haptic pulse with start beeps, end beeps, and complete',
-                  style: TextStyle(
-                    color: colors.mute,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
+              _PrefSwitch(
+                title: 'Vibrate on alert',
+                subtitle:
+                    'Haptic pulse with start beeps, end beeps, and complete',
                 value: settings.vibrateOnAlert,
                 onChanged: settings.setVibrateOnAlert,
               ),
               const SizedBox(height: 28),
               _SectionLabel('Timers'),
               const SizedBox(height: 4),
-              SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                title: const Text('Skip last rest'),
-                subtitle: Text(
-                  'End the workout after the last work — omit a trailing rest',
-                  style: TextStyle(
-                    color: colors.mute,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
+              _PrefSwitch(
+                title: 'Skip last rest',
+                subtitle:
+                    'End the workout after the last work — omit a trailing rest',
                 value: settings.skipLastRest,
                 onChanged: settings.setSkipLastRest,
               ),
-              SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                title: const Text('Delete without confirmation'),
-                subtitle: Text(
-                  'Remove a timer immediately — skip the Delete timer? dialog',
-                  style: TextStyle(
-                    color: colors.mute,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
+              _PrefSwitch(
+                title: 'Delete without confirmation',
+                subtitle:
+                    'Remove a timer immediately — skip the Delete timer? dialog',
                 value: settings.deleteWithoutConfirmation,
                 onChanged: settings.setDeleteWithoutConfirmation,
               ),
@@ -267,6 +231,39 @@ class _AboutCard extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _PrefSwitch extends StatelessWidget {
+  const _PrefSwitch({
+    required this.title,
+    required this.subtitle,
+    required this.value,
+    required this.onChanged,
+  });
+
+  final String title;
+  final String subtitle;
+  final bool value;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = TimeItColors.of(context);
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      title: Text(title),
+      subtitle: Text(
+        subtitle,
+        style: TextStyle(
+          color: colors.mute,
+          fontSize: 13,
+          fontWeight: FontWeight.w500,
+        ),
+      ),
+      trailing: TimeItSwitch(value: value, onChanged: onChanged),
+      onTap: () => onChanged(!value),
     );
   }
 }
