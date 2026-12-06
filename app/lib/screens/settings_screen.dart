@@ -1,12 +1,12 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../models/alert_tone.dart';
 import '../services/cue_audio.dart';
 import '../services/settings_store.dart';
 import '../theme/app_theme.dart';
+import 'guide_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key, required this.settings});
@@ -25,7 +25,12 @@ class SettingsScreen extends StatelessWidget {
             title: const Text('Settings'),
           ),
           body: ListView(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
+            padding: EdgeInsets.fromLTRB(
+              16,
+              8,
+              16,
+              32 + MediaQuery.paddingOf(context).bottom,
+            ),
             children: [
               _SectionLabel('Appearance'),
               const SizedBox(height: 8),
@@ -188,6 +193,8 @@ class SettingsScreen extends StatelessWidget {
               _SectionLabel('About'),
               const SizedBox(height: 8),
               const _AboutCard(),
+              // Keep the card clear of the scroll edge / home indicator.
+              const SizedBox(height: 24),
             ],
           ),
         );
@@ -196,22 +203,16 @@ class SettingsScreen extends StatelessWidget {
   }
 }
 
-/// Brand + version + link to the public user guide.
+/// Brand + version + in-app user guide.
 class _AboutCard extends StatelessWidget {
   const _AboutCard();
 
   static const _versionLabel = 'v1.1.2';
-  static final _guideUri = Uri.parse(
-    'https://nuclearfessel.github.io/TimeIt/guide.html',
-  );
 
-  Future<void> _openGuide(BuildContext context) async {
-    final ok = await launchUrl(_guideUri, mode: LaunchMode.externalApplication);
-    if (!ok && context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not open the user guide.')),
-      );
-    }
+  void _openGuide(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const GuideScreen()),
+    );
   }
 
   @override
@@ -262,7 +263,7 @@ class _AboutCard extends StatelessWidget {
             Align(
               alignment: Alignment.centerLeft,
               child: TextButton.icon(
-                onPressed: () => unawaited(_openGuide(context)),
+                onPressed: () => _openGuide(context),
                 icon: const Icon(Icons.menu_book_outlined, size: 20),
                 label: const Text('User guide'),
                 style: TextButton.styleFrom(

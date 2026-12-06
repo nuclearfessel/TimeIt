@@ -29,6 +29,7 @@ flutter:
   assets:
     - assets/sounds/
     - assets/brand/
+    - assets/guide/
   fonts:
     - family: HeptaSlab
       fonts:
