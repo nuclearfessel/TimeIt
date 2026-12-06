@@ -20,25 +20,40 @@
   <a class="skip" href="#guide">Skip to guide</a>
 
   <header class="guide-hero" id="top">
-    <div class="guide-hero-bands" aria-hidden="true">
-      <span class="standby"></span>
-      <span class="work"></span>
-      <span class="rest"></span>
+    <div class="hero-band hero-band-standby">
+      <div class="topbar">
+        <a class="timeit-header-brand" href="index.html" aria-label="TimeIt home">
+          <img src="assets/timeit/Web/header-logo-on-color.svg" alt="TimeIt" width="160" height="48" />
+        </a>
+        <nav class="site-nav" aria-label="Site">
+          <div class="site-nav-links">
+            <a href="index.html">Home</a>
+            <a href="guide.html">Guide</a>
+            <a href="index.html#download-heading">Download</a>
+            <a href="https://github.com/nuclearfessel/TimeIt/releases">Releases</a>
+            <a href="https://github.com/nuclearfessel/TimeIt">GitHub</a>
+          </div>
+          <details class="site-nav-panel">
+            <summary>Menu</summary>
+            <div class="site-nav-panel-links">
+              <a href="index.html">Home</a>
+              <a href="guide.html">Guide</a>
+              <a href="index.html#download-heading">Download</a>
+              <a href="https://github.com/nuclearfessel/TimeIt/releases">Releases</a>
+              <a href="https://github.com/nuclearfessel/TimeIt">GitHub</a>
+            </div>
+          </details>
+        </nav>
+      </div>
     </div>
-    <div class="topbar">
-      <a class="timeit-header-brand" href="index.html" aria-label="TimeIt home">
-        <img src="assets/timeit/Web/header-logo-on-color.svg" alt="TimeIt" width="160" height="48" />
-      </a>
-      <nav aria-label="Site">
-        <a href="index.html">Home</a>
-        &nbsp;·&nbsp;
-        <a href="https://github.com/nuclearfessel/TimeIt/releases">Releases</a>
-      </nav>
+    <div class="hero-band hero-band-work">
+      <div class="guide-hero-core">
+        <p class="guide-kicker">Guide</p>
+        <h1>Using TimeIt</h1>
+        <p>Create your own workout timers — simple rounds or advanced rounds with their own phase stacks — and run them with full-screen phase colors and alert sounds.</p>
+      </div>
     </div>
-    <div class="guide-hero-core">
-      <p class="guide-kicker">Guide</p>
-      <h1>Using TimeIt</h1>
-      <p>Create your own workout timers — simple rounds or advanced rounds with their own phase stacks — and run them with full-screen phase colors and alert sounds.</p>
+    <div class="hero-band hero-band-rest">
       <div class="phase-legend" aria-label="Phase colors">
         <span><i class="standby"></i>Standby</span>
         <span><i class="work"></i>Work</span>
@@ -47,17 +62,34 @@
     </div>
   </header>
 
-  <article class="guide-wrap" id="guide">
+  <div class="jump-sticky">
     <nav class="jump" aria-label="On this page">
-      <a class="jump-standby" href="#start">Start</a>
-      <a class="jump-work" href="#simple">Simple</a>
-      <a class="jump-rest" href="#advanced">Advanced</a>
-      <a class="jump-work" href="#run">Run</a>
-      <a class="jump-standby" href="#sounds">Sounds</a>
-      <a class="jump-rest" href="#settings">Settings</a>
-      <a class="jump-work" href="#install">Install</a>
+      <div class="jump-chips">
+        <a class="jump-standby" href="#start">Start</a>
+        <a class="jump-work" href="#simple">Simple</a>
+        <a class="jump-rest" href="#advanced">Advanced</a>
+        <a class="jump-work" href="#run">Run</a>
+        <a class="jump-standby" href="#sounds">Sounds</a>
+        <a class="jump-rest" href="#settings">Settings</a>
+        <a class="jump-work" href="#install">Install</a>
+      </div>
+      <label class="jump-select-wrap" for="jump-select">
+        <span class="jump-select-label">On this page</span>
+        <select id="jump-select" class="jump-select" aria-label="On this page">
+          <option value="" selected>Jump to section…</option>
+          <option value="#start">Start</option>
+          <option value="#simple">Simple</option>
+          <option value="#advanced">Advanced</option>
+          <option value="#run">Run</option>
+          <option value="#sounds">Sounds</option>
+          <option value="#settings">Settings</option>
+          <option value="#install">Install</option>
+        </select>
+      </label>
     </nav>
+  </div>
 
+  <article class="guide-wrap" id="guide">
     <section class="standby" id="start">
       <p class="section-phase">Standby</p>
       <h2>Get started</h2>
@@ -68,7 +100,9 @@
       </ol>
       <p>TimeIt does not ship pre-built exercises. You create and delete your own timers and sets.</p>
       <figure class="shot-figure shot-portrait">
-        <img src="assets/timeit/Screenshots/01-home.svg" alt="TimeIt home screen with saved simple and advanced timers." width="1272" height="2772" />
+        <div class="shot-frame">
+          <img src="assets/timeit/Screenshots/01-home.svg" alt="TimeIt home screen with saved simple and advanced timers." width="1272" height="2752" />
+        </div>
         <figcaption>Home lists your timers. Tap one to run it.</figcaption>
       </figure>
     </section>
@@ -85,7 +119,9 @@
       </ul>
       <p>Build the phase stack (standby / work / rest), then set <strong>Rounds</strong> with − / + or by tapping the value for a short scroll wheel (1–99). You can also type a number with the normal keyboard in that sheet. Tap a phase duration for a <strong>minutes + seconds</strong> wheel (up to 99 min and 60 sec), with an optional “type total seconds” field. By default a trailing rest after the last work is omitted (<strong>Skip last rest</strong> in Settings). Save with a name you will recognize later.</p>
       <figure class="shot-figure shot-portrait">
-        <img src="assets/timeit/Screenshots/05-editor-simple.svg" alt="Simple timer editor with grouped phases, Add phase chips, and rounds stepper." width="1272" height="2772" />
+        <div class="shot-frame">
+          <img src="assets/timeit/Screenshots/05-editor-simple.svg" alt="Simple timer editor with grouped phases, Add phase chips, and rounds stepper." width="1272" height="2752" />
+        </div>
         <figcaption>Simple editor — grouped phases, Add phase chips, and rounds −/+.</figcaption>
       </figure>
     </section>
@@ -113,7 +149,9 @@
         <span class="rest">R2 Rest</span>
       </div>
       <figure class="shot-figure shot-portrait">
-        <img src="assets/timeit/Screenshots/06-editor-advanced.svg" alt="Advanced editor showing rounds with Times counts and Add phase chips." width="1272" height="2772" />
+        <div class="shot-frame">
+          <img src="assets/timeit/Screenshots/06-editor-advanced.svg" alt="Advanced editor showing rounds with Times counts and Add phase chips." width="1272" height="2752" />
+        </div>
         <figcaption>Advanced editor — rounds with Times and Add phase chips.</figcaption>
       </figure>
     </section>
@@ -130,11 +168,15 @@
       <p>In both portrait and landscape, the run screen puts large digits on top, then what’s up next and Start / Pause / Skip / Reset underneath. There is no phase stack list on the run screen.</p>
       <p>In the editors, if phases or rounds run past the viewport, drag toward the top or bottom edge to scroll while reordering.</p>
       <figure class="shot-figure shot-portrait">
-        <img src="assets/timeit/Screenshots/02-run-portrait.svg" alt="Portrait run screen with work phase, up next, and Start control." width="1272" height="2772" />
+        <div class="shot-frame">
+          <img src="assets/timeit/Screenshots/02-run-portrait.svg" alt="Portrait run screen with work phase, up next, and Start control." width="1272" height="2752" />
+        </div>
         <figcaption>Portrait run screen.</figcaption>
       </figure>
       <figure class="shot-figure shot-wide">
-        <img src="assets/timeit/Screenshots/08-run-landscape.svg" alt="Landscape run screen with the timer on top and controls underneath." width="2772" height="1272" />
+        <div class="shot-frame">
+          <img src="assets/timeit/Screenshots/08-run-landscape.svg" alt="Landscape run screen with the timer on top and controls underneath." width="2772" height="1272" />
+        </div>
         <figcaption>Landscape — same vertical layout as portrait: timer, then up next and controls.</figcaption>
       </figure>
     </section>
@@ -158,7 +200,9 @@
       <h3>Appearance</h3>
       <p>Choose <strong>Light</strong> or <strong>Dark</strong>. TimeIt does <em>not</em> follow the system theme — the choice is yours and stays until you change it.</p>
       <figure class="shot-figure shot-portrait">
-        <img src="assets/timeit/Screenshots/04-settings.svg" alt="Settings with theme, alert sound tone dropdowns, vibrate, and timer preferences." width="1272" height="2772" />
+        <div class="shot-frame">
+          <img src="assets/timeit/Screenshots/04-settings.svg" alt="Settings with theme, alert sound tone dropdowns, vibrate, and timer preferences." width="1272" height="2752" />
+        </div>
         <figcaption>Settings — appearance, sound tones, and timer preferences.</figcaption>
       </figure>
       <h3>Sound</h3>
@@ -175,6 +219,8 @@
         <li>Skip last rest — end after the last work; omit a trailing rest (on by default)</li>
         <li>Delete without confirmation — trash removes a timer immediately</li>
       </ul>
+      <h3>About</h3>
+      <p>The About card shows the TimeIt wordmark and version. Tap <strong>User guide</strong> to open this page in your browser.</p>
     </section>
 
     <section class="work" id="install">
@@ -193,11 +239,17 @@
     </section>
   </article>
 
-  <footer class="site-foot guide-foot">
-    <p><a href="index.html">TimeIt home</a> · Guide · Flutter for iOS and Android</p>
+  <footer class="site-foot">
+    <nav class="site-foot-nav" aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="guide.html" aria-current="page">Guide</a>
+      <a href="index.html#download-heading">Download</a>
+      <a href="https://github.com/nuclearfessel/TimeIt">GitHub</a>
+    </nav>
   </footer>
 
   <a href="#top" id="back-to-top" class="back-to-top" hidden>Back to top</a>
   <script src="back-to-top.js" defer></script>
+  <script src="guide-jump.js" defer></script>
 </body>
 </html>
