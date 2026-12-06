@@ -355,9 +355,10 @@ class _ToneDropdownState extends State<_ToneDropdown> {
             initialSelection: widget.value,
             enabled: widget.enabled,
             expandedInsets: EdgeInsets.zero,
-            inputDecorationTheme: const InputDecorationTheme(
-              border: OutlineInputBorder(),
-              contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            inputDecorationTheme: InputDecorationTheme(
+              border: OutlineInputBorder(borderRadius: AppTheme.corners),
+              contentPadding:
+                  const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
             ),
             dropdownMenuEntries: [
               for (final tone in AlertTone.values)

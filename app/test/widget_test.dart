@@ -102,6 +102,60 @@ void main() {
     expect(timer.advancedRoundCount, 2);
   });
 
+  test('advanced round repeats run that stack before the next round', () {
+    final timer = WorkoutTimer(
+      name: 'Repeats',
+      kind: TimerKind.advanced,
+      advancedRounds: [
+        TimerRound(
+          steps: [IntervalStep(type: PhaseType.standby, seconds: 10)],
+        ),
+        TimerRound(
+          repeats: 2,
+          steps: [
+            IntervalStep(type: PhaseType.work, seconds: 15),
+            IntervalStep(type: PhaseType.rest, seconds: 30),
+          ],
+        ),
+        TimerRound(
+          steps: [
+            IntervalStep(type: PhaseType.standby, seconds: 5),
+            IntervalStep(type: PhaseType.work, seconds: 20),
+            IntervalStep(type: PhaseType.rest, seconds: 10),
+          ],
+        ),
+      ],
+    );
+    expect(
+      timer.expand(skipLastRest: false).map((s) => '${s.type.name}:${s.seconds}').toList(),
+      [
+        'standby:10',
+        'work:15',
+        'rest:30',
+        'work:15',
+        'rest:30',
+        'standby:5',
+        'work:20',
+        'rest:10',
+      ],
+    );
+    expect(
+      timer.expand().map((s) => '${s.type.name}:${s.seconds}').toList(),
+      [
+        'standby:10',
+        'work:15',
+        'rest:30',
+        'work:15',
+        'rest:30',
+        'standby:5',
+        'work:20',
+      ],
+    );
+    final roundTrip = WorkoutTimer.fromJson(timer.toJson());
+    expect(roundTrip.advancedRounds[1].repeats, 2);
+    expect(roundTrip.advancedRounds[0].repeats, 1);
+  });
+
   test('reordering advanced rounds changes run order and renumbers by index', () {
     final timer = WorkoutTimer.newAdvanced();
     expect(timer.advancedRounds.length, 3);

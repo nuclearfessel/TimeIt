@@ -85,8 +85,8 @@
       </ul>
       <p>Build the phase stack (standby / work / rest), then set <strong>Rounds</strong> with − / + or by tapping the value for a short scroll wheel (1–99). You can also type a number with the normal keyboard in that sheet. Tap a phase duration for a <strong>minutes + seconds</strong> wheel (up to 99 min and 60 sec), with an optional “type total seconds” field. By default a trailing rest after the last work is omitted (<strong>Skip last rest</strong> in Settings). Save with a name you will recognize later.</p>
       <figure class="shot-figure shot-portrait">
-        <img src="assets/timeit/Screenshots/05-editor-simple.svg" alt="Simple timer editor with phase stack, duration controls, and rounds stepper." width="1272" height="2772" />
-        <figcaption>Simple editor — phases, duration wheels, and rounds −/+.</figcaption>
+        <img src="assets/timeit/Screenshots/05-editor-simple.svg" alt="Simple timer editor with grouped phases, Add phase chips, and rounds stepper." width="1272" height="2772" />
+        <figcaption>Simple editor — grouped phases, Add phase chips, and rounds −/+.</figcaption>
       </figure>
     </section>
 
@@ -96,14 +96,15 @@
       <p>Advanced mode is a list of <strong>rounds</strong>. Each round has its own phase stack:</p>
       <ul>
         <li>Add rounds; each round can differ from the others</li>
-        <li>Inside a round, add standby, work, or rest phases in any order</li>
+        <li>Set <strong>Times</strong> (1–99) so that round’s stack runs that many times before the next round</li>
+        <li>Inside a round, use <strong>Add phase</strong> chips (Standby / Work / Rest)</li>
         <li>Set each phase duration with the same min/sec wheels (or typed total seconds)</li>
         <li>Drag to reorder phases within a round</li>
         <li>Drag rounds up or down to reorder them — Round 1, 2, 3… renumber automatically</li>
         <li>Duplicate or delete a round; rounds run in order from first to last</li>
       </ul>
       <p>Delete any phase you do not need. Keep at least one phase with a duration greater than zero across your rounds.</p>
-      <p>Example: Round 1 might be standby → work → rest; Round 2 only work → rest; Round 3 a shorter work → rest. Same idea as Simple’s rounds, but each round can have a different stack.</p>
+      <p>Example: Round 1 might be a short standby once; Round 2 work → rest with Times set to 2; Round 3 a different standby/work/rest stack. Same idea as Simple’s rounds, but each round can have a different stack and its own repeat count.</p>
       <div class="mini-strip" role="img" aria-label="Example advanced rounds with different stacks">
         <span class="standby">R1 Standby</span>
         <span class="work">R1 Work</span>
@@ -112,8 +113,8 @@
         <span class="rest">R2 Rest</span>
       </div>
       <figure class="shot-figure shot-portrait">
-        <img src="assets/timeit/Screenshots/06-editor-advanced.svg" alt="Advanced editor showing Round 1, Round 2, and Round 3 with different phase stacks." width="1272" height="2772" />
-        <figcaption>Advanced editor — rounds with their own stacks.</figcaption>
+        <img src="assets/timeit/Screenshots/06-editor-advanced.svg" alt="Advanced editor showing rounds with Times counts and Add phase chips." width="1272" height="2772" />
+        <figcaption>Advanced editor — rounds with Times and Add phase chips.</figcaption>
       </figure>
     </section>
 

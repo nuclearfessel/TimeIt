@@ -130,7 +130,12 @@ class WorkoutTimer {
     } else {
       out = <IntervalStep>[];
       for (final round in advancedRounds) {
-        out.addAll(round.activeSteps().map((s) => s.copy()));
+        final stack = round.activeSteps();
+        if (stack.isEmpty) continue;
+        final times = round.repeats < 1 ? 1 : round.repeats.clamp(1, 99);
+        for (var t = 0; t < times; t++) {
+          out.addAll(stack.map((s) => s.copy()));
+        }
       }
     }
 

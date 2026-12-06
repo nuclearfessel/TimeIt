@@ -232,9 +232,9 @@ class _EditorScreenState extends State<EditorScreen> {
               // Some devices keep focus without showing the IME; force it.
               SystemChannels.textInput.invokeMethod<void>('TextInput.show');
             },
-            decoration: const InputDecoration(
+            decoration: InputDecoration(
               labelText: 'Name',
-              border: OutlineInputBorder(),
+              border: OutlineInputBorder(borderRadius: AppTheme.corners),
             ),
           ),
           const SizedBox(height: 16),
@@ -273,59 +273,65 @@ class _EditorScreenState extends State<EditorScreen> {
         ),
       ),
       const SizedBox(height: 12),
-      ReorderableListView.builder(
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        proxyDecorator: _stackProxyDecorator,
-        itemCount: draft.simpleSteps.length,
-        onReorderStart: (_) => _beginDragAutoScroll(),
-        onReorderEnd: (_) => _endDragAutoScroll(),
-        onReorderItem: (oldIndex, newIndex) {
-          setState(() {
-            final item = draft.simpleSteps.removeAt(oldIndex);
-            draft.simpleSteps.insert(newIndex, item);
-            draft.syncSimpleScalarsFromSteps();
-          });
-        },
-        itemBuilder: (context, index) {
-          final step = draft.simpleSteps[index];
-          return _StepTile(
-            key: ValueKey('simple-step-$index-${step.type.name}-${step.seconds}'),
-            index: index,
-            step: step,
-            onType: () async {
-              final next = await _pickPhase(context);
-              if (next != null) {
-                setState(() {
-                  draft.simpleSteps[index].type = next;
-                  draft.syncSimpleScalarsFromSteps();
-                });
-              }
-            },
-            onDuration: () async {
-              final v = await _pickSeconds(step.type.label, step.seconds);
-              if (v != null) {
-                setState(() {
-                  draft.simpleSteps[index].seconds =
-                      v.clamp(
-                        step.type == PhaseType.work ? 1 : 0,
-                        _maxPhaseSeconds,
-                      );
-                  draft.syncSimpleScalarsFromSteps();
-                });
-              }
-            },
-            onDelete: () {
+      if (draft.simpleSteps.isNotEmpty) ...[
+        _PhaseStackCard(
+          child: ReorderableListView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            proxyDecorator: _stackProxyDecorator,
+            itemCount: draft.simpleSteps.length,
+            onReorderStart: (_) => _beginDragAutoScroll(),
+            onReorderEnd: (_) => _endDragAutoScroll(),
+            onReorderItem: (oldIndex, newIndex) {
               setState(() {
-                draft.simpleSteps.removeAt(index);
+                final item = draft.simpleSteps.removeAt(oldIndex);
+                draft.simpleSteps.insert(newIndex, item);
                 draft.syncSimpleScalarsFromSteps();
               });
             },
-          );
-        },
-      ),
-      const SizedBox(height: 8),
-      _PhaseAddRow(onAdd: _addSimplePhase),
+            itemBuilder: (context, index) {
+              final step = draft.simpleSteps[index];
+              return _StepTile(
+                key: ValueKey(
+                  'simple-step-$index-${step.type.name}-${step.seconds}',
+                ),
+                index: index,
+                step: step,
+                showDividerBelow: index < draft.simpleSteps.length - 1,
+                onType: () async {
+                  final next = await _pickPhase(context);
+                  if (next != null) {
+                    setState(() {
+                      draft.simpleSteps[index].type = next;
+                      draft.syncSimpleScalarsFromSteps();
+                    });
+                  }
+                },
+                onDuration: () async {
+                  final v = await _pickSeconds(step.type.label, step.seconds);
+                  if (v != null) {
+                    setState(() {
+                      draft.simpleSteps[index].seconds = v.clamp(
+                        step.type == PhaseType.work ? 1 : 0,
+                        _maxPhaseSeconds,
+                      );
+                      draft.syncSimpleScalarsFromSteps();
+                    });
+                  }
+                },
+                onDelete: () {
+                  setState(() {
+                    draft.simpleSteps.removeAt(index);
+                    draft.syncSimpleScalarsFromSteps();
+                  });
+                },
+              );
+            },
+          ),
+        ),
+        const SizedBox(height: 8),
+      ],
+      _PhaseAddControl(onAdd: _addSimplePhase),
       if (draft.simpleSteps.isEmpty)
         Padding(
           padding: const EdgeInsets.only(top: 8),
@@ -340,6 +346,7 @@ class _EditorScreenState extends State<EditorScreen> {
         ),
       const SizedBox(height: 16),
       _RoundsStepper(
+        label: 'Rounds',
         value: draft.rounds,
         onNudge: _setRounds,
         onPick: _pickRounds,
@@ -351,7 +358,7 @@ class _EditorScreenState extends State<EditorScreen> {
     final colors = TimeItColors.of(context);
     return [
       Text(
-        'Each round has its own phase stack. Drag rounds to reorder — numbers update automatically.',
+        'Each round has its own phase stack and can run up to 99 times. Drag rounds to reorder — numbers update automatically.',
         style: TextStyle(
           color: colors.mute,
           height: 1.35,
@@ -390,9 +397,24 @@ class _EditorScreenState extends State<EditorScreen> {
                   roundIndex + 1,
                   TimerRound(
                     steps: round.steps.map((s) => s.copy()).toList(),
+                    repeats: round.repeats,
                   ),
                 );
               });
+            },
+            onRepeatsNudge: (next) {
+              setState(() => round.repeats = next.clamp(1, 99));
+            },
+            onRepeatsPick: () async {
+              final next = await showModalBottomSheet<int>(
+                context: context,
+                backgroundColor: colors.surface,
+                isScrollControlled: true,
+                builder: (_) => _RoundsWheelSheet(initial: round.repeats),
+              );
+              if (next != null) {
+                setState(() => round.repeats = next.clamp(1, 99));
+              }
             },
             onReorderPhases: (oldIndex, newIndex) {
               setState(() {
@@ -462,6 +484,7 @@ class _EditorScreenState extends State<EditorScreen> {
             backgroundColor: colors.accent,
             foregroundColor: Colors.white,
             padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
+            shape: AppTheme.shape(),
           ).copyWith(
             overlayColor: AppTheme.pressOverlay(
               pressed: Colors.white.withValues(alpha: 0.28),
@@ -489,6 +512,8 @@ class _RoundCard extends StatelessWidget {
     required this.onReorderDragEnd,
     required this.onDeleteRound,
     required this.onDuplicateRound,
+    required this.onRepeatsNudge,
+    required this.onRepeatsPick,
     required this.onReorderPhases,
     required this.onAddPhase,
     required this.onPhaseType,
@@ -503,6 +528,8 @@ class _RoundCard extends StatelessWidget {
   final VoidCallback onReorderDragEnd;
   final VoidCallback onDeleteRound;
   final VoidCallback onDuplicateRound;
+  final ValueChanged<int> onRepeatsNudge;
+  final VoidCallback onRepeatsPick;
   final void Function(int oldIndex, int newIndex) onReorderPhases;
   final void Function(PhaseType type) onAddPhase;
   final void Function(int stepIndex) onPhaseType;
@@ -537,41 +564,64 @@ class _RoundCard extends StatelessWidget {
                 IconButton(
                   tooltip: 'Duplicate round',
                   onPressed: onDuplicateRound,
+                  // Smaller glyph; same 48×48 padded hit target as delete.
+                  iconSize: 20,
+                  style: IconButton.styleFrom(
+                    minimumSize: const Size(48, 48),
+                    tapTargetSize: MaterialTapTargetSize.padded,
+                  ),
                   icon: const Icon(Icons.copy_outlined),
                 ),
                 IconButton(
                   tooltip: 'Delete round',
                   onPressed: onDeleteRound,
+                  style: IconButton.styleFrom(
+                    minimumSize: const Size(48, 48),
+                    tapTargetSize: MaterialTapTargetSize.padded,
+                  ),
                   icon: const Icon(Icons.delete_outline),
                 ),
               ],
             ),
-            const SizedBox(height: 4),
-            ReorderableListView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              proxyDecorator: _stackProxyDecorator,
-              itemCount: round.steps.length,
-              onReorderStart: (_) => onReorderDragStart(),
-              onReorderEnd: (_) => onReorderDragEnd(),
-              onReorderItem: onReorderPhases,
-              itemBuilder: (context, index) {
-                final step = round.steps[index];
-                return _StepTile(
-                  key: ValueKey('${round.id}-step-$index-${step.type.name}'),
-                  index: index,
-                  step: step,
-                  onType: () => onPhaseType(index),
-                  onDuration: () => onPhaseDuration(index),
-                  onDelete: () => onDeletePhase(index),
-                );
-              },
+            Padding(
+              padding: const EdgeInsets.fromLTRB(8, 0, 4, 8),
+              child: _InlineTimesStepper(
+                value: round.repeats,
+                onNudge: onRepeatsNudge,
+                onPick: onRepeatsPick,
+              ),
             ),
-            const SizedBox(height: 8),
-            _PhaseAddRow(onAdd: onAddPhase),
+            if (round.steps.isNotEmpty)
+              _PhaseStackCard(
+                child: ReorderableListView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  proxyDecorator: _stackProxyDecorator,
+                  itemCount: round.steps.length,
+                  onReorderStart: (_) => onReorderDragStart(),
+                  onReorderEnd: (_) => onReorderDragEnd(),
+                  onReorderItem: onReorderPhases,
+                  itemBuilder: (context, index) {
+                    final step = round.steps[index];
+                    return _StepTile(
+                      key: ValueKey('${round.id}-step-$index-${step.type.name}'),
+                      index: index,
+                      step: step,
+                      showDividerBelow: index < round.steps.length - 1,
+                      onType: () => onPhaseType(index),
+                      onDuration: () => onPhaseDuration(index),
+                      onDelete: () => onDeletePhase(index),
+                    );
+                  },
+                ),
+              ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(8, 8, 4, 0),
+              child: _PhaseAddControl(onAdd: onAddPhase),
+            ),
             if (round.steps.isEmpty)
               Padding(
-                padding: const EdgeInsets.only(top: 8),
+                padding: const EdgeInsets.fromLTRB(8, 8, 4, 0),
                 child: Text(
                   'Add at least one phase to this round.',
                   style: TextStyle(
@@ -604,11 +654,13 @@ double _roundsTwoDigitWidth(Color color) {
 /// Compact rounds control: − / + for nudges; tap the value for a scroll wheel.
 class _RoundsStepper extends StatelessWidget {
   const _RoundsStepper({
+    required this.label,
     required this.value,
     required this.onNudge,
     required this.onPick,
   });
 
+  final String label;
   final int value;
   final ValueChanged<int> onNudge;
   final VoidCallback onPick;
@@ -652,7 +704,7 @@ class _RoundsStepper extends StatelessWidget {
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                'Rounds',
+                label,
                 style: TextStyle(
                   fontWeight: FontWeight.w500,
                   color: colors.fg,
@@ -662,7 +714,7 @@ class _RoundsStepper extends StatelessWidget {
             DecoratedBox(
               decoration: BoxDecoration(
                 color: fieldFill,
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: AppTheme.corners,
                 border: Border.all(color: colors.line),
               ),
               child: Row(
@@ -679,7 +731,7 @@ class _RoundsStepper extends StatelessWidget {
                     color: Colors.transparent,
                     child: InkWell(
                       onTap: onPick,
-                      borderRadius: BorderRadius.circular(8),
+                      borderRadius: AppTheme.corners,
                       overlayColor: AppTheme.pressOverlay(
                         pressed: colors.accent.withValues(alpha: 0.20),
                         hovered: colors.accent.withValues(alpha: 0.10),
@@ -776,7 +828,7 @@ class _RoundsWheelSheetState extends State<_RoundsWheelSheet> {
     final fieldFill = Color.lerp(colors.bg, colors.surface, 0.22)!;
     final border = OutlineInputBorder(
       borderSide: BorderSide(color: colors.line),
-      borderRadius: BorderRadius.circular(10),
+      borderRadius: AppTheme.corners,
     );
 
     return SafeArea(
@@ -842,7 +894,7 @@ class _RoundsWheelSheetState extends State<_RoundsWheelSheet> {
                 enabledBorder: border,
                 focusedBorder: OutlineInputBorder(
                   borderSide: BorderSide(color: colors.accent, width: 1.5),
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: AppTheme.corners,
                 ),
               ),
             ),
@@ -868,88 +920,78 @@ class _RoundsWheelSheetState extends State<_RoundsWheelSheet> {
   }
 }
 
-class _PhaseAddRow extends StatelessWidget {
-  const _PhaseAddRow({required this.onAdd});
+/// Add-phase row: label + compact text chips (no dots / plus).
+class _PhaseAddControl extends StatelessWidget {
+  const _PhaseAddControl({required this.onAdd});
 
   final void Function(PhaseType type) onAdd;
 
   @override
   Widget build(BuildContext context) {
-    return Wrap(
-      spacing: 8,
-      runSpacing: 8,
+    final colors = TimeItColors.of(context);
+    final fieldFill = Color.lerp(colors.bg, colors.surface, 0.22)!;
+    return Row(
       children: [
-        for (final type in PhaseType.values)
-          _PhaseAddChip(type: type, onPressed: () => onAdd(type)),
+        Text(
+          'Add phase',
+          style: TextStyle(
+            fontWeight: FontWeight.w500,
+            color: colors.fg,
+            fontSize: 14,
+          ),
+        ),
+        const Spacer(),
+        for (var i = 0; i < PhaseType.values.length; i++) ...[
+          if (i > 0) const SizedBox(width: 6),
+          _PhaseTextChip(
+            type: PhaseType.values[i],
+            fill: fieldFill,
+            onPressed: () => onAdd(PhaseType.values[i]),
+          ),
+        ],
       ],
     );
   }
 }
 
-/// Phase add control: color swatch + plus + label on one text line (middle-aligned).
-class _PhaseAddChip extends StatelessWidget {
-  const _PhaseAddChip({required this.type, required this.onPressed});
+/// Label-only phase chip — phase color on the border for the cue.
+class _PhaseTextChip extends StatelessWidget {
+  const _PhaseTextChip({
+    required this.type,
+    required this.fill,
+    required this.onPressed,
+  });
 
   final PhaseType type;
+  final Color fill;
   final VoidCallback onPressed;
 
   @override
   Widget build(BuildContext context) {
     final colors = TimeItColors.of(context);
-    final labelStyle = TextStyle(
-      fontFamily: 'PlusJakartaSans',
-      fontWeight: FontWeight.w500,
-      fontSize: 14,
-      height: 1.2,
-      leadingDistribution: TextLeadingDistribution.even,
-      color: colors.fg,
-    );
+    final phase = PhaseColors.of(type);
     return Material(
-      color: colors.surface,
-      shape: StadiumBorder(side: BorderSide(color: colors.line)),
+      color: fill,
+      shape: AppTheme.shape(side: BorderSide(color: phase)),
       child: InkWell(
         onTap: onPressed,
-        customBorder: const StadiumBorder(),
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(12, 10, 14, 10),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Container(
-                width: 10,
-                height: 10,
-                decoration: BoxDecoration(
-                  color: PhaseColors.of(type),
-                  shape: BoxShape.circle,
+        customBorder: AppTheme.shape(),
+        child: SizedBox(
+          height: 8 + 20 + 8,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: Center(
+              child: Text(
+                type.label,
+                softWrap: false,
+                style: TextStyle(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 14,
+                  height: 1.2,
+                  color: colors.fg,
                 ),
               ),
-              const SizedBox(width: 8),
-              Text.rich(
-                TextSpan(
-                  style: labelStyle,
-                  children: [
-                    WidgetSpan(
-                      alignment: PlaceholderAlignment.middle,
-                      child: Padding(
-                        padding: const EdgeInsets.only(right: 5),
-                        child: Transform.translate(
-                          offset: const Offset(0, 0.5),
-                          child: SizedBox(
-                            width: 11,
-                            height: 11,
-                            child: CustomPaint(
-                              painter: _PlusPainter(color: colors.fg),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                    TextSpan(text: type.label),
-                  ],
-                ),
-              ),
-            ],
+            ),
           ),
         ),
       ),
@@ -957,27 +999,99 @@ class _PhaseAddChip extends StatelessWidget {
   }
 }
 
-class _PlusPainter extends CustomPainter {
-  _PlusPainter({required this.color});
+/// Compact times control for a round card (no outer Card).
+class _InlineTimesStepper extends StatelessWidget {
+  const _InlineTimesStepper({
+    required this.value,
+    required this.onNudge,
+    required this.onPick,
+  });
 
-  final Color color;
+  final int value;
+  final ValueChanged<int> onNudge;
+  final VoidCallback onPick;
 
   @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = color
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.7
-      ..strokeCap = StrokeCap.square;
-    final cx = size.width / 2;
-    final cy = size.height / 2;
-    canvas.drawLine(Offset(cx, 0.5), Offset(cx, size.height - 0.5), paint);
-    canvas.drawLine(Offset(0.5, cy), Offset(size.width - 0.5, cy), paint);
+  Widget build(BuildContext context) {
+    final colors = TimeItColors.of(context);
+    final fieldFill = Color.lerp(colors.bg, colors.surface, 0.22)!;
+    return Row(
+      children: [
+        Expanded(
+          child: Text(
+            'Times',
+            style: TextStyle(
+              fontWeight: FontWeight.w500,
+              color: colors.fg,
+              fontSize: 14,
+            ),
+          ),
+        ),
+        DecoratedBox(
+          decoration: BoxDecoration(
+            color: fieldFill,
+            borderRadius: AppTheme.corners,
+            border: Border.all(color: colors.line),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              IconButton(
+                onPressed: value > 1 ? () => onNudge(value - 1) : null,
+                tooltip: 'Decrease',
+                visualDensity: VisualDensity.compact,
+                style: IconButton.styleFrom(
+                  foregroundColor: colors.fg,
+                  disabledForegroundColor: colors.mute.withValues(alpha: 0.35),
+                  padding: const EdgeInsets.all(8),
+                ).copyWith(
+                  overlayColor: AppTheme.pressOverlay(
+                    pressed: colors.accent.withValues(alpha: 0.20),
+                    hovered: colors.accent.withValues(alpha: 0.10),
+                  ),
+                ),
+                icon: const Icon(Icons.remove, size: 20),
+              ),
+              Material(
+                color: Colors.transparent,
+                child: InkWell(
+                  onTap: onPick,
+                  borderRadius: AppTheme.corners,
+                  child: SizedBox(
+                    width: _roundsTwoDigitWidth(colors.fg),
+                    child: Text(
+                      '$value',
+                      textAlign: TextAlign.center,
+                      style: AppTheme.header.copyWith(
+                        fontSize: 16,
+                        color: colors.fg,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              IconButton(
+                onPressed: value < 99 ? () => onNudge(value + 1) : null,
+                tooltip: 'Increase',
+                visualDensity: VisualDensity.compact,
+                style: IconButton.styleFrom(
+                  foregroundColor: colors.fg,
+                  disabledForegroundColor: colors.mute.withValues(alpha: 0.35),
+                  padding: const EdgeInsets.all(8),
+                ).copyWith(
+                  overlayColor: AppTheme.pressOverlay(
+                    pressed: colors.accent.withValues(alpha: 0.20),
+                    hovered: colors.accent.withValues(alpha: 0.10),
+                  ),
+                ),
+                icon: const Icon(Icons.add, size: 20),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
   }
-
-  @override
-  bool shouldRepaint(covariant _PlusPainter oldDelegate) =>
-      oldDelegate.color != color;
 }
 
 class _SheetPhaseOption extends StatelessWidget {
@@ -992,7 +1106,7 @@ class _SheetPhaseOption extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: AppTheme.corners,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           child: Row(
@@ -1064,7 +1178,7 @@ Widget _stackProxyDecorator(
   int index,
   Animation<double> animation,
 ) {
-  return _dragProxyDecorator(child, index, animation, radius: 999);
+  return _dragProxyDecorator(child, index, animation, radius: AppTheme.corner);
 }
 
 Widget _roundProxyDecorator(
@@ -1072,7 +1186,27 @@ Widget _roundProxyDecorator(
   int index,
   Animation<double> animation,
 ) {
-  return _dragProxyDecorator(child, index, animation, radius: 16);
+  return _dragProxyDecorator(child, index, animation, radius: AppTheme.corner);
+}
+
+/// Shared outline for a phase stack (simple editor or one advanced round).
+class _PhaseStackCard extends StatelessWidget {
+  const _PhaseStackCard({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = TimeItColors.of(context);
+    return Material(
+      color: colors.surface,
+      elevation: 0,
+      shadowColor: Colors.transparent,
+      shape: AppTheme.shape(side: BorderSide(color: colors.line)),
+      clipBehavior: Clip.antiAlias,
+      child: child,
+    );
+  }
 }
 
 class _StepTile extends StatelessWidget {
@@ -1080,6 +1214,7 @@ class _StepTile extends StatelessWidget {
     super.key,
     required this.index,
     required this.step,
+    required this.showDividerBelow,
     required this.onType,
     required this.onDuration,
     required this.onDelete,
@@ -1087,81 +1222,84 @@ class _StepTile extends StatelessWidget {
 
   final int index;
   final IntervalStep step;
+  final bool showDividerBelow;
   final VoidCallback onType;
   final VoidCallback onDuration;
   final VoidCallback onDelete;
 
-  static const _radius = BorderRadius.all(Radius.circular(999));
-
   @override
   Widget build(BuildContext context) {
     final colors = TimeItColors.of(context);
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
-      child: Material(
-        color: colors.surface,
-        elevation: 0,
-        shadowColor: Colors.transparent,
-        shape: StadiumBorder(
-          side: BorderSide(color: colors.line),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(4, 4, 4, 4),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              ReorderableDragStartListener(
-                index: index,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
-                  child: Icon(Icons.drag_handle, color: colors.mute),
-                ),
-              ),
-              Expanded(
-                child: InkWell(
-                  onTap: onType,
-                  borderRadius: _radius,
+    return Material(
+      color: colors.surface,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(4, 0, 4, 0),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                ReorderableDragStartListener(
+                  index: index,
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 10),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Container(
-                          width: 10,
-                          height: 10,
-                          decoration: BoxDecoration(
-                            color: PhaseColors.of(step.type),
-                            shape: BoxShape.circle,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 6,
+                      vertical: 10,
+                    ),
+                    child: Icon(Icons.drag_handle, color: colors.mute),
+                  ),
+                ),
+                Expanded(
+                  child: InkWell(
+                    onTap: onType,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 10),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Container(
+                            width: 10,
+                            height: 10,
+                            decoration: BoxDecoration(
+                              color: PhaseColors.of(step.type),
+                              shape: BoxShape.circle,
+                            ),
                           ),
-                        ),
-                        const SizedBox(width: 10),
-                        Text(
-                          step.type.label,
-                          style: const TextStyle(
-                            fontWeight: FontWeight.w500,
-                            height: 1.1,
+                          const SizedBox(width: 10),
+                          Text(
+                            step.type.label,
+                            style: const TextStyle(
+                              fontWeight: FontWeight.w500,
+                              height: 1.1,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ),
-              ),
-              TextButton(
-                onPressed: onDuration,
-                child: Text(
-                  formatSeconds(step.seconds),
-                  style: AppTheme.header.copyWith(fontSize: 16),
+                TextButton(
+                  onPressed: onDuration,
+                  child: Text(
+                    formatSeconds(step.seconds),
+                    style: AppTheme.header.copyWith(fontSize: 16),
+                  ),
                 ),
-              ),
-              IconButton(
-                onPressed: onDelete,
-                icon: const Icon(Icons.close),
-              ),
-            ],
+                IconButton(
+                  onPressed: onDelete,
+                  icon: const Icon(Icons.close),
+                ),
+              ],
+            ),
           ),
-        ),
+          if (showDividerBelow)
+            Divider(
+              height: 1,
+              thickness: 1,
+              color: colors.line,
+            ),
+        ],
       ),
     );
   }
@@ -1306,7 +1444,7 @@ class _DurationWheelSheetState extends State<_DurationWheelSheet> {
     final fieldFill = Color.lerp(colors.bg, colors.surface, 0.22)!;
     final border = OutlineInputBorder(
       borderSide: BorderSide(color: colors.line),
-      borderRadius: BorderRadius.circular(10),
+      borderRadius: AppTheme.corners,
     );
 
     return SafeArea(
@@ -1369,7 +1507,7 @@ class _DurationWheelSheetState extends State<_DurationWheelSheet> {
                 enabledBorder: border,
                 focusedBorder: OutlineInputBorder(
                   borderSide: BorderSide(color: colors.accent, width: 1.5),
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: AppTheme.corners,
                 ),
               ),
             ),

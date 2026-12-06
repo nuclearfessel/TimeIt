@@ -164,7 +164,7 @@ class HomeScreen extends StatelessWidget {
                                       height: 4,
                                       decoration: BoxDecoration(
                                         color: colors.line,
-                                        borderRadius: BorderRadius.circular(999),
+                                        borderRadius: AppTheme.corners,
                                       ),
                                     ),
                                   ),
@@ -357,16 +357,16 @@ class _TimerCard extends StatelessWidget {
     final total = formatSeconds(timer.totalSeconds(skipLastRest: skipLastRest));
     final summary = timer.kind == TimerKind.simple
         ? '${timer.simpleSteps.length} phases · ${timer.rounds} rounds · $total'
-        : '${timer.advancedRoundCount} rounds · ${timer.advancedPhaseCount} phases · $total';
+        : '${timer.advancedRoundCount} rounds · ${timer.advancedRounds.fold<int>(0, (n, r) => n + r.repeats)} runs · $total';
 
     return Material(
       color: colors.surface,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: AppTheme.corners,
         side: BorderSide(color: colors.line),
       ),
       child: InkWell(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: AppTheme.corners,
         onTap: onStart,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 14, 8, 14),
@@ -426,10 +426,10 @@ class _NewTimerSheetOption extends StatelessWidget {
     final colors = TimeItColors.of(context);
     return Material(
       color: colors.bg,
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: AppTheme.corners,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: AppTheme.corners,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
           child: Column(
