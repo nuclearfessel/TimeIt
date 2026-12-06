@@ -116,6 +116,5 @@ Full detail: `.cursor/rules/workflow-triggers.mdc`.
 - Skip with owner scope: `docs only` / `no release builds` / `no TestFlight`.
 
 ## Suggested next steps
-1. Say **`Go!`** to ship the Up Next strip fix on `feature-update-fixes` (colon + reserved height so the timer block does not jump).
-2. Confirm **v1.1.4** (or the new release) in TestFlight / App Store Connect after Actions succeed.
-3. Optional later: spoken phase names or fully custom sound files.
+1. Confirm **v1.1.5** in TestFlight / App Store Connect after Actions succeed.
+2. Optional later: spoken phase names or fully custom sound files.
