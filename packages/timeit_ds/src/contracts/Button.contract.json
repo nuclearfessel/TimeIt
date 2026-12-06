@@ -1,0 +1,48 @@
+{
+  "name": "Button",
+  "opsStatus": "accepted",
+  "taxonomy": "atom",
+  "summary": "Primary actions — filled, outlined, or text; uses Foundations button size/color tokens.",
+  "figma": {
+    "source": "figma",
+    "fileKey": "Od2k1UKepsn9MCVPH6nyiu",
+    "nodeId": "3:55"
+  },
+  "props": [],
+  "behaviors": [
+    "hover",
+    "focus-visible",
+    "disabled"
+  ],
+  "docs": {
+    "summary": "Flutter TimeItButton in lib/src/components/button.dart. Related Figma sets: Outlined 3:41, Text 3:42. Run-screen inverted chrome uses TimeItOnChromeButton (same visual as shipped run controls).",
+    "whenToUse": [
+      "Primary and secondary CTAs (home empty state, editor, dialogs).",
+      "compact: true for app-bar and dialog actions."
+    ],
+    "whenNotToUse": [
+      "Icon-only actions — use Icon Button.",
+      "Phase add cues — use Phase Chip.",
+      "Start/Pause/Reset/Skip on phase fill — use TimeItOnChromeButton."
+    ],
+    "a11y": [
+      "Label from child text.",
+      "Disabled when onPressed is null."
+    ],
+    "do": [
+      "Use Foundations TimeItSize.button* and TimeItColorSemantic overlays.",
+      "Keep shipped app padding (22×14) unless compact."
+    ],
+    "dont": [
+      "Hardcode padding or accent hex in call sites.",
+      "Restyle the product away from Figma / shipped look."
+    ],
+    "related": [
+      "IconButton",
+      "PhaseChip"
+    ]
+  },
+  "storybook": {
+    "title": "Components/Button"
+  }
+}

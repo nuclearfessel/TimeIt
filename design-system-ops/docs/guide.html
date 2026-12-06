@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Guide — design-system-ops</title>
+    <meta
+      name="description"
+      content="Install and use design-system-ops: attach an agent, classify maturity, connect a design system, Check! health."
+    />
+    <link rel="icon" href="brand/Favicon/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=dark_mode,light_mode"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="site.css" />
+    <script src="theme.js"></script>
+  </head>
+  <body class="guide-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="site-brand" href="./">
+          <img
+            class="brand-lockup brand-lockup--light"
+            src="brand/SVG/dso-lockup-colour-light.svg"
+            alt="design-system-ops"
+            width="260"
+            height="28"
+          />
+          <img
+            class="brand-lockup brand-lockup--dark"
+            src="brand/SVG/dso-lockup-colour-dark.svg"
+            alt=""
+            width="260"
+            height="28"
+          />
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="./">Home</a>
+          <a href="guide.html" aria-current="page">Guide</a>
+          <a href="cheatsheet.html">Cheat sheet</a>
+          <a href="https://github.com/nuclearfessel/design-system-ops">GitHub</a>
+          <button type="button" class="theme-toggle" data-theme-toggle>
+            <span class="theme-icon-stack" aria-hidden="true">
+              <span class="material-symbols-outlined theme-icon theme-icon--light">light_mode</span>
+              <span class="material-symbols-outlined theme-icon theme-icon--dark">dark_mode</span>
+            </span>
+          </button>
+        </nav>
+      </header>
+
+      <div class="guide-layout">
+        <details class="toc-panel" open>
+          <summary class="toc-panel-summary">On this page</summary>
+          <nav class="guide-toc" aria-label="Guide sections">
+            <ul>
+              <li>
+                <details class="guide-toc-acc">
+                  <summary><a href="#skills">How the skills work</a></summary>
+                  <ul>
+                    <li><a href="#skills-markdown">Plain Markdown</a></li>
+                    <li><a href="#skills-profile">Profile adapter</a></li>
+                    <li><a href="#skills-loop">Same loop</a></li>
+                    <li><a href="#skills-gated">Human-gated</a></li>
+                    <li><a href="#skills-truth">Health truth</a></li>
+                  </ul>
+                </details>
+              </li>
+              <li>
+                <details class="guide-toc-acc">
+                  <summary><a href="#authority">Who does what</a></summary>
+                  <ul>
+                    <li><a href="#authority-author">Author</a></li>
+                    <li><a href="#authority-refuse">Refuse</a></li>
+                    <li><a href="#authority-display">Display</a></li>
+                    <li><a href="#authority-where">Where it lives</a></li>
+                    <li><a href="#authority-contracts">Propose → accept</a></li>
+                  </ul>
+                </details>
+              </li>
+              <li>
+                <details class="guide-toc-acc">
+                  <summary><a href="#install">Install &amp; use</a></summary>
+                  <ul>
+                    <li><a href="#prereqs">Prerequisites</a></li>
+                    <li><a href="#attach">Attach an agent</a></li>
+                    <li><a href="#setup">Run setup</a></li>
+                    <li><a href="#classify">Classify reference</a></li>
+                    <li><a href="#design-only">Design-only</a></li>
+                    <li><a href="#disconnected">Disconnected</a></li>
+                    <li><a href="#operate">Check health &amp; ship</a></li>
+                  </ul>
+                </details>
+              </li>
+              <li>
+                <details class="guide-toc-acc">
+                  <summary><a href="#companions">MCP &amp; Monitor</a></summary>
+                  <ul>
+                    <li><a href="#companions-ops">Playbook</a></li>
+                    <li><a href="#companions-mcp">Console MCP</a></li>
+                    <li><a href="#companions-monitor">Monitor</a></li>
+                    <li><a href="#companions-boards">Shipping vs Lab</a></li>
+                    <li><a href="#companions-together">How they fit</a></li>
+                  </ul>
+                </details>
+              </li>
+              <li><a href="#rules">Hard rules</a></li>
+              <li><a href="cheatsheet.html">Cheat sheet →</a></li>
+            </ul>
+          </nav>
+        </details>
+        <script>
+          (function () {
+            var panel = document.currentScript && document.currentScript.previousElementSibling;
+            if (!panel || !panel.classList.contains("toc-panel")) return;
+            try {
+              panel.open = window.matchMedia("(min-width: 881px)").matches;
+            } catch (error) {
+              panel.open = true;
+            }
+          })();
+        </script>
+
+        <main id="main" class="guide-main">
+          <h1>Install &amp; use</h1>
+          <p class="lede">
+            Get the ops skills onto a target design system. For every prompt and gate step, use the
+            <a href="cheatsheet.html">command cheat sheet</a>.
+          </p>
+
+          <h2 id="skills">How the skills work</h2>
+          <ol class="compact">
+            <li id="skills-markdown">
+              <strong>Plain Markdown, any agent.</strong>
+              <code>AGENTS.md</code> + <code>playbook/</code> in context. Follow <code>AGENTS.md</code>.
+            </li>
+            <li id="skills-profile">
+              <strong>Profile adapts the system.</strong>
+              <code>ds.profile.json</code> holds paths, Figma keys, lanes — not React/Storybook defaults.
+            </li>
+            <li id="skills-loop">
+              <strong>Same loop on every stack.</strong>
+              Inventory → classify → profile → scaffold/connect → contracts →
+              <span class="cmd">Check!</span> → <span class="cmd-new">New!</span> /
+              <span class="cmd-go">Go!</span>.
+            </li>
+            <li id="skills-gated">
+              <strong>Human-gated commands.</strong>
+              Quoting a command while explaining does not run it.
+            </li>
+            <li id="skills-truth">
+              <strong>Health truth depends on maturity.</strong>
+              AI authors contracts; <span class="cmd">Check!</span> refuses; Monitor only displays.
+              Monitor packs are never pass/fail. Early on, Desktop Bridge reads live Figma as what exists.
+              Once contracts are paired (Disconnected / Wired), neither Figma nor code alone wins —
+              <span class="cmd">Check!</span> judges both against the contract.
+            </li>
+          </ol>
+
+          <h2 id="authority">Who does what</h2>
+          <p class="lede">
+            One line to remember:
+            <strong>AI authors contracts; <span class="cmd">Check!</span> refuses; Monitor only displays.</strong>
+          </p>
+          <p>
+            This is the <strong>meat of the skills</strong>, not marketing for this site.
+            The same rules live in <code>AGENTS.md</code>, the playbook refs, and the Check! scripts —
+            so any agent that loads the kit behaves this way.
+          </p>
+
+          <div class="split-flow" aria-label="Authority split">
+            <div class="card" id="authority-author">
+              <p class="card-kicker">01 · Author</p>
+              <h3>You + AI</h3>
+              <p>
+                Interview once. Draft stubs. Pair Figma nodes when it’s unambiguous.
+                Soft answers live in <code>ds.intent.json</code> — Check! never re-asks.
+              </p>
+            </div>
+            <div class="card" id="authority-refuse">
+              <p class="card-kicker">02 · Refuse</p>
+              <h3><span class="cmd">Check!</span></h3>
+              <p>
+                Same inputs → same pass/fail. Reads <code>ds.profile.json</code> + contracts + live Bridge.
+                Proposed stubs fail until you accept them. Never invents Agree.
+              </p>
+            </div>
+            <div class="card" id="authority-display">
+              <p class="card-kicker">03 · Display</p>
+              <h3>Monitor</h3>
+              <p>
+                Optional board. Shows the last gate receipt
+                (<code>.tmp/check-status-pack.json</code>). Soft-skip if missing.
+                Packs are reports — not truth.
+              </p>
+            </div>
+          </div>
+
+          <h3 id="authority-where">Where the rules live</h3>
+          <ul class="compact">
+            <li><code>AGENTS.md</code> — entrypoint agents must follow</li>
+            <li><code>playbook/reference/determinism.md</code> + <code>check-gate.md</code> — the refuse rules</li>
+            <li>Check! scripts + <code>propose-contracts</code> — enforce proposed vs accepted</li>
+            <li>This Guide / site — same story, for humans</li>
+          </ul>
+
+          <h3 id="authority-contracts">Propose → accept → pair</h3>
+          <ol class="compact">
+            <li>Propose stubs (agent or CLI) with <code>opsStatus: proposed</code>.</li>
+            <li>You review and set <code>opsStatus: accepted</code>.</li>
+            <li>Attach a live <code>figma.nodeId</code> via Desktop Bridge when pairing.</li>
+            <li>Say <span class="cmd">Check!</span> — unpaired or proposed work fails until it’s real.</li>
+          </ol>
+          <pre>node bin/propose-contracts.mjs --target &lt;folder&gt; --name Button</pre>
+          <p class="note">
+            Full write-up:
+            <a href="https://github.com/nuclearfessel/design-system-ops/blob/master/playbook/reference/determinism.md">determinism.md</a>.
+          </p>
+
+          <h2 id="install">Install &amp; use</h2>
+
+          <h3 id="prereqs">1. Prerequisites</h3>
+          <ul class="compact">
+            <li>Node.js <strong>≥ 20</strong></li>
+            <li>This kit next to (or reachable from) the <strong>target</strong> design-system repo</li>
+            <li>
+              For Figma gates:
+              <strong>Figma Desktop</strong> +
+              <a href="https://docs.figma-console-mcp.southleft.com/">Figma Console MCP / Desktop Bridge</a>
+              — not the official Figma plugin MCP
+            </li>
+            <li>
+              Optional: a Monitor board next to your DS
+              (<code>figma-console-monitor</code> or Lab) for status reporting only —
+              see <a href="#companions-boards">Shipping vs Lab</a>
+            </li>
+          </ul>
+
+          <h3 id="attach">2. Attach an agent</h3>
+          <p>
+            Add this repo (or at least <code>AGENTS.md</code> + <code>playbook/</code>) to the agent’s context
+            and tell it to follow
+            <a href="https://github.com/nuclearfessel/design-system-ops/blob/master/AGENTS.md"><code>AGENTS.md</code></a>.
+          </p>
+          <div class="prompt">
+            <label>Say</label>
+            <pre>Follow design-system-ops AGENTS.md.</pre>
+          </div>
+
+          <h3 id="setup">3. Run setup</h3>
+          <p class="lede">
+            The setup wizard is a short interview. It asks where your system is today, where files should
+            live, and a few preferences — then prepares the folder for you.
+          </p>
+
+          <div class="setup-flow" aria-label="Setup flow">
+            <div class="setup-flow-step">
+              <p class="card-kicker">01</p>
+              <h3>Answer questions</h3>
+              <p>Maturity, folder, Figma keys, lanes.</p>
+            </div>
+            <div class="setup-flow-step">
+              <p class="card-kicker">02</p>
+              <h3>Optional clone</h3>
+              <p>Paste a GitHub/GitLab URL into an empty folder.</p>
+            </div>
+            <div class="setup-flow-step">
+              <p class="card-kicker">03</p>
+              <h3>Two files</h3>
+              <p>Intent (answers) + profile (what the agent uses).</p>
+            </div>
+            <div class="setup-flow-step">
+              <p class="card-kicker">04</p>
+              <h3>Apply templates</h3>
+              <p>Optional ops overlay — never restyles your UI.</p>
+            </div>
+            <div class="setup-flow-step">
+              <p class="card-kicker">05</p>
+              <h3>You stay in charge</h3>
+              <p>Pair contracts; say Check! / Go! when you mean them.</p>
+            </div>
+          </div>
+
+          <div class="two-files" aria-label="Intent vs profile">
+            <div class="card">
+              <p class="card-kicker">Your answers</p>
+              <h3><code>ds.intent.json</code></h3>
+              <p>Interview audit trail. Check! never reads it and must not re-interview.</p>
+            </div>
+            <div class="card">
+              <p class="card-kicker">What gates use</p>
+              <h3><code>ds.profile.json</code></h3>
+              <p>Paths, Figma keys, and which health lanes are on — runtime policy only.</p>
+            </div>
+          </div>
+
+          <p>From the <strong>kit</strong> root:</p>
+          <pre>npm run setup -- --target &lt;folder&gt;
+# or
+node bin/setup-wizard.mjs --target &lt;folder&gt;</pre>
+          <div class="prompt">
+            <label>Or say to the agent</label>
+            <pre>Run the setup wizard. Interview me and write ds.intent.json and ds.profile.json.</pre>
+          </div>
+          <p class="note">
+            Full question list:
+            <a href="https://github.com/nuclearfessel/design-system-ops/blob/master/playbook/reference/setup-wizard.md">setup-wizard.md</a>.
+            Manual <code>apply-templates</code> remains available if you skip the wizard.
+          </p>
+
+          <h3 id="classify">4. Classify reference</h3>
+          <p>
+            The wizard is choosing among these stages. You can still map them by hand.
+            Do not restyle product components.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Stage</th>
+                <th>In plain terms</th>
+                <th>Mode</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Infancy</strong></td>
+                <td>Mostly Figma; little or no product code / host</td>
+                <td><code>greenfield</code></td>
+              </tr>
+              <tr>
+                <td><strong>Partial</strong></td>
+                <td>Some code and Figma, with gaps</td>
+                <td><code>fill-gaps</code></td>
+              </tr>
+              <tr>
+                <td><strong>Disconnected</strong></td>
+                <td>Figma and code both exist; not paired yet</td>
+                <td><code>connect</code></td>
+              </tr>
+              <tr>
+                <td><strong>Wired</strong></td>
+                <td>Profile, contracts, checks, and monitor hook in place</td>
+                <td>Operate</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="grid-3 outcome-cards" aria-label="Setup outcomes">
+            <div class="card">
+              <p class="card-kicker">Outcome</p>
+              <h3><a href="#design-only">Design-only</a></h3>
+              <p>Figma-first ops-home. Live Figma is the practical authority until code appears.</p>
+            </div>
+            <div class="card">
+              <p class="card-kicker">Outcome</p>
+              <h3>Partial</h3>
+              <p>Fill gaps; turn on only the lanes you have. Start pairing what you can.</p>
+            </div>
+            <div class="card">
+              <p class="card-kicker">Outcome</p>
+              <h3><a href="#disconnected">Disconnected</a></h3>
+              <p>Both sides exist. Contracts define the pair — never invent Agree.</p>
+            </div>
+          </div>
+
+          <h3 id="design-only">Design-only (Infancy)</h3>
+          <p>
+            No usable product code — and maybe no GitHub/GitLab host yet. Easiest: run the wizard and
+            pick “Mostly Figma only,” or use
+            <code>--preset infancy</code>. That creates a thin ops folder, writes intent + profile, and
+            can apply greenfield templates. Check! stays Figma-first; push soft-skips until a remote exists.
+          </p>
+          <p class="note">
+            Playbook:
+            <a href="https://github.com/nuclearfessel/design-system-ops/blob/master/playbook/reference/design-only.md">design-only.md</a>.
+          </p>
+
+          <h3 id="disconnected">Disconnected (unpaired)</h3>
+          <p>
+            Figma and code both exist but aren’t wired for parity. Easiest: wizard → “not paired yet,”
+            optional git clone into an empty folder, then <code>--mode connect</code>. Pair contracts
+            gradually. Unpaired gaps are real findings or deferred with blockers — never invent Agree.
+          </p>
+          <p class="note">
+            Playbook:
+            <a href="https://github.com/nuclearfessel/design-system-ops/blob/master/playbook/reference/connect-existing.md">connect-existing.md</a>.
+          </p>
+
+          <h3 id="operate">5. Check health and ship</h3>
+          <p class="lede">
+            Check! writes a lane receipt to <code>.tmp/check-status-pack.json</code>, then may soft-report to the Monitor.
+            It does not re-run setup.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Command</th>
+                <th>Meaning</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="cmd">Check!</span></td>
+                <td>Gate the design system. Fix findings. Do not commit.</td>
+              </tr>
+              <tr>
+                <td><span class="cmd-new">New!</span></td>
+                <td>Recreate branch <code>updates-fixes</code> from latest default branch.</td>
+              </tr>
+              <tr>
+                <td><span class="cmd-go">Go!</span></td>
+                <td>Ship the <strong>target design system</strong>. Never ship the monitor.</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>Full command surface: <a href="cheatsheet.html">Cheat sheet</a>.</p>
+
+          <h2 id="companions">How this kit fits with Console MCP &amp; Monitor</h2>
+          <p class="lede">
+            You don’t need every piece on day one, but it helps to know who does what.
+          </p>
+
+          <div class="grid-3 companions">
+            <div class="card" id="companions-ops">
+              <p class="card-kicker">Playbook</p>
+              <h3>design-system-ops</h3>
+              <p>
+                The agent follows <code>AGENTS.md</code> on your design system: profile, contracts,
+                <span class="cmd">Check!</span>, <span class="cmd-new">New!</span>,
+                <span class="cmd-go">Go!</span>. It uses MCP to sample live Figma, compares against
+                contracts when paired, and may report into the Monitor afterward — it never ships the Monitor.
+              </p>
+            </div>
+            <div class="card" id="companions-mcp">
+              <p class="card-kicker">Live pipe</p>
+              <h3><a href="https://docs.figma-console-mcp.southleft.com/">Console MCP</a></h3>
+              <p>
+                Desktop Bridge inside Figma Desktop — not the official plugin MCP. Reconnects, lists
+                open files, refreshes variables, attaches <code>figma.nodeId</code> when pairing.
+                Without Bridge, offline lanes still run; Figma Agree isn’t available.
+              </p>
+            </div>
+            <div class="card" id="companions-monitor">
+              <p class="card-kicker">Display</p>
+              <h3><a href="https://nuclearfessel.github.io/figma-console-monitor/">Monitor</a></h3>
+              <p>
+                Optional board for the last <span class="cmd">Check!</span> receipt.
+                Shipping or Lab — same rules. Missing board = soft-skip.
+                Never edit or ship either from here.
+              </p>
+            </div>
+          </div>
+
+          <h3 id="companions-boards">Shipping Monitor vs Lab</h3>
+          <p class="lede">
+            One kit, two possible boards. Same report. Neither ships with <span class="cmd-go">Go!</span>.
+          </p>
+
+          <h4>How to hook one up</h4>
+          <ol class="compact">
+            <li>Clone the board next to your design system (or set an env to its folder).</li>
+            <li>Say <span class="cmd">Check!</span> — ops reports a pack if it finds a board.</li>
+            <li>No board? Check! still finishes. Nothing claims “Monitor updated.”</li>
+          </ol>
+
+          <table class="table-lead">
+            <thead>
+              <tr>
+                <th>Board</th>
+                <th>Folder name</th>
+                <th>Env (optional)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Shipping <span class="note">(default)</span></td>
+                <td><code>figma-console-monitor</code></td>
+                <td><code>FIGMA_CONSOLE_MONITOR_ROOT</code></td>
+              </tr>
+              <tr>
+                <td>Lab</td>
+                <td><code>figma-console-monitor-lab</code></td>
+                <td><code>FIGMA_CONSOLE_MONITOR_LAB_ROOT</code></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <ul class="compact">
+            <li><strong>Use Lab on purpose:</strong> set the Lab env (or point the shipping env at Lab).</li>
+            <li><strong>Both folders present:</strong> shipping wins unless Lab is selected via env/profile.</li>
+            <li><strong>Never:</strong> edit Monitor source, or <span class="cmd-new">New!</span> / <span class="cmd-go">Go!</span> either board from DS ops.</li>
+          </ul>
+          <p class="note">
+            Deep ref:
+            <a href="https://github.com/nuclearfessel/design-system-ops/blob/master/playbook/reference/monitor.md">monitor.md</a>.
+          </p>
+
+          <h3 id="companions-together">How they fit together</h3>
+          <ol class="compact">
+            <li>You attach this kit; the agent follows <code>AGENTS.md</code> on your design system.</li>
+            <li>For Figma gates, it uses Console MCP + Desktop Bridge against the live file.</li>
+            <li>
+              <span class="cmd">Check!</span> fixes what it can, then may report into shipping Monitor or Lab.
+            </li>
+            <li>
+              <span class="cmd-new">New!</span> / <span class="cmd-go">Go!</span> ship the
+              <em>design system</em> (or this kit) — never either Monitor.
+            </li>
+          </ol>
+          <p class="note">
+            Also:
+            <a href="https://github.com/nuclearfessel/design-system-ops/blob/master/playbook/reference/check-gate.md">check-gate.md</a>.
+          </p>
+
+          <h2 id="rules">Hard rules</h2>
+          <p class="note">
+            AI authors contracts; <span class="cmd">Check!</span> refuses; Monitor only displays.
+            These keep the agent on <em>your</em> system — not on a default stack, a canned Agree report, or the monitor app.
+          </p>
+          <ol class="compact">
+            <li>
+              <strong>Stack-agnostic.</strong>
+              Follow <code>ds.profile.json</code> for paths, lanes, and tooling.
+              Do not assume React, Storybook, CSS variables, or any other stack just because an example profile uses them.
+            </li>
+            <li>
+              <strong>Bridge is live Figma evidence; contracts are Agree truth.</strong>
+              Read open files through a connected Desktop Bridge (refresh caches before Foundations audits).
+              Do not invent Agree from monitor packs, System Status snapshots, or stale JSON.
+              When contracts are paired, neither Figma nor code alone wins — both are judged against the schema.
+            </li>
+            <li>
+              <strong>Do not restyle product UI.</strong>
+              Ops wires profiles, contracts, and checks.
+              It does not rewrite product components to look like another design system.
+            </li>
+            <li>
+              <strong>Monitor is read/report-only.</strong>
+              Report into shipping or Lab when present; soft-skip if not.
+              Never edit or <span class="cmd-go">Go!</span> either board from DS ops.
+            </li>
+            <li>
+              <strong>Only the target ships via <span class="cmd-go">Go!</span>.</strong>
+              Ship the design system (or this kit) — never shipping Monitor or Lab.
+            </li>
+          </ol>
+
+          <footer class="site-footer">
+            <p class="site-footer-copy">
+              Canonical agent docs:
+              <a href="https://github.com/nuclearfessel/design-system-ops/blob/master/AGENTS.md">AGENTS.md</a>
+              ·
+              <a href="https://github.com/nuclearfessel/design-system-ops/tree/master/playbook">playbook/</a>
+            </p>
+            <span class="site-footer-dock" aria-hidden="true"></span>
+          </footer>
+        </main>
+      </div>
+    </div>
+
+    <button type="button" id="back-to-top" class="back-to-top" hidden>Back to top</button>
+    <script src="guide-toc.js" defer></script>
+    <script src="toc-active.js" defer></script>
+    <script src="toc-panel.js" defer></script>
+    <script src="back-to-top.js" defer></script>
+  </body>
+</html>

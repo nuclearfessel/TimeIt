@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "createdAt": "2026-12-06T02:43:50.728Z",
+  "updatedAt": "2026-12-06T02:45:00.000Z",
+  "name": "timeit_ds",
+  "maturityChoice": "partial",
+  "mode": "fill-gaps",
+  "targetPath": "D:\\ClaudeLocalExperiments\\Timed\\packages\\timeit_ds",
+  "cloneUrl": null,
+  "remoteReady": true,
+  "stackHint": "flutter",
+  "emphasis": "both",
+  "compositionAllowlistPrefixes": [],
+  "unpublishedPrefixAck": true,
+  "pairingBar": "named-list-first",
+  "figma": {
+    "foundationsFileKey": "jr4P6fM9lFaP3hBpxiA2sL",
+    "componentsFileKey": "Od2k1UKepsn9MCVPH6nyiu",
+    "fillFromBridgeLater": false
+  },
+  "lanesDesired": {
+    "contracts": true,
+    "lintTokens": true,
+    "docs": false,
+    "storybookLinks": false,
+    "interactions": false,
+    "consumer": false,
+    "systemStatus": true,
+    "figmaConsole": true,
+    "monitor": true
+  },
+  "monitor": true,
+  "notes": "Interview answers for TimeIt coded DS. Lives in the TimeIt monorepo (not a separate git remote). Runtime checks use ds.profile.json, not this file. First pairing focus after Foundations tokens: Button, then chips/cards/field/phase-band/digits/app-bar/segmented."
+}

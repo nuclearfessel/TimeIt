@@ -1,0 +1,17 @@
+---
+description: Check! runs enabled offline lanes plus Figma Console MCP gates (stack-agnostic via ds.profile.json)
+alwaysApply: true
+---
+
+# Check!
+
+These words are commands. Quoting them while defining or explaining the rule is not a command.
+
+When the user says **Check!**, follow the **ds-ops** skill `reference/check-gate.md`:
+
+1. Live Figma Console MCP only (reconnect + refreshCache). Never official Figma MCP for this gate.
+2. Run enabled offline `npm run check` lanes from `ds.profile.json` (skip disabled with Not checked).
+3. Figma-first subset when maturity is infancy; full B1–B6 when implementation lanes exist.
+4. Foundations audit on the profile Foundations file key; composition allowlist for figmaOnly noise.
+5. Write `.tmp/figma-system-status.json`, refresh system-status, report monitor (soft-skip if absent).
+6. Burn all severities; defer only with blockers. Check! does not commit — **Go!** ships.

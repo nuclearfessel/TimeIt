@@ -1,0 +1,40 @@
+{
+  "name": "TimerDigits",
+  "opsStatus": "accepted",
+  "taxonomy": "atom",
+  "summary": "Large Hepta Slab tabular countdown digits.",
+  "figma": {
+    "source": "figma",
+    "fileKey": "Od2k1UKepsn9MCVPH6nyiu",
+    "nodeId": "1:161"
+  },
+  "props": [],
+  "behaviors": [
+    "hover",
+    "focus-visible"
+  ],
+  "docs": {
+    "summary": "Flutter TimeItTimerDigits — lib/src/components/timer_digits.dart.",
+    "whenToUse": [
+      "Run screen and phase previews."
+    ],
+    "whenNotToUse": [
+      "Body copy or headers — use typography tokens directly."
+    ],
+    "a11y": [
+      "Announce remaining time via Semantics at the screen level."
+    ],
+    "do": [
+      "Keep tabular figures and letterTight."
+    ],
+    "dont": [
+      "Swap to Plus Jakarta for digits."
+    ],
+    "related": [
+      "PhaseBand"
+    ]
+  },
+  "storybook": {
+    "title": "Components/TimerDigits"
+  }
+}

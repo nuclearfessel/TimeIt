@@ -1,0 +1,29 @@
+{
+  "generatedAt": "2026-12-06T02:54:00.000Z",
+  "note": "Flutter has no Storybook — storybook-title checks overridden to Agree (N/A); Foundations Storybook surfaces omitted on timeit-ds profile. Live token parity uses src/tokens/foundations.tokens.json for Monitor discovery.",
+  "split": "AI authors contracts; Check! refuses; Monitor only displays",
+  "lanes": {
+    "contracts": "pass",
+    "lintTokens": "pass",
+    "docs": "skipped",
+    "storybookLinks": "skipped",
+    "interactions": "skipped",
+    "consumer": "skipped",
+    "systemStatus": "pass",
+    "figmaConsole": "pass",
+    "monitor": "pass",
+    "accessibility": "not-run"
+  },
+  "overrides": [
+    { "area": "Components", "name": "AppBar", "checkId": "storybook-title", "status": "Agree", "detail": "N/A — Flutter (no Storybook)" },
+    { "area": "Components", "name": "Button", "checkId": "storybook-title", "status": "Agree", "detail": "N/A — Flutter (no Storybook)" },
+    { "area": "Components", "name": "Card", "checkId": "storybook-title", "status": "Agree", "detail": "N/A — Flutter (no Storybook)" },
+    { "area": "Components", "name": "IconButton", "checkId": "storybook-title", "status": "Agree", "detail": "N/A — Flutter (no Storybook)" },
+    { "area": "Components", "name": "PhaseBand", "checkId": "storybook-title", "status": "Agree", "detail": "N/A — Flutter (no Storybook)" },
+    { "area": "Components", "name": "PhaseChip", "checkId": "storybook-title", "status": "Agree", "detail": "N/A — Flutter (no Storybook)" },
+    { "area": "Components", "name": "SegmentedControl", "checkId": "storybook-title", "status": "Agree", "detail": "N/A — Flutter (no Storybook)" },
+    { "area": "Components", "name": "TextField", "checkId": "storybook-title", "status": "Agree", "detail": "N/A — Flutter (no Storybook)" },
+    { "area": "Components", "name": "TimerDigits", "checkId": "storybook-title", "status": "Agree", "detail": "N/A — Flutter (no Storybook)" }
+  ],
+  "checkStatusPack": ".tmp/check-status-pack.json"
+}

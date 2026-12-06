@@ -1,0 +1,41 @@
+{
+  "name": "PhaseBand",
+  "opsStatus": "accepted",
+  "taxonomy": "molecule",
+  "summary": "Full-bleed phase-colored band with label and optional time; min-height 120.",
+  "figma": {
+    "source": "figma",
+    "fileKey": "Od2k1UKepsn9MCVPH6nyiu",
+    "nodeId": "1:173"
+  },
+  "props": [],
+  "behaviors": [
+    "hover",
+    "focus-visible"
+  ],
+  "docs": {
+    "summary": "Flutter TimeItPhaseBand — lib/src/components/phase_band.dart.",
+    "whenToUse": [
+      "Run screen phase background / phase preview blocks."
+    ],
+    "whenNotToUse": [
+      "Small phase cues — use Phase Chip."
+    ],
+    "a11y": [
+      "On-phase text stays white for contrast on phase fills."
+    ],
+    "do": [
+      "Honor TimeItSize.phaseBandMinHeight."
+    ],
+    "dont": [
+      "Use Soft elevation on the run band."
+    ],
+    "related": [
+      "TimerDigits",
+      "PhaseChip"
+    ]
+  },
+  "storybook": {
+    "title": "Components/PhaseBand"
+  }
+}

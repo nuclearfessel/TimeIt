@@ -1,0 +1,23 @@
+---
+description: All code changes happen on updates-fixes, never directly on master
+alwaysApply: true
+---
+
+# Work on updates-fixes
+
+This workspace is the **design-system-ops** kit. Every change starts on the **`updates-fixes`** branch — the same branch **New!** creates. This includes docs, playbook, templates, rules, and small edits. Planning mode does not waive it. The user does **not** need to say **New!** for you to use this branch.
+
+Before the first edit in a task:
+
+1. Check the current branch with `git branch --show-current`.
+2. If it is `master` (or any branch other than `updates-fixes`):
+   - If `updates-fixes` already exists locally, check it out and continue on it.
+   - If it does not exist, create it from the latest `master` and switch to it (`git checkout -b updates-fixes master` after fetching if needed).
+3. Do **not** invent other feature branch names. Always use `updates-fixes`.
+4. Leave `master` for merging a finished branch via **Go!**. Do not commit the work directly on `master`.
+
+**New!** still means “start fresh”: delete and recreate `updates-fixes` from the latest `master` (see the New! and Go! rule). Everyday work without **New!** reuses the existing `updates-fixes` branch.
+
+If the working tree already has unrelated uncommitted files, leave those files unstaged. Do not move or rewrite existing commits on `master` unless the user asks.
+
+If the user explicitly says work does **not** need to move onto `updates-fixes` yet, stay put until they say **New!** or otherwise lift that hold.

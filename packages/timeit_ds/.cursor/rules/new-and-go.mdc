@@ -1,0 +1,14 @@
+---
+description: Ship verbs for timeit_ds inside the TimeIt monorepo
+alwaysApply: false
+globs:
+  - packages/timeit_ds/**
+---
+
+# New! and Go! (timeit_ds)
+
+This package lives in the **TimeIt monorepo**. Root product rules win for branch names and app releases.
+
+- Product **`New!` / `Go!` / `implement`:** `.cursor/rules/workflow-triggers.mdc` → `feature-update-fixes`, app merge/release/TestFlight.
+- **Design-system-only ship:** only when the owner clearly means this package / ops kit — commit DS files on the current TimeIt feature branch; do **not** invent a parallel `updates-fixes` branch that fights TimeIt. Never ship a Monitor board.
+- **`Check!`:** allowed for this package anytime the owner says it (see `check-command.mdc`).

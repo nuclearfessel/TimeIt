@@ -1,27 +1,32 @@
 import 'package:flutter/material.dart';
+import 'package:timeit_ds/timeit_ds.dart';
 
 import '../models/phase_type.dart';
 
-/// Phase colors inspired by Okabe-Ito (work vermilion, rest blue, standby green).
+/// Maps app [PhaseType] → design-system [TimeItPhase].
+extension PhaseTypeDs on PhaseType {
+  TimeItPhase get asDs => switch (this) {
+        PhaseType.standby => TimeItPhase.standby,
+        PhaseType.work => TimeItPhase.work,
+        PhaseType.rest => TimeItPhase.rest,
+      };
+}
+
+/// Phase colors — same hex as Foundations `TimeItColorPrimitive` (const for guide literals).
 class PhaseColors {
   static const standby = Color(0xFF009E73);
   static const work = Color(0xFFD55E00);
   static const rest = Color(0xFF0072B2);
   static const complete = Color(0xFF111111);
 
-  static Color of(PhaseType type) {
-    switch (type) {
-      case PhaseType.standby:
-        return standby;
-      case PhaseType.work:
-        return work;
-      case PhaseType.rest:
-        return rest;
-    }
-  }
+  static Color of(PhaseType type) => switch (type) {
+        PhaseType.standby => standby,
+        PhaseType.work => work,
+        PhaseType.rest => rest,
+      };
 }
 
-/// App chrome colors that switch with Appearance (Light / Dark).
+/// App chrome colors — ThemeExtension bridge over [TimeItColorSemantic].
 class TimeItColors extends ThemeExtension<TimeItColors> {
   const TimeItColors({
     required this.bg,
@@ -39,27 +44,45 @@ class TimeItColors extends ThemeExtension<TimeItColors> {
   final Color mute;
   final Color accent;
 
-  static const dark = TimeItColors(
-    bg: Color(0xFF0B0B0C),
-    surface: Color(0xFF161618),
-    line: Color(0xFF2A2A2E),
-    fg: Color(0xFFF4F4F5),
-    mute: Color(0xFF9A9AA3),
-    accent: Color(0xFFD55E00),
-  );
+  factory TimeItColors.fromSemantic(TimeItColorSemantic s) => TimeItColors(
+        bg: s.bg,
+        surface: s.surface,
+        line: s.line,
+        fg: s.fg,
+        mute: s.mute,
+        accent: s.accent,
+      );
 
-  static const light = TimeItColors(
-    bg: Color(0xFFF7F6F3),
-    surface: Color(0xFFFFFFFF),
-    line: Color(0xFFD9D6CF),
-    fg: Color(0xFF161618),
-    mute: Color(0xFF6B6B76),
-    accent: Color(0xFFD55E00),
-  );
+  static final dark = TimeItColors.fromSemantic(TimeItColorSemantic.dark);
+  static final light = TimeItColors.fromSemantic(TimeItColorSemantic.light);
 
   static TimeItColors of(BuildContext context) {
     return Theme.of(context).extension<TimeItColors>() ?? TimeItColors.dark;
   }
+
+  TimeItColorSemantic get semantic => TimeItColorSemantic(
+        bg: bg,
+        surface: surface,
+        surfaceElevated: this == dark
+            ? TimeItColorSemantic.dark.surfaceElevated
+            : TimeItColorSemantic.light.surfaceElevated,
+        line: line,
+        border: line,
+        borderStrong: mute,
+        fg: fg,
+        mute: mute,
+        accent: accent,
+        onAccent: TimeItColorSemantic.light.onAccent,
+        error: TimeItColorSemantic.light.error,
+        phaseStandby: TimeItColorPrimitive.standby,
+        phaseWork: TimeItColorPrimitive.work,
+        phaseRest: TimeItColorPrimitive.rest,
+        phaseComplete: TimeItColorPrimitive.complete,
+        pressOnAccent: TimeItColorSemantic.light.pressOnAccent,
+        hoverOnAccent: TimeItColorSemantic.light.hoverOnAccent,
+        pressOnSurface: TimeItColorSemantic.light.pressOnSurface,
+        hoverOnSurface: TimeItColorSemantic.light.hoverOnSurface,
+      );
 
   @override
   TimeItColors copyWith({
@@ -95,10 +118,10 @@ class TimeItColors extends ThemeExtension<TimeItColors> {
 }
 
 class AppTheme {
-  /// Shared corner radius for cards, fields, chips, and buttons.
-  static const double corner = 8;
+  /// Shared corner radius — Foundations `radius/md`.
+  static const double corner = TimeItRadius.md;
 
-  static BorderRadius get corners => BorderRadius.circular(corner);
+  static BorderRadius get corners => TimeItRadius.control;
 
   static RoundedRectangleBorder shape({BorderSide side = BorderSide.none}) =>
       RoundedRectangleBorder(borderRadius: corners, side: side);
@@ -107,7 +130,7 @@ class AppTheme {
 
   static ThemeData light() => _build(Brightness.light, TimeItColors.light);
 
-  /// Clear press / hover / focus overlays for any ButtonStyle, light or dark.
+  /// Prefer [TimeItOverlays] for new code; kept for existing call sites.
   static WidgetStateProperty<Color?> pressOverlay({
     required Color pressed,
     Color? hovered,
@@ -124,10 +147,11 @@ class AppTheme {
   }
 
   static ThemeData _build(Brightness brightness, TimeItColors colors) {
-    final onAccentPress = Colors.white.withValues(alpha: 0.28);
-    final onAccentHover = Colors.white.withValues(alpha: 0.14);
-    final onSurfacePress = colors.accent.withValues(alpha: 0.20);
-    final onSurfaceHover = colors.accent.withValues(alpha: 0.10);
+    final semantic = TimeItColorSemantic.of(brightness);
+    final onAccentPress = semantic.pressOnAccent;
+    final onAccentHover = semantic.hoverOnAccent;
+    final onSurfacePress = semantic.pressOnSurface;
+    final onSurfaceHover = semantic.hoverOnSurface;
 
     final base = ThemeData(
       useMaterial3: true,
@@ -139,11 +163,11 @@ class AppTheme {
       colorScheme: ColorScheme(
         brightness: brightness,
         primary: colors.accent,
-        onPrimary: Colors.white,
+        onPrimary: semantic.onAccent,
         secondary: colors.accent,
-        onSecondary: Colors.white,
-        error: const Color(0xFFB00020),
-        onError: Colors.white,
+        onSecondary: semantic.onAccent,
+        error: semantic.error,
+        onError: semantic.onAccent,
         surface: colors.surface,
         onSurface: colors.fg,
         outline: colors.line,
@@ -152,13 +176,12 @@ class AppTheme {
     );
 
     final body = base.textTheme.apply(
-      fontFamily: 'PlusJakartaSans',
+      fontFamily: TimeItTypography.familyBody,
       bodyColor: colors.fg,
       displayColor: colors.fg,
     );
-    // Body / UI copy one step up (regular → medium). Headers stay Hepta Slab.
     TextStyle medium(TextStyle? s) =>
-        (s ?? const TextStyle()).copyWith(fontWeight: FontWeight.w500);
+        (s ?? const TextStyle()).copyWith(fontWeight: TimeItTypography.weightMedium);
 
     return base.copyWith(
       textTheme: body.copyWith(
@@ -176,12 +199,7 @@ class AppTheme {
         foregroundColor: colors.fg,
         elevation: 0,
         centerTitle: false,
-        titleTextStyle: TextStyle(
-          fontFamily: 'HeptaSlab',
-          fontWeight: FontWeight.w600,
-          fontSize: 22,
-          color: colors.fg,
-        ),
+        titleTextStyle: TimeItTypography.header.copyWith(color: colors.fg),
         iconTheme: IconThemeData(color: colors.fg),
         actionsIconTheme: IconThemeData(color: colors.fg),
       ),
@@ -192,115 +210,71 @@ class AppTheme {
       ),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
         backgroundColor: colors.accent,
-        foregroundColor: Colors.white,
+        foregroundColor: semantic.onAccent,
         splashColor: onAccentPress,
         focusColor: onAccentHover,
         hoverColor: onAccentHover,
         shape: shape(),
-        extendedPadding: const EdgeInsets.symmetric(horizontal: 22),
-        extendedIconLabelSpacing: 10,
-        extendedTextStyle: const TextStyle(
-          fontFamily: 'PlusJakartaSans',
-          fontWeight: FontWeight.w700,
-          fontSize: 15,
-          letterSpacing: 0.1,
+        extendedPadding: const EdgeInsets.symmetric(
+          horizontal: TimeItSize.fabPaddingX,
         ),
+        extendedIconLabelSpacing: 10,
+        extendedTextStyle: TimeItTypography.button,
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           backgroundColor: colors.accent,
-          foregroundColor: Colors.white,
-          padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
+          foregroundColor: semantic.onAccent,
+          padding: const EdgeInsets.symmetric(
+            horizontal: TimeItSize.buttonPaddingX,
+            vertical: TimeItSize.buttonPaddingY,
+          ),
           shape: shape(),
-          textStyle: const TextStyle(
-            fontFamily: 'PlusJakartaSans',
-            fontWeight: FontWeight.w700,
-            fontSize: 15,
-          ),
-        ).copyWith(
-          overlayColor: pressOverlay(
-            pressed: onAccentPress,
-            hovered: onAccentHover,
-          ),
-        ),
+          textStyle: TimeItTypography.button,
+        ).copyWith(overlayColor: TimeItOverlays.forAccent(semantic)),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: colors.fg,
-          side: BorderSide(color: colors.line),
-          padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
+          side: BorderSide(color: colors.line, width: TimeItBorder.button),
+          padding: const EdgeInsets.symmetric(
+            horizontal: TimeItSize.buttonPaddingX,
+            vertical: TimeItSize.buttonPaddingY,
+          ),
           shape: shape(),
-          textStyle: const TextStyle(
-            fontFamily: 'PlusJakartaSans',
-            fontWeight: FontWeight.w700,
-            fontSize: 15,
-          ),
-        ).copyWith(
-          overlayColor: pressOverlay(
-            pressed: onSurfacePress,
-            hovered: onSurfaceHover,
-          ),
-        ),
+          textStyle: TimeItTypography.button,
+        ).copyWith(overlayColor: TimeItOverlays.forSurface(semantic)),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           foregroundColor: colors.fg,
-          textStyle: const TextStyle(
-            fontFamily: 'PlusJakartaSans',
-            fontWeight: FontWeight.w500,
-          ),
-        ).copyWith(
-          overlayColor: pressOverlay(
-            pressed: onSurfacePress,
-            hovered: onSurfaceHover,
-          ),
-        ),
+          textStyle: TimeItTypography.body,
+        ).copyWith(overlayColor: TimeItOverlays.forSurface(semantic)),
       ),
       iconButtonTheme: IconButtonThemeData(
         style: IconButton.styleFrom(
           foregroundColor: colors.fg,
-        ).copyWith(
-          overlayColor: pressOverlay(
-            pressed: onSurfacePress,
-            hovered: onSurfaceHover,
-          ),
-        ),
+        ).copyWith(overlayColor: TimeItOverlays.forSurface(semantic)),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: colors.accent,
-          foregroundColor: Colors.white,
+          foregroundColor: semantic.onAccent,
           shape: shape(),
-        ).copyWith(
-          overlayColor: pressOverlay(
-            pressed: onAccentPress,
-            hovered: onAccentHover,
-          ),
-        ),
+        ).copyWith(overlayColor: TimeItOverlays.forAccent(semantic)),
       ),
       segmentedButtonTheme: SegmentedButtonThemeData(
         style: ButtonStyle(
-          overlayColor: pressOverlay(
-            pressed: onSurfacePress,
-            hovered: onSurfaceHover,
-          ),
+          overlayColor: TimeItOverlays.forSurface(semantic),
         ),
       ),
       chipTheme: ChipThemeData(
-        labelStyle: TextStyle(
-          fontFamily: 'PlusJakartaSans',
-          fontWeight: FontWeight.w500,
-          color: colors.fg,
-        ),
+        labelStyle: TimeItTypography.body.copyWith(color: colors.fg),
       ),
       dividerColor: colors.line,
       snackBarTheme: SnackBarThemeData(
         backgroundColor: colors.surface,
-        contentTextStyle: TextStyle(
-          fontFamily: 'PlusJakartaSans',
-          fontWeight: FontWeight.w500,
-          color: colors.fg,
-        ),
+        contentTextStyle: TimeItTypography.body.copyWith(color: colors.fg),
       ),
       bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: colors.surface,
@@ -313,16 +287,9 @@ class AppTheme {
     );
   }
 
-  static const digits = TextStyle(
-    fontFamily: 'HeptaSlab',
-    fontWeight: FontWeight.w600,
-    fontFeatures: [FontFeature.tabularFigures()],
-    height: 1,
-    letterSpacing: -2,
-  );
+  /// Digits style without a fixed size — call sites set `fontSize`.
+  static final digits = TimeItTypography.digits.copyWith(fontSize: null);
 
-  static const header = TextStyle(
-    fontFamily: 'HeptaSlab',
-    fontWeight: FontWeight.w600,
-  );
+  /// Header style without a fixed size — call sites set `fontSize`.
+  static final header = TimeItTypography.header.copyWith(fontSize: null);
 }

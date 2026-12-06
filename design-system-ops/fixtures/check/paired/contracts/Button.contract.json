@@ -1,0 +1,30 @@
+{
+  "name": "Button",
+  "opsStatus": "accepted",
+  "taxonomy": "atom",
+  "summary": "Accepted paired Button contract for golden Check! fixture.",
+  "figma": {
+    "source": "figma",
+    "fileKey": "FIX_COMPONENTS",
+    "nodeId": "12:34"
+  },
+  "props": [
+    {
+      "name": "variant",
+      "values": ["primary", "secondary"],
+      "bindings": {
+        "figma": { "pairWith": "Variant" }
+      }
+    }
+  ],
+  "behaviors": ["hover", "focus-visible", "disabled"],
+  "docs": {
+    "summary": "Primary action control with paired Figma variants.",
+    "whenToUse": ["For the main action on a surface."],
+    "whenNotToUse": ["For navigation that should be a link."],
+    "a11y": ["Expose an accessible name and focus-visible styles."],
+    "do": ["Keep Figma variants paired to props."],
+    "dont": ["Hard-code colors outside tokens."],
+    "related": []
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "name": "disconnected-example",
+  "maturity": "disconnected",
+  "stack": "mixed",
+  "defaultBranch": "main",
+  "figma": {
+    "foundationsFileKey": "REPLACE_FOUNDATIONS_FILE_KEY",
+    "componentsFileKey": "REPLACE_COMPONENTS_FILE_KEY",
+    "recipesPageNodeId": null,
+    "patternsPageNodeId": null,
+    "compositionAllowlistPrefixes": ["Form", "Card Grid", "Hero", "Panel", "Page"]
+  },
+  "paths": {
+    "contractsDir": "ops/contracts",
+    "componentsDirs": ["packages/react/src/components", "packages/web-components/src"],
+    "tokensGlobs": ["packages/styles/**/*.{css,js,json}"],
+    "docsConfig": "packages/react/.storybook/main.js",
+    "consumerDirs": ["packages/react/examples"],
+    "scriptsDir": "ops/scripts/check",
+    "systemStatusSnapshot": "ops/system/system-status.snapshot.json",
+    "metricsJson": "ops/system/metrics/latest.json",
+    "metricsTs": "ops/system/metrics/latest.ts",
+    "componentsIndex": null
+  },
+  "exportStrategy": "package-exports",
+  "docs": { "system": "storybook", "titlePrefix": null },
+  "tokens": { "format": "style-dictionary" },
+  "lanes": {
+    "contracts": true,
+    "lintTokens": true,
+    "docs": false,
+    "storybookLinks": false,
+    "interactions": false,
+    "consumer": false,
+    "systemStatus": true,
+    "figmaConsole": true,
+    "monitor": true
+  },
+  "monitor": {
+    "rootEnv": "FIGMA_CONSOLE_MONITOR_ROOT",
+    "labRootEnv": "FIGMA_CONSOLE_MONITOR_LAB_ROOT",
+    "siblingName": "figma-console-monitor",
+    "siblingNames": ["figma-console-monitor", "figma-console-monitor-lab"]
+  },
+  "classPrefixes": ["cds", "bx"]
+}

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:timeit_ds/timeit_ds.dart';
 
 import '../models/alert_tone.dart';
 import '../services/cue_audio.dart';
@@ -21,15 +22,13 @@ class SettingsScreen extends StatelessWidget {
       animation: settings,
       builder: (context, _) {
         return Scaffold(
-          appBar: AppBar(
-            title: const Text('Settings'),
-          ),
+          appBar: const TimeItAppBar(title: 'Settings'),
           body: ListView(
             padding: EdgeInsets.fromLTRB(
-              16,
-              8,
-              16,
-              32 + MediaQuery.paddingOf(context).bottom,
+              TimeItSpace.insetMd,
+              TimeItSpace.s2,
+              TimeItSpace.insetMd,
+              TimeItSpace.s8 + MediaQuery.paddingOf(context).bottom,
             ),
             children: [
               _SectionLabel('Appearance'),
@@ -52,7 +51,7 @@ class SettingsScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 12),
-              SegmentedButton<AppAppearance>(
+              TimeItSegmented<AppAppearance>(
                 segments: const [
                   ButtonSegment(
                     value: AppAppearance.light,
@@ -223,57 +222,50 @@ class _AboutCard extends StatelessWidget {
         ? 'assets/brand/timeit-horizontal-dark.png'
         : 'assets/brand/timeit-horizontal-light.png';
 
-    return Material(
-      color: colors.surface,
-      shape: AppTheme.shape(side: BorderSide(color: colors.line)),
-      clipBehavior: Clip.antiAlias,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Align(
-              alignment: Alignment.centerLeft,
-              child: Image.asset(
-                wordmark,
-                height: 36,
-                filterQuality: FilterQuality.high,
-              ),
+    return TimeItCard(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Align(
+            alignment: Alignment.centerLeft,
+            child: Image.asset(
+              wordmark,
+              height: 36,
+              filterQuality: FilterQuality.high,
             ),
-            const SizedBox(height: 12),
-            Text(
-              'Workout interval timer · $_versionLabel',
-              style: TextStyle(
-                color: colors.mute,
-                fontWeight: FontWeight.w500,
-                fontSize: 13,
-              ),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            'Workout interval timer · $_versionLabel',
+            style: TextStyle(
+              color: colors.mute,
+              fontWeight: FontWeight.w500,
+              fontSize: 13,
             ),
-            const SizedBox(height: 4),
-            Text(
-              'Simple and advanced rounds — create and delete your own timers.',
-              style: TextStyle(
-                color: colors.mute,
-                fontWeight: FontWeight.w500,
-                fontSize: 13,
-                height: 1.35,
-              ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            'Simple and advanced rounds — create and delete your own timers.',
+            style: TextStyle(
+              color: colors.mute,
+              fontWeight: FontWeight.w500,
+              fontSize: 13,
+              height: 1.35,
             ),
-            const SizedBox(height: 8),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: TextButton.icon(
-                onPressed: () => _openGuide(context),
-                icon: const Icon(Icons.menu_book_outlined, size: 20),
-                label: const Text('User guide'),
-                style: TextButton.styleFrom(
-                  foregroundColor: colors.accent,
-                  padding: const EdgeInsets.symmetric(horizontal: 4),
-                ),
-              ),
+          ),
+          const SizedBox(height: 8),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TimeItButton(
+              label: 'User guide',
+              variant: TimeItButtonVariant.text,
+              compact: true,
+              icon: const Icon(Icons.menu_book_outlined, size: 20),
+              onPressed: () => _openGuide(context),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

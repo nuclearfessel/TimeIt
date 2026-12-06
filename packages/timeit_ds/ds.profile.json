@@ -1,0 +1,52 @@
+{
+  "name": "timeit_ds",
+  "maturity": "partial",
+  "stack": "flutter",
+  "defaultBranch": "main",
+  "figma": {
+    "foundationsFileKey": "jr4P6fM9lFaP3hBpxiA2sL",
+    "componentsFileKey": "Od2k1UKepsn9MCVPH6nyiu",
+    "recipesPageNodeId": null,
+    "patternsPageNodeId": null,
+    "compositionAllowlistPrefixes": []
+  },
+  "paths": {
+    "contractsDir": "src/contracts",
+    "componentsDirs": ["lib/src/components"],
+    "tokensGlobs": ["lib/src/tokens/**/*.dart"],
+    "docsConfig": null,
+    "consumerDirs": ["../../app/lib"],
+    "scriptsDir": "scripts/check",
+    "systemStatusSnapshot": "src/system/system-status.snapshot.json",
+    "metricsJson": "src/system/metrics/latest.json",
+    "metricsTs": "src/system/metrics/latest.ts",
+    "componentsIndex": null
+  },
+  "exportStrategy": "package-exports",
+  "docs": {
+    "system": "none",
+    "titlePrefix": null
+  },
+  "tokens": {
+    "format": "other"
+  },
+  "lanes": {
+    "contracts": true,
+    "lintTokens": true,
+    "docs": false,
+    "storybookLinks": false,
+    "interactions": false,
+    "consumer": false,
+    "systemStatus": true,
+    "figmaConsole": true,
+    "monitor": true
+  },
+  "monitor": {
+    "rootEnv": "FIGMA_CONSOLE_MONITOR_ROOT",
+    "labRootEnv": "FIGMA_CONSOLE_MONITOR_LAB_ROOT",
+    "siblingName": "figma-console-monitor",
+    "siblingNames": ["figma-console-monitor", "figma-console-monitor-lab"],
+    "note": "Monitor lives at ClaudeLocalExperiments/figma-console-monitor (not next to packages/). Set FIGMA_CONSOLE_MONITOR_ROOT when reporting. Active check profile: timeit-ds."
+  },
+  "classPrefixes": []
+}

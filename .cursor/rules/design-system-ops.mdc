@@ -1,0 +1,16 @@
+---
+description: When working on TimeIt's coded design system or the vendored ops kit.
+globs:
+  - packages/timeit_ds/**
+  - design-system-ops/**
+alwaysApply: false
+---
+
+For design-system work under `packages/timeit_ds/` or the kit under `design-system-ops/`:
+
+1. Follow `design-system-ops/AGENTS.md` and `design-system-ops/playbook/` (load order in that AGENTS file).
+2. Target DS root is `packages/timeit_ds/` (Flutter Foundations + Components). Run setup/Check! CLIs from `design-system-ops/` with `--target` pointing there.
+3. Figma: Foundations `jr4P6fM9lFaP3hBpxiA2sL`, Components `Od2k1UKepsn9MCVPH6nyiu`. Use Figma Console MCP / Desktop Bridge — not the official Figma plugin MCP.
+4. AI authors contracts; Check! refuses; Monitor only displays. Do not restyle product UI to another system.
+5. Product-wide rules in root `AGENTS.md` still apply (iOS/Android only, no Pomodoro, fonts, confirm outward actions).
+6. Ambiguous **New!** / **Go!**: ask. App ship = `.cursor/rules/workflow-triggers.mdc`. DS ship = DSO `ship-commands.md` for `packages/timeit_ds` / the kit — never ship a Monitor board.

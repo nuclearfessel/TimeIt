@@ -1,0 +1,41 @@
+{
+  "name": "Card",
+  "opsStatus": "accepted",
+  "taxonomy": "molecule",
+  "summary": "Surface or grouped (elevated) card with line border and 16 padding.",
+  "figma": {
+    "source": "figma",
+    "fileKey": "Od2k1UKepsn9MCVPH6nyiu",
+    "nodeId": "1:149"
+  },
+  "props": [],
+  "behaviors": [
+    "hover",
+    "focus-visible"
+  ],
+  "docs": {
+    "summary": "Flutter TimeItCard — lib/src/components/card.dart. Elevation 0; grouped uses surfaceElevated.",
+    "whenToUse": [
+      "Timer list rows, settings groups, editor stacks."
+    ],
+    "whenNotToUse": [
+      "Full-bleed phase backgrounds — use Phase Band."
+    ],
+    "a11y": [
+      "If onTap is set, ensure a clear name for the ink well."
+    ],
+    "do": [
+      "Keep elevation 0 for flat TimeIt chrome."
+    ],
+    "dont": [
+      "Add Material elevation shadows for default cards."
+    ],
+    "related": [
+      "TextField",
+      "PhaseChip"
+    ]
+  },
+  "storybook": {
+    "title": "Components/Card"
+  }
+}

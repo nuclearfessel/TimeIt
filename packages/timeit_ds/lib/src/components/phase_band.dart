@@ -1,0 +1,74 @@
+import 'package:flutter/material.dart';
+
+import '../tokens/color_semantic.dart';
+import '../tokens/size_component.dart';
+import '../tokens/typography.dart';
+import 'phase.dart';
+
+/// Phase Band — Figma `Phase Band` (Work / Standby / Rest).
+/// Full-bleed phase color with label + optional time; min height from tokens.
+class TimeItPhaseBand extends StatelessWidget {
+  const TimeItPhaseBand({
+    super.key,
+    required this.phase,
+    this.timeText,
+    this.label,
+    this.child,
+    this.expand = true,
+  });
+
+  final TimeItPhase phase;
+  final String? timeText;
+  final String? label;
+  final Widget? child;
+  final bool expand;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = TimeItColorSemantic.of(Theme.of(context).brightness);
+    final bg = phase.color(colors);
+    const onBg = Color(0xFFFFFFFF);
+
+    final content = Padding(
+      padding: const EdgeInsets.all(TimeItSize.cardPadding),
+      child: child ??
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                (label ?? phase.label).toUpperCase(),
+                style: TextStyle(
+                  fontFamily: TimeItTypography.familyBody,
+                  fontWeight: TimeItTypography.weightBold,
+                  fontSize: TimeItTypography.sizeSm,
+                  letterSpacing: 1.2,
+                  color: onBg,
+                ),
+              ),
+              if (timeText != null) ...[
+                const SizedBox(height: 4),
+                Text(
+                  timeText!,
+                  style: TimeItTypography.digitsSm.copyWith(
+                    color: onBg,
+                    fontSize: 40,
+                  ),
+                ),
+              ],
+            ],
+          ),
+    );
+
+    final box = ColoredBox(
+      color: bg,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(minHeight: TimeItSize.phaseBandMinHeight),
+        child: content,
+      ),
+    );
+
+    if (!expand) return box;
+    return SizedBox.expand(child: box);
+  }
+}

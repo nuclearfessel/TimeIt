@@ -1,0 +1,46 @@
+{
+  "name": "simple-ds",
+  "maturity": "wired",
+  "stack": "react",
+  "defaultBranch": "master",
+  "figma": {
+    "foundationsFileKey": "tb6xrgqtemqZobLxnZw1Dd",
+    "componentsFileKey": "c4gC14LDU788zhrMOZQk35",
+    "recipesPageNodeId": "370:5433",
+    "patternsPageNodeId": "3069:4685",
+    "compositionAllowlistPrefixes": ["Form", "Card Grid", "Hero", "Panel", "Page"]
+  },
+  "paths": {
+    "contractsDir": "src/contracts",
+    "componentsDirs": ["src/components"],
+    "tokensGlobs": ["src/components/**/*.css", "src/patterns/**/*.css"],
+    "docsConfig": ".storybook/main.ts",
+    "consumerDirs": ["src/playground"],
+    "scriptsDir": "scripts/check",
+    "systemStatusSnapshot": "src/system/system-status.snapshot.json",
+    "metricsJson": "src/system/metrics/latest.json",
+    "metricsTs": "src/system/metrics/latest.ts",
+    "componentsIndex": "src/components/index.ts"
+  },
+  "exportStrategy": "index-exports",
+  "docs": { "system": "storybook", "titlePrefix": "Components/" },
+  "tokens": { "format": "css-vars" },
+  "lanes": {
+    "contracts": true,
+    "lintTokens": true,
+    "docs": true,
+    "storybookLinks": true,
+    "interactions": true,
+    "consumer": true,
+    "systemStatus": true,
+    "figmaConsole": true,
+    "monitor": true
+  },
+  "monitor": {
+    "rootEnv": "FIGMA_CONSOLE_MONITOR_ROOT",
+    "labRootEnv": "FIGMA_CONSOLE_MONITOR_LAB_ROOT",
+    "siblingName": "figma-console-monitor",
+    "siblingNames": ["figma-console-monitor", "figma-console-monitor-lab"]
+  },
+  "classPrefixes": []
+}

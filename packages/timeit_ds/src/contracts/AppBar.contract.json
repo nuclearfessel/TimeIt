@@ -1,0 +1,41 @@
+{
+  "name": "AppBar",
+  "opsStatus": "accepted",
+  "taxonomy": "molecule",
+  "summary": "Flat app bar — semantic bg, Hepta title, no elevation.",
+  "figma": {
+    "source": "figma",
+    "fileKey": "Od2k1UKepsn9MCVPH6nyiu",
+    "nodeId": "1:191"
+  },
+  "props": [],
+  "behaviors": [
+    "hover",
+    "focus-visible"
+  ],
+  "docs": {
+    "summary": "Flutter TimeItAppBar — lib/src/components/app_bar.dart.",
+    "whenToUse": [
+      "Screen titles across the app."
+    ],
+    "whenNotToUse": [
+      "Run screen (phase band owns chrome)."
+    ],
+    "a11y": [
+      "Title is the primary heading."
+    ],
+    "do": [
+      "Keep elevation 0.",
+      "Use titleWidget for brand mark + name (home); string title elsewhere."
+    ],
+    "dont": [
+      "Use Material surface tint under scroll."
+    ],
+    "related": [
+      "IconButton"
+    ]
+  },
+  "storybook": {
+    "title": "Components/AppBar"
+  }
+}

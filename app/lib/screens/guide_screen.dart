@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:timeit_ds/timeit_ds.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../theme/app_theme.dart';
@@ -15,6 +16,7 @@ class GuideScreen extends StatefulWidget {
 
 class _GuideScreenState extends State<GuideScreen> {
   final _scroll = ScrollController();
+  bool _showBackToTop = false;
 
   final _startKey = GlobalKey();
   final _simpleKey = GlobalKey();
@@ -24,15 +26,48 @@ class _GuideScreenState extends State<GuideScreen> {
   final _settingsKey = GlobalKey();
   final _installKey = GlobalKey();
 
+  static const _showBackAfter = 120.0;
+
+  GlobalKey _keyFor(String id) => switch (id) {
+        'start' => _startKey,
+        'simple' => _simpleKey,
+        'advanced' => _advancedKey,
+        'run' => _runKey,
+        'sounds' => _soundsKey,
+        'settings' => _settingsKey,
+        'install' => _installKey,
+        _ => _startKey,
+      };
+
   Future<void> _jumpTo(GlobalKey key) async {
+    // Wait a frame so the target exists (SingleChildScrollView builds all kids).
+    await WidgetsBinding.instance.endOfFrame;
+    if (!mounted) return;
     final ctx = key.currentContext;
-    if (ctx == null) return;
+    if (ctx == null || !ctx.mounted) return;
     await Scrollable.ensureVisible(
       ctx,
       duration: const Duration(milliseconds: 320),
       curve: Curves.easeOutCubic,
-      alignment: 0.05,
+      alignment: 0.02,
     );
+  }
+
+  Future<void> _scrollToTop() async {
+    if (!_scroll.hasClients) return;
+    await _scroll.animateTo(
+      0,
+      duration: const Duration(milliseconds: 320),
+      curve: Curves.easeOutCubic,
+    );
+  }
+
+  void _onScroll() {
+    if (!_scroll.hasClients) return;
+    final next = _scroll.offset >= _showBackAfter;
+    if (next != _showBackToTop) {
+      setState(() => _showBackToTop = next);
+    }
   }
 
   Future<void> _openUrl(Uri uri) async {
@@ -45,7 +80,14 @@ class _GuideScreenState extends State<GuideScreen> {
   }
 
   @override
+  void initState() {
+    super.initState();
+    _scroll.addListener(_onScroll);
+  }
+
+  @override
   void dispose() {
+    _scroll.removeListener(_onScroll);
     _scroll.dispose();
     super.dispose();
   }
@@ -53,37 +95,33 @@ class _GuideScreenState extends State<GuideScreen> {
   @override
   Widget build(BuildContext context) {
     final colors = TimeItColors.of(context);
+    final bottomInset = MediaQuery.paddingOf(context).bottom;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('User guide')),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+      appBar: const TimeItAppBar(title: 'User guide'),
+      body: Stack(
         children: [
-          _JumpBar(
-            onJump: (id) {
-              final key = switch (id) {
-                'start' => _startKey,
-                'simple' => _simpleKey,
-                'advanced' => _advancedKey,
-                'run' => _runKey,
-                'sounds' => _soundsKey,
-                'settings' => _settingsKey,
-                'install' => _installKey,
-                _ => _startKey,
-              };
-              unawaited(_jumpTo(key));
-            },
-          ),
-          Expanded(
-            child: ListView(
-              controller: _scroll,
-              padding: EdgeInsets.fromLTRB(
-                16,
-                12,
-                16,
-                32 + MediaQuery.paddingOf(context).bottom,
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // Sticky like docs `.jump-sticky` — sits above the scrolling body.
+              _JumpSelect(
+                onJump: (id) => _jumpTo(_keyFor(id)),
               ),
-              children: [
+              Expanded(
+                // Not a lazy ListView — section GlobalKeys must stay mounted
+                // so the sticky dropdown can jump to any section.
+                child: SingleChildScrollView(
+                  controller: _scroll,
+                  padding: EdgeInsets.fromLTRB(
+                    16,
+                    12,
+                    16,
+                    32 + bottomInset + (_showBackToTop ? 64 : 0),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
                 Text(
                   'Using TimeIt',
                   style: TextStyle(
@@ -388,28 +426,55 @@ class _GuideScreenState extends State<GuideScreen> {
                   ],
                 ),
               ],
-            ),
+                    ),
+                  ),
+                ),
+            ],
           ),
+          if (_showBackToTop)
+            Positioned(
+              right: 20,
+              bottom: 20 + bottomInset,
+              child: _BackToTopButton(
+                onPressed: () => unawaited(_scrollToTop()),
+              ),
+            ),
         ],
       ),
     );
   }
 }
 
-class _JumpBar extends StatelessWidget {
-  const _JumpBar({required this.onJump});
+/// Sticky “On this page” control — matches docs guide dropdown on narrow screens.
+class _JumpSelect extends StatefulWidget {
+  const _JumpSelect({required this.onJump});
 
-  final void Function(String id) onJump;
+  final Future<void> Function(String id) onJump;
 
-  static const _chips = <(String id, String label, Color color)>[
-    ('start', 'Start', PhaseColors.standby),
-    ('simple', 'Simple', PhaseColors.work),
-    ('advanced', 'Advanced', PhaseColors.rest),
-    ('run', 'Run', PhaseColors.work),
-    ('sounds', 'Sounds', PhaseColors.standby),
-    ('settings', 'Settings', PhaseColors.rest),
-    ('install', 'Install', PhaseColors.work),
+  @override
+  State<_JumpSelect> createState() => _JumpSelectState();
+}
+
+class _JumpSelectState extends State<_JumpSelect> {
+  static const _sections = <(String id, String label)>[
+    ('start', 'Start'),
+    ('simple', 'Simple'),
+    ('advanced', 'Advanced'),
+    ('run', 'Run'),
+    ('sounds', 'Sounds'),
+    ('settings', 'Settings'),
+    ('install', 'Install'),
   ];
+
+  /// Bump to clear selection after jump (same as docs `selectedIndex = 0`).
+  int _menuKey = 0;
+
+  Future<void> _handleChange(String? id) async {
+    if (id == null) return;
+    await widget.onJump(id);
+    if (!mounted) return;
+    setState(() => _menuKey += 1);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -417,60 +482,120 @@ class _JumpBar extends StatelessWidget {
 
     return Material(
       color: colors.surface,
+      elevation: 0,
       child: Container(
         decoration: BoxDecoration(
           border: Border(bottom: BorderSide(color: colors.line)),
         ),
-        padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
-        child: SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            children: [
-              for (var i = 0; i < _chips.length; i++) ...[
-                if (i > 0) const SizedBox(width: 8),
-                _JumpChip(
-                  label: _chips[i].$2,
-                  color: _chips[i].$3,
-                  onTap: () => onJump(_chips[i].$1),
+        padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
+        child: Row(
+          children: [
+            Text(
+              'On this page',
+              style: TextStyle(
+                fontSize: 11.5,
+                fontWeight: FontWeight.w600,
+                letterSpacing: 0.7,
+                color: colors.mute,
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: DropdownButtonFormField<String>(
+                key: ValueKey(_menuKey),
+                isExpanded: true,
+                initialValue: null,
+                hint: Text(
+                  'Jump to section',
+                  style: TextStyle(
+                    color: colors.fg,
+                    fontWeight: FontWeight.w500,
+                    fontSize: 15,
+                  ),
                 ),
-              ],
-            ],
-          ),
+                decoration: InputDecoration(
+                  isDense: true,
+                  filled: true,
+                  fillColor: Color.lerp(colors.bg, colors.surface, 0.12),
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 10,
+                  ),
+                  border: OutlineInputBorder(
+                    borderRadius: AppTheme.corners,
+                    borderSide: BorderSide(color: colors.line),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: AppTheme.corners,
+                    borderSide: BorderSide(color: colors.line),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: AppTheme.corners,
+                    borderSide: BorderSide(
+                      color: PhaseColors.work.withValues(alpha: 0.7),
+                      width: 1.5,
+                    ),
+                  ),
+                ),
+                icon: Icon(Icons.expand_more, color: colors.mute),
+                dropdownColor: colors.surface,
+                items: [
+                  for (final s in _sections)
+                    DropdownMenuItem(
+                      value: s.$1,
+                      child: Text(
+                        s.$2,
+                        style: TextStyle(
+                          color: colors.fg,
+                          fontWeight: FontWeight.w500,
+                          fontSize: 15,
+                        ),
+                      ),
+                    ),
+                ],
+                onChanged: (id) => unawaited(_handleChange(id)),
+              ),
+            ),
+          ],
         ),
       ),
     );
   }
 }
 
-class _JumpChip extends StatelessWidget {
-  const _JumpChip({
-    required this.label,
-    required this.color,
-    required this.onTap,
-  });
+/// Matches docs `.back-to-top` (fixed bottom-right).
+class _BackToTopButton extends StatelessWidget {
+  const _BackToTopButton({required this.onPressed});
 
-  final String label;
-  final Color color;
-  final VoidCallback onTap;
+  final VoidCallback onPressed;
 
   @override
   Widget build(BuildContext context) {
     final colors = TimeItColors.of(context);
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final bg = dark ? colors.fg : const Color(0xFF161618);
+    final border = PhaseColors.work;
 
     return Material(
-      color: color.withValues(alpha: 0.14),
-      shape: AppTheme.shape(side: BorderSide(color: color.withValues(alpha: 0.45))),
+      color: bg,
+      elevation: 8,
+      shadowColor: Colors.black.withValues(alpha: 0.28),
+      shape: RoundedRectangleBorder(
+        borderRadius: AppTheme.corners,
+        side: BorderSide(color: border, width: 2),
+      ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        onTap: onPressed,
+        child: const Padding(
+          padding: EdgeInsets.symmetric(horizontal: 18, vertical: 12),
           child: Text(
-            label,
+            'Back to top',
             style: TextStyle(
-              color: colors.fg,
-              fontWeight: FontWeight.w600,
-              fontSize: 13,
+              color: Colors.white,
+              fontWeight: FontWeight.w700,
+              fontSize: 14,
+              letterSpacing: 0.3,
             ),
           ),
         ),

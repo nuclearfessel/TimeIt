@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://design-system-ops.local/contracts/schema.json",
+  "title": "Design-system component contract (stack-agnostic pairing record)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "summary", "figma", "props", "behaviors", "docs"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Public component identity (export name, custom element, etc.)"
+    },
+    "opsStatus": {
+      "type": "string",
+      "enum": ["proposed", "accepted"],
+      "description": "proposed = AI/stub draft awaiting human accept; accepted (or omitted) = Check! may treat as real. Proposed contracts fail the contracts lane."
+    },
+    "taxonomy": {
+      "type": "string",
+      "enum": ["atom", "molecule", "organism"],
+      "description": "Optional atomic grouping for status overviews"
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 8,
+      "description": "One-line when-to-use"
+    },
+    "figma": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fileKey", "source"],
+      "properties": {
+        "source": {
+          "type": "string",
+          "enum": ["figma", "code"],
+          "description": "figma = library node; code = implementation-only / no master"
+        },
+        "fileKey": { "type": "string", "minLength": 1 },
+        "nodeId": {
+          "type": "string",
+          "pattern": "^[0-9]+:[0-9]+$",
+          "description": "Required when source is figma"
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "source": { "const": "figma" } } },
+          "then": { "required": ["nodeId"] }
+        }
+      ]
+    },
+    "docsSurface": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Optional docs host pointer (Storybook title, URL, etc.)",
+      "properties": {
+        "system": { "type": "string" },
+        "title": { "type": "string" },
+        "path": { "type": "string" }
+      }
+    },
+    "props": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "bindings"],
+        "properties": {
+          "name": { "type": "string" },
+          "values": {
+            "type": "array",
+            "items": { "type": "string" },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "bindings": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["figma"],
+            "properties": {
+              "figma": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "pairWith": { "type": "string" },
+                  "omit": { "type": "boolean", "const": true }
+                },
+                "oneOf": [{ "required": ["pairWith"] }, { "required": ["omit"] }]
+              }
+            }
+          }
+        }
+      }
+    },
+    "behaviors": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["disabled", "focus-visible", "hover", "error", "checked", "indeterminate"]
+      },
+      "uniqueItems": true
+    },
+    "docs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["summary", "whenToUse", "whenNotToUse", "a11y", "do", "dont", "related"],
+      "properties": {
+        "summary": { "type": "string", "minLength": 12 },
+        "whenToUse": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 4 },
+          "minItems": 1
+        },
+        "whenNotToUse": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 4 },
+          "minItems": 1
+        },
+        "a11y": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 4 },
+          "minItems": 1
+        },
+        "do": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 4 },
+          "minItems": 1
+        },
+        "dont": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 4 },
+          "minItems": 1
+        },
+        "related": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 2 },
+          "minItems": 0
+        }
+      }
+    }
+  }
+}

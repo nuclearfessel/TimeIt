@@ -1,0 +1,44 @@
+{
+  "generatedAt": "2026-12-06T02:53:48.623Z",
+  "measured": true,
+  "overall": "partial",
+  "split": "AI authors contracts; Check! refuses; Monitor only displays",
+  "profile": {
+    "name": "timeit_ds",
+    "maturity": "partial",
+    "stack": "flutter"
+  },
+  "lanes": {
+    "contracts": "not-checked",
+    "lintTokens": "not-checked",
+    "docs": "skipped",
+    "storybookLinks": "skipped",
+    "interactions": "skipped",
+    "consumer": "skipped",
+    "systemStatus": "pass",
+    "figmaConsole": "not-checked",
+    "monitor": "not-checked"
+  },
+  "figma": {
+    "overall": "not-checked",
+    "foundationsLiveParity": "Not checked",
+    "patternsCompositionParity": "Not checked",
+    "recipesCompositionParity": "Not checked"
+  },
+  "summary": {
+    "total": 9,
+    "pass": 1,
+    "fail": 0,
+    "deferred": 0,
+    "notChecked": 4,
+    "skipped": 4,
+    "agreeCount": 0,
+    "driftCount": 0,
+    "notCheckedCount": 4
+  },
+  "interactions": {
+    "pass": false,
+    "axe": "not-run"
+  },
+  "statusPack": ".tmp/check-status-pack.json"
+}

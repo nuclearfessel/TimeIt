@@ -1,0 +1,6 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://design-system-ops.local/contracts/schema.json",
+  "title": "Fixture copy — keep in sync with templates/contracts/schema.json for golden runs",
+  "type": "object"
+}

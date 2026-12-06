@@ -1,0 +1,12 @@
+{
+  "generatedAt": null,
+  "measured": false,
+  "overall": "not-run",
+  "summary": { "total": 0, "agreeCount": 0, "driftCount": 0, "notCheckedCount": 0 },
+  "figma": {
+    "overall": "not-run",
+    "foundationsLiveParity": "Not checked",
+    "patternsCompositionParity": "Not checked",
+    "recipesCompositionParity": "Not checked"
+  }
+}

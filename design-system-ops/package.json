@@ -1,0 +1,25 @@
+{
+  "name": "design-system-ops",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Stack-agnostic design-system ops kit: AGENTS.md + playbook, Check!/New!/Go!, contracts, Figma Console MCP, monitor report-only",
+  "type": "module",
+  "bin": {
+    "ds-ops-install-skill": "./bin/install-skill.mjs",
+    "ds-ops-apply-templates": "./bin/apply-templates.mjs",
+    "ds-ops-setup": "./bin/setup-wizard.mjs",
+    "ds-ops-propose-contracts": "./bin/propose-contracts.mjs",
+    "ds-ops-verify-fixtures": "./bin/verify-fixtures.mjs"
+  },
+  "scripts": {
+    "skill:install": "node bin/install-skill.mjs",
+    "apply": "node bin/apply-templates.mjs",
+    "setup": "node bin/setup-wizard.mjs",
+    "propose-contracts": "node bin/propose-contracts.mjs",
+    "test:fixtures": "node bin/verify-fixtures.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

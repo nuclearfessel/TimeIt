@@ -1,0 +1,16 @@
+---
+description: Check! gate for timeit_ds
+alwaysApply: false
+globs:
+  - packages/timeit_ds/**
+---
+
+# Check!
+
+When the owner says **Check!** while operating **timeit_ds**, follow `design-system-ops/playbook/reference/check-gate.md`:
+
+1. Live Figma Console MCP only (reconnect + refreshCache). Never official Figma MCP for this gate.
+2. Run enabled offline `npm run check` lanes from this package’s `ds.profile.json` (skip disabled with Not checked).
+3. Foundations audit on profile Foundations file key; composition allowlist for figmaOnly noise.
+4. Write `.tmp/` status packs under this package; report monitor (soft-skip if absent).
+5. Burn findings; defer only with blockers. Check! does not commit — product **Go!** ships the monorepo when the owner means the app/DS ship together.
