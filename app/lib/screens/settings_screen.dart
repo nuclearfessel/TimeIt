@@ -200,7 +200,7 @@ class SettingsScreen extends StatelessWidget {
 class _AboutCard extends StatelessWidget {
   const _AboutCard();
 
-  static const _versionLabel = 'v1.1.1';
+  static const _versionLabel = 'v1.1.2';
   static final _guideUri = Uri.parse(
     'https://nuclearfessel.github.io/TimeIt/guide.html',
   );
