@@ -24,38 +24,51 @@
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="hero" id="top">
-    <div class="hero-bands" aria-hidden="true">
-      <span class="standby"></span>
-      <span class="work"></span>
-      <span class="rest"></span>
+    <div class="hero-band hero-band-standby">
+      <div class="topbar">
+        <a class="timeit-header-brand" href="./" aria-label="TimeIt home">
+          <img src="assets/timeit/Web/header-logo-on-color.svg" alt="TimeIt" width="160" height="48" />
+        </a>
+        <nav class="site-nav" aria-label="Site">
+          <div class="site-nav-links">
+            <a href="./">Home</a>
+            <a href="guide.html">Guide</a>
+            <a href="#download-heading">Download</a>
+            <a href="https://github.com/nuclearfessel/TimeIt/releases">Releases</a>
+            <a href="https://github.com/nuclearfessel/TimeIt">GitHub</a>
+          </div>
+          <details class="site-nav-panel">
+            <summary>Menu</summary>
+            <div class="site-nav-panel-links">
+              <a href="./">Home</a>
+              <a href="guide.html">Guide</a>
+              <a href="#download-heading">Download</a>
+              <a href="https://github.com/nuclearfessel/TimeIt/releases">Releases</a>
+              <a href="https://github.com/nuclearfessel/TimeIt">GitHub</a>
+            </div>
+          </details>
+        </nav>
+      </div>
     </div>
 
-    <div class="topbar">
-      <a class="timeit-header-brand" href="./" aria-label="TimeIt home">
-        <img src="assets/timeit/Web/header-logo-on-color.svg" alt="TimeIt" width="160" height="48" />
-      </a>
-      <nav aria-label="Site">
-        <a href="#download-heading">Download</a>
-        &nbsp;·&nbsp;
-        <a href="guide.html">Guide</a>
-        &nbsp;·&nbsp;
-        <a href="https://github.com/nuclearfessel/TimeIt">Source</a>
-      </nav>
-    </div>
-
-    <div class="hero-core" id="main">
-      <div class="hero-identity">
-        <img class="hero-mark" src="assets/timeit/Brand/timeit-mark-white.png" alt="" width="72" height="72" />
-        <div>
-          <h1>TimeIt</h1>
-          <p class="hero-tagline">Make every interval yours.</p>
+    <div class="hero-band hero-band-work">
+      <div class="hero-core" id="main">
+        <div class="hero-identity">
+          <img class="hero-mark" src="assets/timeit/Brand/timeit-mark-white.png" alt="" width="72" height="72" />
+          <div>
+            <h1>TimeIt</h1>
+            <p class="hero-tagline">Make every interval yours.</p>
+          </div>
+        </div>
+        <p>A workout interval timer for iPhone and Android — simple rounds, or advanced rounds each with their own standby / work / rest stack.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/nuclearfessel/TimeIt/releases/latest">Download</a>
+          <a class="btn btn-ghost" href="guide.html">Using TimeIt</a>
         </div>
       </div>
-      <p>A workout interval timer for iPhone and Android — simple rounds, or advanced rounds each with their own standby / work / rest stack.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/nuclearfessel/TimeIt/releases/latest">Download</a>
-        <a class="btn btn-ghost" href="guide.html">Using TimeIt</a>
-      </div>
+    </div>
+
+    <div class="hero-band hero-band-rest">
       <div class="phase-legend" aria-label="Phase colors">
         <span><i class="standby"></i>Standby</span>
         <span><i class="work"></i>Work</span>
@@ -93,32 +106,44 @@
 
     <div class="shot-row">
       <figure class="shot-figure shot-portrait">
-        <img src="assets/timeit/Screenshots/01-home.svg" alt="TimeIt home screen listing simple and advanced timers." width="1272" height="2772" />
+        <div class="shot-frame">
+          <img src="assets/timeit/Screenshots/01-home.svg" alt="TimeIt home screen listing simple and advanced timers." width="1272" height="2752" />
+        </div>
         <figcaption>Home — your timers, create, edit, delete.</figcaption>
       </figure>
       <figure class="shot-figure shot-portrait">
-        <img src="assets/timeit/Screenshots/02-run-portrait.svg" alt="Run screen in portrait with phase color, large digits, up next, and controls." width="1272" height="2772" />
+        <div class="shot-frame">
+          <img src="assets/timeit/Screenshots/02-run-portrait.svg" alt="Run screen in portrait with phase color, large digits, up next, and controls." width="1272" height="2752" />
+        </div>
         <figcaption>Run — portrait stacks vertically: clock on top, up next and controls below.</figcaption>
       </figure>
       <figure class="shot-figure shot-portrait">
-        <img src="assets/timeit/Screenshots/05-editor-simple.svg" alt="Simple timer editor with grouped phases, Add phase chips, and rounds." width="1272" height="2772" />
+        <div class="shot-frame">
+          <img src="assets/timeit/Screenshots/05-editor-simple.svg" alt="Simple timer editor with grouped phases, Add phase chips, and rounds." width="1272" height="2752" />
+        </div>
         <figcaption>Simple editor — grouped phases, Add phase chips, and rounds −/+.</figcaption>
       </figure>
     </div>
 
     <div class="shot-row">
       <figure class="shot-figure shot-portrait">
-        <img src="assets/timeit/Screenshots/06-editor-advanced.svg" alt="Advanced timer editor with rounds, Times per round, and Add phase chips." width="1272" height="2772" />
+        <div class="shot-frame">
+          <img src="assets/timeit/Screenshots/06-editor-advanced.svg" alt="Advanced timer editor with rounds, Times per round, and Add phase chips." width="1272" height="2752" />
+        </div>
         <figcaption>Advanced editor — each round has its own stack and Times count.</figcaption>
       </figure>
       <figure class="shot-figure shot-portrait">
-        <img src="assets/timeit/Screenshots/04-settings.svg" alt="Settings with theme, beep counts, sound tone dropdowns, and timer preferences." width="1272" height="2772" />
+        <div class="shot-frame">
+          <img src="assets/timeit/Screenshots/04-settings.svg" alt="Settings with theme, beep counts, sound tone dropdowns, and timer preferences." width="1272" height="2752" />
+        </div>
         <figcaption>Settings — tones, vibrate, skip last rest, and more.</figcaption>
       </figure>
     </div>
 
     <figure class="shot-figure shot-wide">
-      <img src="assets/timeit/Screenshots/08-run-landscape.svg" alt="Run screen in landscape with the timer on top and controls underneath." width="2772" height="1272" />
+      <div class="shot-frame">
+        <img src="assets/timeit/Screenshots/08-run-landscape.svg" alt="Run screen in landscape with the timer on top and controls underneath." width="2772" height="1272" />
+      </div>
       <figcaption>Landscape uses the same vertical run layout as portrait.</figcaption>
     </figure>
 
@@ -158,11 +183,12 @@
   </section>
 
   <footer class="site-foot">
-    <p>
-      TimeIt · Flutter · Hepta Slab &amp; Plus Jakarta Sans ·
-      <a href="guide.html">Guide</a> ·
-      <a href="https://github.com/nuclearfessel/TimeIt">Source</a>
-    </p>
+    <nav class="site-foot-nav" aria-label="Footer">
+      <a href="./" aria-current="page">Home</a>
+      <a href="guide.html">Guide</a>
+      <a href="#download-heading">Download</a>
+      <a href="https://github.com/nuclearfessel/TimeIt">GitHub</a>
+    </nav>
   </footer>
 
   <a href="#top" id="back-to-top" class="back-to-top" hidden>Back to top</a>

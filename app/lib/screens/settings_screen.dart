@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../models/alert_tone.dart';
 import '../services/cue_audio.dart';
@@ -186,21 +187,93 @@ class SettingsScreen extends StatelessWidget {
               const SizedBox(height: 28),
               _SectionLabel('About'),
               const SizedBox(height: 8),
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                title: const Text('TimeIt'),
-                subtitle: Text(
-                  'Workout interval timer · v1.1.1',
-                  style: TextStyle(
-                    color: colors.mute,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ),
+              const _AboutCard(),
             ],
           ),
         );
       },
+    );
+  }
+}
+
+/// Brand + version + link to the public user guide.
+class _AboutCard extends StatelessWidget {
+  const _AboutCard();
+
+  static const _versionLabel = 'v1.1.1';
+  static final _guideUri = Uri.parse(
+    'https://nuclearfessel.github.io/TimeIt/guide.html',
+  );
+
+  Future<void> _openGuide(BuildContext context) async {
+    final ok = await launchUrl(_guideUri, mode: LaunchMode.externalApplication);
+    if (!ok && context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Could not open the user guide.')),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = TimeItColors.of(context);
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final wordmark = dark
+        ? 'assets/brand/timeit-horizontal-dark.png'
+        : 'assets/brand/timeit-horizontal-light.png';
+
+    return Material(
+      color: colors.surface,
+      shape: AppTheme.shape(side: BorderSide(color: colors.line)),
+      clipBehavior: Clip.antiAlias,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Image.asset(
+                wordmark,
+                height: 36,
+                filterQuality: FilterQuality.high,
+              ),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              'Workout interval timer · $_versionLabel',
+              style: TextStyle(
+                color: colors.mute,
+                fontWeight: FontWeight.w500,
+                fontSize: 13,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              'Simple and advanced rounds — create and delete your own timers.',
+              style: TextStyle(
+                color: colors.mute,
+                fontWeight: FontWeight.w500,
+                fontSize: 13,
+                height: 1.35,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                onPressed: () => unawaited(_openGuide(context)),
+                icon: const Icon(Icons.menu_book_outlined, size: 20),
+                label: const Text('User guide'),
+                style: TextButton.styleFrom(
+                  foregroundColor: colors.accent,
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
