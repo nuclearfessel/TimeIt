@@ -33,7 +33,7 @@ class TimeItPhaseChip extends StatelessWidget {
     final BorderSide side;
     if (active) {
       bg = phaseColor;
-      // Rest keeps white (AA); work/standby use ink onAccent.
+      // Rest / work / standby: white labels (onAccent / onChrome).
       fg = phase == TimeItPhase.rest
           ? TimeItColorSemantic.onChrome
           : colors.onAccent;

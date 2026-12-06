@@ -5,10 +5,9 @@ import '_hex.dart';
 /// Semantic chrome colors — Figma `2 · Semantic / Color` (Light / Dark modes).
 /// Source: Foundations `jr4P6fM9lFaP3hBpxiA2sL` (2026-12-06).
 ///
-/// Contrast (C+B): fills stay brand; [onAccent] is ink for small UI on
-/// accent/work/standby. Large type on phase fills uses white. Rest chip
-/// labels stay white (ink fails AA on rest blue). [link] is darker vermilion
-/// for text on cream.
+/// Contrast: darker vermilion fills (#AF4D00) with [onAccent] white for
+/// buttons/chips (AA). [link] is the same vermilion for text on cream.
+/// Rest/complete phase chrome uses [onChrome] white as needed.
 class TimeItColorSemantic {
   const TimeItColorSemantic({
     required this.bg,
@@ -42,9 +41,9 @@ class TimeItColorSemantic {
   final Color fg;
   final Color mute;
   final Color accent;
-  /// Ink on accent fills (buttons, FAB, work/standby chips) — AA for small type.
+  /// White on accent / work / standby fills — AA for labels and icons.
   final Color onAccent;
-  /// Darker accent for links on cream/canvas.
+  /// Accent vermilion for text links on cream/canvas.
   final Color link;
   final Color error;
   final Color phaseStandby;
@@ -68,18 +67,18 @@ class TimeItColorSemantic {
     borderStrong: timeitHex('#6B6B76'),
     fg: timeitHex('#161618'),
     mute: timeitHex('#6B6B76'),
-    accent: timeitHex('#D55E00'),
-    onAccent: timeitHex('#161618'),
+    accent: timeitHex('#AF4D00'),
+    onAccent: timeitHex('#FFFFFF'),
     link: timeitHex('#AF4D00'),
     error: timeitHex('#B00020'),
     phaseStandby: timeitHex('#009E73'),
-    phaseWork: timeitHex('#D55E00'),
+    phaseWork: timeitHex('#AF4D00'),
     phaseRest: timeitHex('#0072B2'),
     phaseComplete: timeitHex('#111111'),
     pressOnAccent: timeitHex('#FFFFFF47'),
     hoverOnAccent: timeitHex('#FFFFFF24'),
-    pressOnSurface: timeitHex('#D55E0033'),
-    hoverOnSurface: timeitHex('#D55E001A'),
+    pressOnSurface: timeitHex('#AF4D0033'),
+    hoverOnSurface: timeitHex('#AF4D001A'),
   );
 
   static final dark = TimeItColorSemantic(
@@ -91,18 +90,18 @@ class TimeItColorSemantic {
     borderStrong: timeitHex('#9A9AA3'),
     fg: timeitHex('#F4F4F5'),
     mute: timeitHex('#9A9AA3'),
-    accent: timeitHex('#D55E00'),
-    onAccent: timeitHex('#161618'),
+    accent: timeitHex('#AF4D00'),
+    onAccent: timeitHex('#FFFFFF'),
     link: timeitHex('#AF4D00'),
     error: timeitHex('#B00020'),
     phaseStandby: timeitHex('#009E73'),
-    phaseWork: timeitHex('#D55E00'),
+    phaseWork: timeitHex('#AF4D00'),
     phaseRest: timeitHex('#0072B2'),
     phaseComplete: timeitHex('#111111'),
     pressOnAccent: timeitHex('#FFFFFF47'),
     hoverOnAccent: timeitHex('#FFFFFF24'),
-    pressOnSurface: timeitHex('#D55E0033'),
-    hoverOnSurface: timeitHex('#D55E001A'),
+    pressOnSurface: timeitHex('#AF4D0033'),
+    hoverOnSurface: timeitHex('#AF4D001A'),
   );
 
   static TimeItColorSemantic of(Brightness brightness) =>

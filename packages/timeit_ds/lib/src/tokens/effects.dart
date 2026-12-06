@@ -17,7 +17,7 @@ abstract final class TimeItEffects {
   /// for Material buttons via [TimeItColorSemantic.pressOnAccent]).
   static const press = [
     BoxShadow(
-      color: Color(0x33D55E00),
+      color: Color(0x33AF4D00),
       offset: Offset.zero,
       blurRadius: 0,
       spreadRadius: 0,

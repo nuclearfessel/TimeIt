@@ -306,21 +306,23 @@ class _GuideScreenState extends State<GuideScreen> {
                     const _Body('By default TimeIt plays:'),
                     const SizedBox(height: 10),
                     _bullets(const [
-                      'Start (lead-in) beeps when a phase begins — count 0–5, one per second, with a chosen start sound',
-                      'End (lead-out) beeps leading into the end of each phase — count 0–5, with a chosen end sound',
-                      'A finish sound when the workout completes — chosen separately',
+                      'Start of each phase — soft “do” beeps (0–5), then a louder longer confirm (do do do DOOOO)',
+                      'End of each phase — the same pattern with end beeps + confirm',
+                      'All rounds done — after the last phase confirm, a separate finish sound',
                     ]),
                     const SizedBox(height: 12),
                     const _Body(
                       'Each cue uses one of six tones: Blip, Pip, Chime, Buzz, '
-                      'Chirp, or Pulse. Pick them in Settings; changing a dropdown '
-                      'plays a preview. Turn Alert sounds off to silence all three. '
-                      'Vibrate on alert adds a haptic pulse on the same cues and '
-                      'still works if alert sounds are off. Lower music during '
-                      'workout is for other audio, especially music — that stays '
-                      'quieter the whole time a workout is running (pause/stop '
-                      'restores full volume); leave it off and music/podcasts stay '
-                      'at full volume.',
+                      'Chirp, or Pulse. Start/end use the short soft take; '
+                      'confirm/finish use a longer, higher-intensity take. Pick '
+                      'tones in Settings; changing a dropdown plays a preview '
+                      'at that cue’s intensity. Turn Alert sounds off to '
+                      'silence them. Vibrate on alert adds a haptic pulse on '
+                      'the same cues and still works if alert sounds are off. '
+                      'Lower music during workout is for other audio, '
+                      'especially music — that stays quieter the whole time a '
+                      'workout is running (pause/stop restores full volume); '
+                      'leave it off and music/podcasts stay at full volume.',
                     ),
                   ],
                 ),
@@ -349,11 +351,12 @@ class _GuideScreenState extends State<GuideScreen> {
                     const _Subhead('Sound'),
                     _bullets(const [
                       'Lower music during workout — for other audio, especially music, that is quieter while a workout is running; off keeps full volume',
-                      'Alert sounds — master on/off for start, end, and finish cues',
+                      'Alert sounds — master on/off for start, end, confirm, and finish cues',
                       'Start beeps — count 0–5, plus Start sound dropdown (six tones)',
                       'End beeps — count 0–5, plus End sound dropdown',
-                      'Finish sound — dropdown for workout complete',
-                      'Vibrate on alert — haptic pulse with start / end / finish cues',
+                      'Confirm sound — louder, longer cue after the beep train',
+                      'Finish sound — louder, longer cue when the workout completes',
+                      'Vibrate on alert — haptic pulse with start / end / confirm / finish cues',
                     ]),
                     const SizedBox(height: 14),
                     const _Subhead('Timers'),

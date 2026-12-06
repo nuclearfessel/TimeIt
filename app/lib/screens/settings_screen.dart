@@ -83,7 +83,8 @@ class SettingsScreen extends StatelessWidget {
               ),
               _PrefSwitch(
                 title: 'Alert sounds',
-                subtitle: 'Start beeps, end beeps, and workout complete',
+                subtitle:
+                    'Start beeps, end beeps, confirm, and workout complete',
                 value: settings.alertSounds,
                 onChanged: settings.setAlertSounds,
               ),
@@ -98,15 +99,16 @@ class SettingsScreen extends StatelessWidget {
               const SizedBox(height: 4),
               _ToneDropdown(
                 title: 'Start sound',
-                subtitle: 'Lead-in beep at the start of each phase',
+                subtitle: 'Short soft “do” at the start of each phase',
                 value: settings.startTone,
                 enabled: settings.alertSounds,
+                previewKind: CueKind.phase,
                 onChanged: settings.setStartTone,
               ),
               const SizedBox(height: 12),
               _BeepCountSlider(
                 title: 'End beeps',
-                subtitle: 'How many beeps leading into the end of each phase',
+                subtitle: 'How many short “do”s leading into the end of each phase',
                 value: settings.endBeepCount,
                 enabled: settings.alertSounds,
                 onChanged: settings.setEndBeepCount,
@@ -114,24 +116,36 @@ class SettingsScreen extends StatelessWidget {
               const SizedBox(height: 4),
               _ToneDropdown(
                 title: 'End sound',
-                subtitle: 'Lead-out beep into the end of each phase',
+                subtitle: 'Short soft “do” for the end-of-phase train',
                 value: settings.endTone,
                 enabled: settings.alertSounds,
+                previewKind: CueKind.countdown,
                 onChanged: settings.setEndTone,
               ),
               const SizedBox(height: 12),
               _ToneDropdown(
+                title: 'Confirm sound',
+                subtitle:
+                    '“DOOOO” after start beeps and after end beeps each phase',
+                value: settings.confirmTone,
+                enabled: settings.alertSounds,
+                previewKind: CueKind.confirm,
+                onChanged: settings.setConfirmTone,
+              ),
+              const SizedBox(height: 12),
+              _ToneDropdown(
                 title: 'Finish sound',
-                subtitle: 'Played when the workout completes',
+                subtitle: 'Final cue after the last phase confirm (all rounds done)',
                 value: settings.finishTone,
                 enabled: settings.alertSounds,
+                previewKind: CueKind.complete,
                 onChanged: settings.setFinishTone,
               ),
               const SizedBox(height: 8),
               _PrefSwitch(
                 title: 'Vibrate on alert',
                 subtitle:
-                    'Haptic pulse with start beeps, end beeps, and complete',
+                    'Haptic pulse with start beeps, end beeps, confirm, and complete',
                 value: settings.vibrateOnAlert,
                 onChanged: settings.setVibrateOnAlert,
               ),
@@ -364,6 +378,7 @@ class _ToneDropdown extends StatefulWidget {
     required this.subtitle,
     required this.value,
     required this.onChanged,
+    required this.previewKind,
     this.enabled = true,
   });
 
@@ -372,6 +387,8 @@ class _ToneDropdown extends StatefulWidget {
   final AlertTone value;
   final ValueChanged<AlertTone> onChanged;
   final bool enabled;
+  /// Preview uses this cue’s volume + short vs emphasis take.
+  final CueKind previewKind;
 
   @override
   State<_ToneDropdown> createState() => _ToneDropdownState();
@@ -431,7 +448,13 @@ class _ToneDropdownState extends State<_ToneDropdown> {
                 ? (next) {
                     if (next == null) return;
                     widget.onChanged(next);
-                    unawaited(_preview.playTone(next));
+                    unawaited(
+                      _preview.playTone(
+                        next,
+                        volume: CueAudio.volumeFor(widget.previewKind),
+                        emphasis: CueAudio.emphasisFor(widget.previewKind),
+                      ),
+                    );
                   }
                 : null,
           ),

@@ -5,6 +5,7 @@
   "type": "module",
   "description": "TimeIt coded design system (Flutter Foundations + Components). Ops checks via design-system-ops.",
   "scripts": {
+    "sync:tokens": "node scripts/sync-foundations-tokens.mjs",
     "check:contracts": "node scripts/check/contracts.mjs",
     "check:lint-tokens": "node scripts/check/lint-tokens.mjs",
     "check:docs": "node scripts/check/docs.mjs",

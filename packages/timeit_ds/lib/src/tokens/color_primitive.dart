@@ -5,7 +5,7 @@ import '_hex.dart';
 abstract final class TimeItColorPrimitive {
   // Phase
   static final standby = timeitHex('#009E73');
-  static final work = timeitHex('#D55E00');
+  static final work = timeitHex('#AF4D00');
   static final rest = timeitHex('#0072B2');
   static final complete = timeitHex('#111111');
 
@@ -26,14 +26,14 @@ abstract final class TimeItColorPrimitive {
   static final transparent = timeitHex('#FFFFFF00');
 
   // Accent / feedback
-  static final accentPrimary = timeitHex('#D55E00');
-  /// Darker vermilion for text links on cream (WCAG AA).
+  static final accentPrimary = timeitHex('#AF4D00');
+  /// Same vermilion for text links on cream (WCAG AA).
   static final accentLink = timeitHex('#AF4D00');
   static final error = timeitHex('#B00020');
 
   // Overlays
   static final pressOnAccent = timeitHex('#FFFFFF47');
   static final hoverOnAccent = timeitHex('#FFFFFF24');
-  static final pressOnSurface = timeitHex('#D55E0033');
-  static final hoverOnSurface = timeitHex('#D55E001A');
+  static final pressOnSurface = timeitHex('#AF4D0033');
+  static final hoverOnSurface = timeitHex('#AF4D001A');
 }

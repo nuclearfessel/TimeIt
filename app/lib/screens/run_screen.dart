@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:timeit_ds/timeit_ds.dart';
 
@@ -24,11 +27,14 @@ class RunScreen extends StatefulWidget {
 
 class _RunScreenState extends State<RunScreen> {
   late final TimerEngine engine;
+  EngineStatus? _announcedStatus;
+  int? _announcedIndex;
 
   @override
   void initState() {
     super.initState();
     engine = TimerEngine(settings: widget.settings);
+    engine.addListener(_onEngineChanged);
     engine.load(
       widget.timer.expand(skipLastRest: widget.settings.skipLastRest),
     );
@@ -36,8 +42,36 @@ class _RunScreenState extends State<RunScreen> {
 
   @override
   void dispose() {
+    engine.removeListener(_onEngineChanged);
     engine.dispose();
     super.dispose();
+  }
+
+  void _onEngineChanged() {
+    final status = engine.status;
+    final index = engine.index;
+    if (status == _announcedStatus && index == _announcedIndex) return;
+    _announcedStatus = status;
+    _announcedIndex = index;
+
+    final message = switch (status) {
+      EngineStatus.running || EngineStatus.paused => () {
+          final phase = engine.phase?.label ?? 'Phase';
+          final secs = engine.remaining.inSeconds;
+          return '$phase, $secs seconds';
+        }(),
+      EngineStatus.finished => 'Workout complete',
+      EngineStatus.idle => null,
+    };
+    if (message == null || !mounted) return;
+    // Ignore announcement failures — never block the run UI.
+    try {
+      final view = View.maybeOf(context);
+      if (view == null) return;
+      unawaited(
+        SemanticsService.sendAnnouncement(view, message, TextDirection.ltr),
+      );
+    } catch (_) {}
   }
 
   Color _bg(BuildContext context) {

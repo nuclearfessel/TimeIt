@@ -27,7 +27,7 @@ class TimeItPhaseBand extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = TimeItColorSemantic.of(Theme.of(context).brightness);
     final bg = phase.color(colors);
-    // Digits: white (large-type AA). Small labels: ink on work/standby, white on rest.
+    // Digits: white (large-type AA). Small labels: white onAccent on phase fills.
     final onDigits = TimeItColorSemantic.onChrome;
     final onLabel = phase == TimeItPhase.rest
         ? TimeItColorSemantic.onChrome

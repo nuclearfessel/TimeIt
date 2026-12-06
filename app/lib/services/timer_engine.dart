@@ -25,6 +25,8 @@ class TimerEngine extends ChangeNotifier {
   Duration _remainingWhenPaused = Duration.zero;
   Timer? _ticker;
   int _lastSecond = -1;
+  /// End-train DOOOO already fired on the zero beat (not at phase expiry).
+  bool _endConfirmPlayed = false;
 
   IntervalStep? get currentStep =>
       _index >= 0 && _index < _schedule.length ? _schedule[_index] : null;
@@ -62,7 +64,6 @@ class TimerEngine extends ChangeNotifier {
     return (1 - (left / total)).clamp(0.0, 1.0);
   }
 
-  int get _startBeeps => _settings?.startBeepCount ?? 1;
   int get _endBeeps => _settings?.endBeepCount ?? 3;
 
   void load(List<IntervalStep> steps) {
@@ -73,6 +74,7 @@ class TimerEngine extends ChangeNotifier {
     _phaseEndsAt = null;
     _remainingWhenPaused = Duration(seconds: currentStep?.seconds ?? 0);
     _lastSecond = -1;
+    _endConfirmPlayed = false;
     notifyListeners();
   }
 
@@ -92,12 +94,14 @@ class TimerEngine extends ChangeNotifier {
 
     status = EngineStatus.running;
     _phaseEndsAt = DateTime.now().add(seed);
-    _lastSecond = seed.inSeconds;
+    // Allow the first end-beep second (e.g. remaining==3) to fire in _tick.
+    _lastSecond = seed.inSeconds + 1;
+    _endConfirmPlayed = false;
     // Duck other audio for the whole run when Lower music is on (not only
-    // during the short beep), then play start cues.
+    // during the short beep), then play start train: do do do DOOOO.
     unawaited(() async {
       await _audio.setWorkoutActive(true);
-      await _audio.playRepeats(CueKind.phase, _startBeeps);
+      await _audio.playStartTrain();
     }());
     _startTicker();
     notifyListeners();
@@ -149,6 +153,7 @@ class TimerEngine extends ChangeNotifier {
     status = EngineStatus.idle;
     _remainingWhenPaused = Duration(seconds: currentStep?.seconds ?? 0);
     _lastSecond = -1;
+    _endConfirmPlayed = false;
     notifyListeners();
   }
 
@@ -164,8 +169,12 @@ class TimerEngine extends ChangeNotifier {
     if (secs != _lastSecond) {
       _lastSecond = secs;
       final endCount = _endBeeps.clamp(0, SettingsStore.maxBeepCount);
+      // End train on the same 1s grid as start: …3,2,1 do's then DOOOO on 0.
       if (endCount > 0 && secs > 0 && secs <= endCount) {
         unawaited(_audio.play(CueKind.countdown));
+      } else if (secs == 0 && !_endConfirmPlayed) {
+        _endConfirmPlayed = true;
+        unawaited(_audio.play(CueKind.confirm));
       }
     }
     notifyListeners();
@@ -175,15 +184,23 @@ class TimerEngine extends ChangeNotifier {
   }
 
   void _advance({required bool playCue}) {
+    final alreadyConfirmed = _endConfirmPlayed;
     if (_index >= _schedule.length - 1) {
       _audio.cancelRepeats();
       _ticker?.cancel();
       _phaseEndsAt = null;
       status = EngineStatus.finished;
       _remainingWhenPaused = Duration.zero;
-      // Keep ducking through the finish cue, then restore other apps' volume.
+      _endConfirmPlayed = false;
+      // Last phase: confirm on the zero beat (if not yet), then finish cue.
       unawaited(() async {
-        await _audio.play(CueKind.complete);
+        if (playCue) {
+          if (!alreadyConfirmed) {
+            await _audio.play(CueKind.confirm);
+            await Future<void>.delayed(const Duration(seconds: 1));
+          }
+          await _audio.play(CueKind.complete);
+        }
         await _audio.setWorkoutActive(false);
       }());
       notifyListeners();
@@ -192,10 +209,19 @@ class TimerEngine extends ChangeNotifier {
     _index += 1;
     _remainingWhenPaused = Duration(seconds: currentStep!.seconds);
     _phaseEndsAt = DateTime.now().add(_remainingWhenPaused);
-    _lastSecond = currentStep!.seconds;
+    // Allow end-beep at remaining==phase length when it falls in the window.
+    _lastSecond = currentStep!.seconds + 1;
+    _endConfirmPlayed = false;
     status = EngineStatus.running;
     if (playCue) {
-      unawaited(_audio.playRepeats(CueKind.phase, _startBeeps));
+      // Confirm already on the zero beat; then next phase start train.
+      unawaited(() async {
+        if (!alreadyConfirmed) {
+          await _audio.play(CueKind.confirm);
+          await Future<void>.delayed(const Duration(seconds: 1));
+        }
+        await _audio.playStartTrain();
+      }());
     }
     if (_ticker == null || !(_ticker?.isActive ?? false)) {
       _startTicker();

@@ -38,6 +38,7 @@ class SettingsStore extends ChangeNotifier {
   static const _skipLastRestKey = 'timeit.settings.skip_last_rest.v1';
   static const _startToneKey = 'timeit.settings.start_tone.v1';
   static const _endToneKey = 'timeit.settings.end_tone.v1';
+  static const _confirmToneKey = 'timeit.settings.confirm_tone.v1';
   static const _finishToneKey = 'timeit.settings.finish_tone.v1';
 
   static const int maxBeepCount = 5;
@@ -60,6 +61,9 @@ class SettingsStore extends ChangeNotifier {
 
   /// Sound for lead-out / end-of-phase countdown beeps.
   AlertTone endTone = AlertTone.blip;
+
+  /// Sound on the count after start beeps and after end beeps (shared).
+  AlertTone confirmTone = AlertTone.chirp;
 
   /// Sound for workout complete.
   AlertTone finishTone = AlertTone.chime;
@@ -91,6 +95,10 @@ class SettingsStore extends ChangeNotifier {
     endTone = AlertTone.fromName(
       prefs.getString(_endToneKey),
       fallback: AlertTone.blip,
+    );
+    confirmTone = AlertTone.fromName(
+      prefs.getString(_confirmToneKey),
+      fallback: AlertTone.chirp,
     );
     finishTone = AlertTone.fromName(
       prefs.getString(_finishToneKey),
@@ -152,6 +160,14 @@ class SettingsStore extends ChangeNotifier {
     notifyListeners();
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_endToneKey, value.name);
+  }
+
+  Future<void> setConfirmTone(AlertTone value) async {
+    if (confirmTone == value) return;
+    confirmTone = value;
+    notifyListeners();
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_confirmToneKey, value.name);
   }
 
   Future<void> setFinishTone(AlertTone value) async {

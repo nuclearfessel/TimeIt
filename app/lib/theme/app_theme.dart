@@ -15,7 +15,7 @@ extension PhaseTypeDs on PhaseType {
 /// Phase colors — same hex as Foundations `TimeItColorPrimitive` (const for guide literals).
 class PhaseColors {
   static const standby = Color(0xFF009E73);
-  static const work = Color(0xFFD55E00);
+  static const work = Color(0xFFAF4D00);
   static const rest = Color(0xFF0072B2);
   static const complete = Color(0xFF111111);
 

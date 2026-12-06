@@ -41,7 +41,7 @@ The owner will continue this work in **Cursor**. Cursor reads this `AGENTS.md` a
 - README is the public app readme (no open-questions list). Keep undecided items in `AGENTS.md` only.
 
 ## Open questions for the owner
-1. Richer cues later (voice / custom sounds), or keep current beeps?
+_(none — confirm tone after start/end beep trains shipped; richer voice/custom deferred unless revisited)_
 
 ## How the owner likes to work (observed)
 - Confirm before outward-facing or hard-to-undo actions: they approved each of these explicitly before it happened (downloading files, creating the repo, committing and pushing). Keep doing that — **except** for the trigger phrases below.
@@ -64,6 +64,7 @@ Full detail: `.cursor/rules/workflow-triggers.mdc`.
 - **Command precedence:** Product **`New!` / `Go!` / `implement`** still mean TimeIt app ship/branch (`.cursor/rules/workflow-triggers.mdc`). DSO’s Check! / New! / Go! apply only when the owner is clearly operating the **design system** (`packages/timeit_ds` or the ops kit itself). If ambiguous, ask — do not run DSO ship on the app, or app TestFlight on the DS package alone.
 - **Hard rule from DSO:** ops wires profile/contracts/checks; it does not restyle product UI to another system. AI authors contracts; Check! refuses; Monitor only displays.
 - **Check! won’t-fix (owner, 2026-12-05):** do **not** resurface — Focus state variants; semantic warning/success/info/danger; Foundations “no components”; Components-file “no variables” (tokens live in Foundations). Treat as closed noise, not open work.
+- **Foundations token dump (owner, 2026-12-05):** every **Check!** (and after Foundations publish) must `figma_export_tokens` → `packages/timeit_ds/lib/src/tokens/figma/foundations.tokens.json`, then `npm run sync:tokens` to mirror Monitor’s `src/tokens/foundations.tokens.json`. Details: `packages/timeit_ds/lib/src/tokens/SOURCE.md`.
 - Refresh the kit by re-copying from `nuclearfessel/design-system-ops` (this tree is not a git submodule).
 
 ## Project contents
@@ -115,8 +116,6 @@ Full detail: `.cursor/rules/workflow-triggers.mdc`.
 - Skip with owner scope: `docs only` / `no release builds` / `no TestFlight`.
 
 ## Suggested next steps
-1. Say **`Go!`** when ready to ship (includes TestFlight CI). Guide landscape fix is on `feature-update-fixes`.
-2. Optional: screen-reader announcements / audio policy.
-3. Optional: richer cues later vs keep beeps. (Vibrate on alert and Lower music are wired.)
-4. Hands-on test the three shortlisted apps when useful (`docs/reference-apps.md`).
-5. **Check!** only after real DS changes (Foundations/Components/contracts).
+1. Say **`Go!`** when ready to ship (includes TestFlight CI). Uncommitted on `feature-update-fixes`: cue trains + emphasis WAVs + end timing, a11y announcements, guide docs, accent `#AF4D00` + white onAccent. Foundations + Components libraries republished.
+2. Hands-on test the three shortlisted apps when useful (`docs/reference-apps.md`).
+3. Optional later: spoken phase names or fully custom sound files.

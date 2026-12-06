@@ -2,7 +2,7 @@
   "name": "FabExtended",
   "opsStatus": "accepted",
   "taxonomy": "atom",
-  "summary": "Extended floating create action — accent fill, ink onAccent icon + label (AA), 22px horizontal padding.",
+  "summary": "Extended floating create action — darker accent fill, white onAccent icon + label (AA), 22px horizontal padding.",
   "figma": {
     "source": "figma",
     "fileKey": "Od2k1UKepsn9MCVPH6nyiu",
@@ -29,7 +29,7 @@
     ],
     "do": [
       "Use TimeItSize.fabPaddingX and fabGap.",
-      "Keep accent fill and onAccent (ink) label/icon for AA."
+      "Keep darker accent fill and white onAccent label/icon for AA."
     ],
     "dont": [
       "Show on empty Home (empty state owns create).",
