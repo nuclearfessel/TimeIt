@@ -116,6 +116,6 @@ Full detail: `.cursor/rules/workflow-triggers.mdc`.
 - Skip with owner scope: `docs only` / `no release builds` / `no TestFlight`.
 
 ## Suggested next steps
-1. Say **`Go!`** when ready to ship (includes TestFlight CI). Uncommitted on `feature-update-fixes`: cue trains + emphasis WAVs + end timing, a11y announcements, guide docs, accent `#AF4D00` + white onAccent. Foundations + Components libraries republished.
+1. Wait for iOS TestFlight Actions on **v1.1.4** to finish, then confirm the build in App Store Connect (Apple still processes after upload).
 2. Hands-on test the three shortlisted apps when useful (`docs/reference-apps.md`).
 3. Optional later: spoken phase names or fully custom sound files.
