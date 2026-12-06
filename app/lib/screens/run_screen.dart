@@ -197,7 +197,7 @@ class _TimerPane extends StatelessWidget {
                           SizedBox(
                             width: constraints.maxWidth - 16,
                             child: ClipRRect(
-                              borderRadius: BorderRadius.circular(999),
+                              borderRadius: AppTheme.corners,
                               child: LinearProgressIndicator(
                                 value: progress,
                                 minHeight: 8,
@@ -276,7 +276,7 @@ class _UpNext extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
       decoration: BoxDecoration(
         color: Colors.black.withValues(alpha: 0.18),
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: AppTheme.corners,
       ),
       child: Text(
         'Up next  ${next.type.label} · ${formatSeconds(next.seconds)}',
@@ -322,9 +322,7 @@ class _Controls extends StatelessWidget {
         style: FilledButton.styleFrom(
           backgroundColor: onBg,
           foregroundColor: Colors.black,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-          ),
+          shape: AppTheme.shape(),
         ).copyWith(
           overlayColor: AppTheme.pressOverlay(
             pressed: Colors.black.withValues(alpha: 0.18),
@@ -428,12 +426,12 @@ class _RoundButton extends StatelessWidget {
         color: Colors.transparent,
         child: InkWell(
           onTap: onPressed,
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: AppTheme.corners,
           splashColor: color.withValues(alpha: 0.28),
           highlightColor: color.withValues(alpha: 0.14),
           child: Ink(
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: AppTheme.corners,
               border: Border.all(color: color.withValues(alpha: 0.55)),
             ),
             child: Center(

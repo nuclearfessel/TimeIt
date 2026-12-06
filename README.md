@@ -20,11 +20,11 @@ TimeIt is free. **iOS and Android only** — no web, desktop, Apple Watch, or We
   &nbsp;
   <img src="docs/assets/timeit/Screenshots/02-run-portrait.svg" alt="Run screen in portrait: phase color, large digits, up next and controls." width="210">
   &nbsp;
-  <img src="docs/assets/timeit/Screenshots/05-editor-simple.svg" alt="Simple timer editor with phase stack, duration wheels, and rounds stepper." width="210">
+  <img src="docs/assets/timeit/Screenshots/05-editor-simple.svg" alt="Simple timer editor with a grouped phase stack, Add phase chips, and rounds stepper." width="210">
 </p>
 
 <p align="center">
-  <img src="docs/assets/timeit/Screenshots/06-editor-advanced.svg" alt="Advanced editor with rounds, each with their own phase stack." width="210">
+  <img src="docs/assets/timeit/Screenshots/06-editor-advanced.svg" alt="Advanced editor with rounds, Times per round, and Add phase chips." width="210">
   &nbsp;
   <img src="docs/assets/timeit/Screenshots/04-settings.svg" alt="Settings with theme, alert tone dropdowns, vibrate, and timer preferences." width="210">
 </p>
@@ -49,7 +49,8 @@ Clear phase labels and countdown digits help you follow the session. The illustr
 Create your own timers and sets. Choose simple rounds or build a custom sequence, then edit or delete routines as needed.
 
 - Simple timers: standby, work, rest, rounds (−/+, scroll wheel, or typed value)
-- Advanced timers: rounds, each with its own standby / work / rest stack
+- Advanced timers: rounds with their own phase stacks and Times (1–99) per round
+- Add phase chips and a grouped phase list in both editors
 - Phase durations: minutes + seconds wheels (or type total seconds)
 - Full-screen phase colors and alert sounds (six tones for start, end, and finish)
 - Settings: Light / Dark (not system), beep counts, sound dropdowns, vibrate on alert, skip last rest, delete without confirmation
@@ -75,7 +76,7 @@ Choose Simple or Advanced, configure the timer and start. See the [guide](https:
 
 ## Two timer formats
 
-Simple timers run standby once, followed by work/rest rounds, with no rest after the final work interval. Advanced timers are a list of rounds; each round has its own phase stack, so later rounds can differ from earlier ones.
+Simple timers run standby once, followed by work/rest rounds, with no rest after the final work interval. Advanced timers are a list of rounds; each round has its own phase stack and can run up to 99 times before the next round, so later rounds can differ from earlier ones.
 
 <p>
   <picture>

@@ -95,6 +95,14 @@ class TimeItColors extends ThemeExtension<TimeItColors> {
 }
 
 class AppTheme {
+  /// Shared corner radius for cards, fields, chips, and buttons.
+  static const double corner = 8;
+
+  static BorderRadius get corners => BorderRadius.circular(corner);
+
+  static RoundedRectangleBorder shape({BorderSide side = BorderSide.none}) =>
+      RoundedRectangleBorder(borderRadius: corners, side: side);
+
   static ThemeData dark() => _build(Brightness.dark, TimeItColors.dark);
 
   static ThemeData light() => _build(Brightness.light, TimeItColors.light);
@@ -180,10 +188,7 @@ class AppTheme {
       cardTheme: CardThemeData(
         color: colors.surface,
         elevation: 0,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: colors.line),
-        ),
+        shape: shape(side: BorderSide(color: colors.line)),
       ),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
         backgroundColor: colors.accent,
@@ -191,6 +196,7 @@ class AppTheme {
         splashColor: onAccentPress,
         focusColor: onAccentHover,
         hoverColor: onAccentHover,
+        shape: shape(),
         extendedPadding: const EdgeInsets.symmetric(horizontal: 22),
         extendedIconLabelSpacing: 10,
         extendedTextStyle: const TextStyle(
@@ -205,6 +211,7 @@ class AppTheme {
           backgroundColor: colors.accent,
           foregroundColor: Colors.white,
           padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
+          shape: shape(),
           textStyle: const TextStyle(
             fontFamily: 'PlusJakartaSans',
             fontWeight: FontWeight.w700,
@@ -222,6 +229,7 @@ class AppTheme {
           foregroundColor: colors.fg,
           side: BorderSide(color: colors.line),
           padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
+          shape: shape(),
           textStyle: const TextStyle(
             fontFamily: 'PlusJakartaSans',
             fontWeight: FontWeight.w700,
@@ -262,6 +270,7 @@ class AppTheme {
         style: ElevatedButton.styleFrom(
           backgroundColor: colors.accent,
           foregroundColor: Colors.white,
+          shape: shape(),
         ).copyWith(
           overlayColor: pressOverlay(
             pressed: onAccentPress,

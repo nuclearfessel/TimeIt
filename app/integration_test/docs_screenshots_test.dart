@@ -104,11 +104,16 @@ void main() {
 
   testWidgets('06-editor-advanced', (tester) async {
     final (settings, _) = await _seed();
+    final timer = WorkoutTimer.newAdvanced()..name = 'Pyramid';
+    // Show Times > 1 on a middle round in the docs screenshot.
+    if (timer.advancedRounds.length > 1) {
+      timer.advancedRounds[1].repeats = 2;
+    }
     await _capture(
       binding,
       tester,
       '06-editor-advanced',
-      EditorScreen(timer: WorkoutTimer.newAdvanced()..name = 'Pyramid'),
+      EditorScreen(timer: timer),
       settings,
     );
   });
