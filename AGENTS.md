@@ -63,6 +63,7 @@ Full detail: `.cursor/rules/workflow-triggers.mdc`.
 - **Figma Components layout (owner):** Things can be too vertical — prefer rows / multi-column grids for showcases and Documentation (not tall single columns). Showcase + README frames use **16px** corner radius. No local token/style ownership in Components — Foundations only. New components need showcase + component description + README card. Full detail: `.cursor/rules/design-system-ops.mdc`.
 - **Command precedence:** Product **`New!` / `Go!` / `implement`** still mean TimeIt app ship/branch (`.cursor/rules/workflow-triggers.mdc`). DSO’s Check! / New! / Go! apply only when the owner is clearly operating the **design system** (`packages/timeit_ds` or the ops kit itself). If ambiguous, ask — do not run DSO ship on the app, or app TestFlight on the DS package alone.
 - **Hard rule from DSO:** ops wires profile/contracts/checks; it does not restyle product UI to another system. AI authors contracts; Check! refuses; Monitor only displays.
+- **Check! won’t-fix (owner, 2026-12-05):** do **not** resurface — Focus state variants; semantic warning/success/info/danger; Foundations “no components”; Components-file “no variables” (tokens live in Foundations). Treat as closed noise, not open work.
 - Refresh the kit by re-copying from `nuclearfessel/design-system-ops` (this tree is not a git submodule).
 
 ## Project contents
@@ -114,8 +115,8 @@ Full detail: `.cursor/rules/workflow-triggers.mdc`.
 - Skip with owner scope: `docs only` / `no release builds` / `no TestFlight`.
 
 ## Suggested next steps
-1. **DS:** `app/` depends on `packages/timeit_ds` (Foundations + Components; contracts accepted). Say **Check!** for a DS health pass when ready.
-2. Hands-on test the three shortlisted apps when useful (checklist in `docs/reference-apps.md`).
-3. Decide richer cues later. (Vibrate on alert and Lower music / mix-with-others are wired.)
-4. Accessibility: announcement model for screen readers; audio policy.
-5. Say **`Go!`** when ready to ship the app (includes TestFlight CI).
+1. Say **`Go!`** when ready to ship (includes TestFlight CI). Guide landscape fix is on `feature-update-fixes`.
+2. Optional: screen-reader announcements / audio policy.
+3. Optional: richer cues later vs keep beeps. (Vibrate on alert and Lower music are wired.)
+4. Hands-on test the three shortlisted apps when useful (`docs/reference-apps.md`).
+5. **Check!** only after real DS changes (Foundations/Components/contracts).

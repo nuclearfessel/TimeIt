@@ -1014,25 +1014,46 @@ class _Shot extends StatelessWidget {
   final String caption;
   final bool wide;
 
+  /// Guide PNG pixel sizes (must match assets under assets/guide/).
+  static const _portraitAspect = 1272 / 2752;
+  static const _landscapeAspect = 2772 / 1272;
+
+  /// Portrait phone short side (display width cap).
+  static const _phoneShortSide = 280.0;
+
+  /// Landscape max width — same idea as docs `.shot-wide` (~46rem).
+  static const _wideMaxWidth = 560.0;
+
   @override
   Widget build(BuildContext context) {
     final colors = TimeItColors.of(context);
+    final aspect = wide ? _landscapeAspect : _portraitAspect;
+    final maxWidth = wide ? _wideMaxWidth : _phoneShortSide;
 
+    // Fit full frame in the available width (height from aspect) — like
+    // docs `width: 100%; height: auto`. No horizontal clip on the right.
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Align(
           alignment: Alignment.center,
           child: ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: wide ? 560 : 280),
-            child: Material(
-              color: colors.surface,
-              shape: AppTheme.shape(side: BorderSide(color: colors.line)),
-              clipBehavior: Clip.antiAlias,
-              child: Image.asset(
-                asset,
-                fit: BoxFit.fitWidth,
-                filterQuality: FilterQuality.medium,
+            constraints: BoxConstraints(maxWidth: maxWidth),
+            child: AspectRatio(
+              aspectRatio: aspect,
+              child: Material(
+                color: colors.surface,
+                shape: AppTheme.shape(side: BorderSide(color: colors.line)),
+                clipBehavior: Clip.antiAlias,
+                child: Image.asset(
+                  asset,
+                  fit: BoxFit.contain,
+                  width: double.infinity,
+                  height: double.infinity,
+                  alignment: Alignment.center,
+                  filterQuality: FilterQuality.medium,
+                  gaplessPlayback: true,
+                ),
               ),
             ),
           ),
