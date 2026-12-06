@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-06T02:54:00.000Z",
-  "note": "Flutter has no Storybook — storybook-title checks overridden to Agree (N/A); Foundations Storybook surfaces omitted on timeit-ds profile. Live token parity uses src/tokens/foundations.tokens.json for Monitor discovery.",
+  "generatedAt": "2026-12-06T03:48:00.000Z",
+  "note": "Flutter has no Storybook — storybook/docs gaps overridden to Agree (N/A). Code surfaces are lib/src/components/*.dart (TimeIt*). Live Monitor audit should use Flutter dart detection + disabled storybookLinks/docs lanes.",
   "split": "AI authors contracts; Check! refuses; Monitor only displays",
   "lanes": {
     "contracts": "pass",
@@ -15,15 +15,90 @@
     "accessibility": "not-run"
   },
   "overrides": [
-    { "area": "Components", "name": "AppBar", "checkId": "storybook-title", "status": "Agree", "detail": "N/A — Flutter (no Storybook)" },
-    { "area": "Components", "name": "Button", "checkId": "storybook-title", "status": "Agree", "detail": "N/A — Flutter (no Storybook)" },
-    { "area": "Components", "name": "Card", "checkId": "storybook-title", "status": "Agree", "detail": "N/A — Flutter (no Storybook)" },
-    { "area": "Components", "name": "IconButton", "checkId": "storybook-title", "status": "Agree", "detail": "N/A — Flutter (no Storybook)" },
-    { "area": "Components", "name": "PhaseBand", "checkId": "storybook-title", "status": "Agree", "detail": "N/A — Flutter (no Storybook)" },
-    { "area": "Components", "name": "PhaseChip", "checkId": "storybook-title", "status": "Agree", "detail": "N/A — Flutter (no Storybook)" },
-    { "area": "Components", "name": "SegmentedControl", "checkId": "storybook-title", "status": "Agree", "detail": "N/A — Flutter (no Storybook)" },
-    { "area": "Components", "name": "TextField", "checkId": "storybook-title", "status": "Agree", "detail": "N/A — Flutter (no Storybook)" },
-    { "area": "Components", "name": "TimerDigits", "checkId": "storybook-title", "status": "Agree", "detail": "N/A — Flutter (no Storybook)" }
+    {
+      "area": "Components",
+      "name": "AppBar",
+      "checkId": "storybook-title",
+      "status": "Agree",
+      "detail": "N/A — Flutter (no Storybook)"
+    },
+    {
+      "area": "Components",
+      "name": "Button",
+      "checkId": "storybook-title",
+      "status": "Agree",
+      "detail": "N/A — Flutter (no Storybook)"
+    },
+    {
+      "area": "Components",
+      "name": "Card",
+      "checkId": "storybook-title",
+      "status": "Agree",
+      "detail": "N/A — Flutter (no Storybook)"
+    },
+    {
+      "area": "Components",
+      "name": "FabExtended",
+      "checkId": "storybook-title",
+      "status": "Agree",
+      "detail": "N/A — Flutter (no Storybook)"
+    },
+    {
+      "area": "Components",
+      "name": "IconButton",
+      "checkId": "storybook-title",
+      "status": "Agree",
+      "detail": "N/A — Flutter (no Storybook)"
+    },
+    {
+      "area": "Components",
+      "name": "PhaseBand",
+      "checkId": "storybook-title",
+      "status": "Agree",
+      "detail": "N/A — Flutter (no Storybook)"
+    },
+    {
+      "area": "Components",
+      "name": "PhaseChip",
+      "checkId": "storybook-title",
+      "status": "Agree",
+      "detail": "N/A — Flutter (no Storybook)"
+    },
+    {
+      "area": "Components",
+      "name": "SegmentedControl",
+      "checkId": "storybook-title",
+      "status": "Agree",
+      "detail": "N/A — Flutter (no Storybook)"
+    },
+    {
+      "area": "Components",
+      "name": "Switch",
+      "checkId": "storybook-title",
+      "status": "Agree",
+      "detail": "N/A — Flutter (no Storybook)"
+    },
+    {
+      "area": "Components",
+      "name": "TextField",
+      "checkId": "storybook-title",
+      "status": "Agree",
+      "detail": "N/A — Flutter (no Storybook)"
+    },
+    {
+      "area": "Components",
+      "name": "TextLink",
+      "checkId": "storybook-title",
+      "status": "Agree",
+      "detail": "N/A — Flutter (no Storybook)"
+    },
+    {
+      "area": "Components",
+      "name": "TimerDigits",
+      "checkId": "storybook-title",
+      "status": "Agree",
+      "detail": "N/A — Flutter (no Storybook)"
+    }
   ],
   "checkStatusPack": ".tmp/check-status-pack.json"
 }
