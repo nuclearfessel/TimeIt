@@ -5,6 +5,7 @@ import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:timeit_ds/timeit_ds.dart';
 
+import '../models/interval_step.dart';
 import '../models/workout_timer.dart';
 import '../services/settings_store.dart';
 import '../services/timer_engine.dart';
@@ -274,16 +275,19 @@ class _RunControls extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final showUpNext = engine.index + 1 < engine.totalSteps &&
+    final hasNext = engine.index + 1 < engine.totalSteps &&
         engine.status != EngineStatus.finished;
+    // Always reserve the strip height so the timer block does not jump when
+    // the last step has no “up next” (portrait and landscape).
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (showUpNext) ...[
-          _UpNext(engine: engine, onBg: onBg),
-          const SizedBox(height: 12),
-        ],
+        _UpNext(
+          next: hasNext ? engine.schedule[engine.index + 1] : null,
+          onBg: onBg,
+        ),
+        const SizedBox(height: 12),
         _Controls(engine: engine, onBg: onBg, horizontal: horizontal),
       ],
     );
@@ -292,33 +296,37 @@ class _RunControls extends StatelessWidget {
 
 class _UpNext extends StatelessWidget {
   const _UpNext({
-    required this.engine,
+    required this.next,
     required this.onBg,
   });
 
-  final TimerEngine engine;
+  final IntervalStep? next;
   final Color onBg;
 
   @override
   Widget build(BuildContext context) {
-    final next = engine.schedule[engine.index + 1];
+    final style = TextStyle(
+      fontFamily: 'PlusJakartaSans',
+      color: onBg.withValues(alpha: next == null ? 0 : 0.9),
+      fontWeight: FontWeight.w500,
+      fontSize: 14,
+      height: 1.3,
+    );
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
       decoration: BoxDecoration(
-        color: Colors.black.withValues(alpha: 0.18),
+        color: next == null
+            ? Colors.transparent
+            : Colors.black.withValues(alpha: 0.18),
         borderRadius: AppTheme.corners,
       ),
       child: Text(
-        'Up next  ${next.type.label} · ${formatSeconds(next.seconds)}',
+        next == null
+            ? 'Up next: '
+            : 'Up next: ${next!.type.label} · ${formatSeconds(next!.seconds)}',
         textAlign: TextAlign.center,
-        style: TextStyle(
-          fontFamily: 'PlusJakartaSans',
-          color: onBg.withValues(alpha: 0.9),
-          fontWeight: FontWeight.w500,
-          fontSize: 14,
-          height: 1.3,
-        ),
+        style: style,
       ),
     );
   }

@@ -116,6 +116,6 @@ Full detail: `.cursor/rules/workflow-triggers.mdc`.
 - Skip with owner scope: `docs only` / `no release builds` / `no TestFlight`.
 
 ## Suggested next steps
-1. Wait for iOS TestFlight Actions on **v1.1.4** to finish, then confirm the build in App Store Connect (Apple still processes after upload).
-2. Hands-on test the three shortlisted apps when useful (`docs/reference-apps.md`).
+1. Say **`Go!`** to ship the Up Next strip fix on `feature-update-fixes` (colon + reserved height so the timer block does not jump).
+2. Confirm **v1.1.4** (or the new release) in TestFlight / App Store Connect after Actions succeed.
 3. Optional later: spoken phase names or fully custom sound files.
