@@ -116,6 +116,24 @@
           },
           "$type": "color",
           "$value": "#D55E00"
+        },
+        "link": {
+          "$description": "Darker vermilion for text links on cream (AA)",
+          "$extensions": {
+            "figma-console-mcp": {
+              "collectionId": "VariableCollectionId:1001:9",
+              "figmaResolvedType": "COLOR",
+              "lastSyncedAt": "2026-12-06T04:10:00.000Z",
+              "lastSyncedValue": {
+                "Default": {
+                  "literal": "#AF4D00"
+                }
+              },
+              "variableId": "VariableID:1010:1594"
+            }
+          },
+          "$type": "color",
+          "$value": "#AF4D00"
         }
       },
       "feedback": {
@@ -1608,29 +1626,54 @@
         "$value": "{1-primitive-color.color.neutral.mute-light}"
       },
       "on-accent": {
-        "$description": "Text/icons on accent",
+        "$description": "Ink on accent/phase fills (small UI AA); large type uses white",
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:1001:51",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-06T02:53:31.897Z",
+            "lastSyncedAt": "2026-12-06T04:10:00.000Z",
             "lastSyncedValue": {
               "Dark": {
-                "reference": "{1-primitive-color.color.neutral.white}"
+                "reference": "{1-primitive-color.color.neutral.ink}"
               },
               "Light": {
-                "reference": "{1-primitive-color.color.neutral.white}"
+                "reference": "{1-primitive-color.color.neutral.ink}"
               }
             },
             "modes": {
-              "Dark": "{1-primitive-color.color.neutral.white}"
+              "Dark": "{1-primitive-color.color.neutral.ink}"
             },
             "primaryMode": "Light",
             "variableId": "VariableID:1001:58"
           }
         },
         "$type": "color",
-        "$value": "{1-primitive-color.color.neutral.white}"
+        "$value": "{1-primitive-color.color.neutral.ink}"
+      },
+      "link": {
+        "$description": "Text link on canvas/cream — AA darker accent",
+        "$extensions": {
+          "figma-console-mcp": {
+            "collectionId": "VariableCollectionId:1001:51",
+            "figmaResolvedType": "COLOR",
+            "lastSyncedAt": "2026-12-06T04:10:00.000Z",
+            "lastSyncedValue": {
+              "Dark": {
+                "reference": "{1-primitive-color.color.accent.link}"
+              },
+              "Light": {
+                "reference": "{1-primitive-color.color.accent.link}"
+              }
+            },
+            "modes": {
+              "Dark": "{1-primitive-color.color.accent.link}"
+            },
+            "primaryMode": "Light",
+            "variableId": "VariableID:1010:1595"
+          }
+        },
+        "$type": "color",
+        "$value": "{1-primitive-color.color.accent.link}"
       },
       "overlay": {
         "hover-on-accent": {

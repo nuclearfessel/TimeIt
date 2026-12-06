@@ -27,7 +27,11 @@ class TimeItPhaseBand extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = TimeItColorSemantic.of(Theme.of(context).brightness);
     final bg = phase.color(colors);
-    const onBg = Color(0xFFFFFFFF);
+    // Digits: white (large-type AA). Small labels: ink on work/standby, white on rest.
+    final onDigits = TimeItColorSemantic.onChrome;
+    final onLabel = phase == TimeItPhase.rest
+        ? TimeItColorSemantic.onChrome
+        : colors.onAccent;
 
     final content = Padding(
       padding: const EdgeInsets.all(TimeItSize.cardPadding),
@@ -43,7 +47,7 @@ class TimeItPhaseBand extends StatelessWidget {
                   fontWeight: TimeItTypography.weightBold,
                   fontSize: TimeItTypography.sizeSm,
                   letterSpacing: 1.2,
-                  color: onBg,
+                  color: onLabel,
                 ),
               ),
               if (timeText != null) ...[
@@ -51,7 +55,7 @@ class TimeItPhaseBand extends StatelessWidget {
                 Text(
                   timeText!,
                   style: TimeItTypography.digitsSm.copyWith(
-                    color: onBg,
+                    color: onDigits,
                     fontSize: 40,
                   ),
                 ),

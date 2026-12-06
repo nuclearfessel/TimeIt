@@ -85,7 +85,8 @@ class TimeItColorComponent {
       chipStandbyBackground: s.phaseStandby,
       chipStandbyLabel: s.onAccent,
       chipRestBackground: s.phaseRest,
-      chipRestLabel: s.onAccent,
+      // White: ink fails AA on rest blue; large-type exception pair for rest chips.
+      chipRestLabel: TimeItColorSemantic.onChrome,
       cardBackground: s.surface,
       cardBorder: s.line,
       cardLabel: s.fg,

@@ -4,6 +4,11 @@ import '_hex.dart';
 
 /// Semantic chrome colors — Figma `2 · Semantic / Color` (Light / Dark modes).
 /// Source: Foundations `jr4P6fM9lFaP3hBpxiA2sL` (2026-12-06).
+///
+/// Contrast (C+B): fills stay brand; [onAccent] is ink for small UI on
+/// accent/work/standby. Large type on phase fills uses white. Rest chip
+/// labels stay white (ink fails AA on rest blue). [link] is darker vermilion
+/// for text on cream.
 class TimeItColorSemantic {
   const TimeItColorSemantic({
     required this.bg,
@@ -16,6 +21,7 @@ class TimeItColorSemantic {
     required this.mute,
     required this.accent,
     required this.onAccent,
+    required this.link,
     required this.error,
     required this.phaseStandby,
     required this.phaseWork,
@@ -36,7 +42,10 @@ class TimeItColorSemantic {
   final Color fg;
   final Color mute;
   final Color accent;
+  /// Ink on accent fills (buttons, FAB, work/standby chips) — AA for small type.
   final Color onAccent;
+  /// Darker accent for links on cream/canvas.
+  final Color link;
   final Color error;
   final Color phaseStandby;
   final Color phaseWork;
@@ -46,6 +55,9 @@ class TimeItColorSemantic {
   final Color hoverOnAccent;
   final Color pressOnSurface;
   final Color hoverOnSurface;
+
+  /// White for large type / switch thumb / rest chip labels on phase fills.
+  static final onChrome = timeitHex('#FFFFFF');
 
   static final light = TimeItColorSemantic(
     bg: timeitHex('#F7F6F3'),
@@ -57,7 +69,8 @@ class TimeItColorSemantic {
     fg: timeitHex('#161618'),
     mute: timeitHex('#6B6B76'),
     accent: timeitHex('#D55E00'),
-    onAccent: timeitHex('#FFFFFF'),
+    onAccent: timeitHex('#161618'),
+    link: timeitHex('#AF4D00'),
     error: timeitHex('#B00020'),
     phaseStandby: timeitHex('#009E73'),
     phaseWork: timeitHex('#D55E00'),
@@ -79,7 +92,8 @@ class TimeItColorSemantic {
     fg: timeitHex('#F4F4F5'),
     mute: timeitHex('#9A9AA3'),
     accent: timeitHex('#D55E00'),
-    onAccent: timeitHex('#FFFFFF'),
+    onAccent: timeitHex('#161618'),
+    link: timeitHex('#AF4D00'),
     error: timeitHex('#B00020'),
     phaseStandby: timeitHex('#009E73'),
     phaseWork: timeitHex('#D55E00'),

@@ -5,7 +5,7 @@ import '../tokens/size_component.dart';
 
 /// Switch — Figma `Switch` (State=On / Off).
 ///
-/// 52×32 track; On fill = accent, Off fill = line; white thumb.
+/// 52×32 track; On fill = accent, Off fill = line; chrome (white) thumb.
 class TimeItSwitch extends StatelessWidget {
   const TimeItSwitch({
     super.key,
@@ -29,7 +29,7 @@ class TimeItSwitch extends StatelessWidget {
           onChanged: onChanged,
           materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
           thumbColor: WidgetStateProperty.resolveWith((states) {
-            return colors.onAccent;
+            return TimeItColorSemantic.onChrome;
           }),
           trackColor: WidgetStateProperty.resolveWith((states) {
             if (states.contains(WidgetState.selected)) {

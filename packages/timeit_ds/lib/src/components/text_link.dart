@@ -26,7 +26,7 @@ class TimeItTextLink extends StatelessWidget {
       child: TextButton(
         onPressed: onPressed,
         style: TextButton.styleFrom(
-          foregroundColor: colors.phaseWork,
+          foregroundColor: colors.link,
           disabledForegroundColor: colors.mute,
           padding: EdgeInsets.symmetric(
             horizontal: TimeItSize.linkPaddingX,
@@ -36,7 +36,7 @@ class TimeItTextLink extends StatelessWidget {
           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           textStyle: TimeItTypography.body.copyWith(
             fontWeight: TimeItTypography.weightMedium,
-            color: colors.phaseWork,
+            color: colors.link,
           ),
         ).copyWith(overlayColor: TimeItOverlays.forSurface(colors)),
         child: Text(label),

@@ -27,6 +27,8 @@ abstract final class TimeItColorPrimitive {
 
   // Accent / feedback
   static final accentPrimary = timeitHex('#D55E00');
+  /// Darker vermilion for text links on cream (WCAG AA).
+  static final accentLink = timeitHex('#AF4D00');
   static final error = timeitHex('#B00020');
 
   // Overlays

@@ -73,6 +73,7 @@ class TimeItColors extends ThemeExtension<TimeItColors> {
         mute: mute,
         accent: accent,
         onAccent: TimeItColorSemantic.light.onAccent,
+        link: TimeItColorSemantic.light.link,
         error: TimeItColorSemantic.light.error,
         phaseStandby: TimeItColorPrimitive.standby,
         phaseWork: TimeItColorPrimitive.work,

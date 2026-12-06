@@ -2,7 +2,7 @@
   "name": "TextLink",
   "opsStatus": "accepted",
   "taxonomy": "atom",
-  "summary": "Work/accent-colored text action for external or inline navigational links.",
+  "summary": "Link-colored text action (darker vermilion AA on cream) for external or inline navigational links.",
   "figma": {
     "source": "figma",
     "fileKey": "Od2k1UKepsn9MCVPH6nyiu",
@@ -18,7 +18,7 @@
     "summary": "Flutter TimeItTextLink — lib/src/components/text_link.dart. Guide external links.",
     "whenToUse": [
       "User guide external links (GitHub, Releases, TestFlight).",
-      "Similar text-only navigational actions in Work color."
+      "Similar text-only navigational actions using TimeItColorSemantic.link."
     ],
     "whenNotToUse": [
       "Primary form CTAs — use Button / Filled.",
@@ -26,14 +26,15 @@
     ],
     "a11y": [
       "Label from child text.",
-      "Disabled when onPressed is null."
+      "Disabled when onPressed is null.",
+      "Uses color/link (#AF4D00) for AA on cream — not raw accent."
     ],
     "do": [
-      "Use phaseWork / accent for the label.",
+      "Use TimeItColorSemantic.link for the label.",
       "Keep compact TimeItSize.linkPadding*."
     ],
     "dont": [
-      "Use mute/fg for these links.",
+      "Use mute/fg or raw phaseWork for these links.",
       "Use for primary form submits."
     ],
     "related": [
