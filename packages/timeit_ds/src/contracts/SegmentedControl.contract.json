@@ -1,0 +1,40 @@
+{
+  "name": "SegmentedControl",
+  "opsStatus": "accepted",
+  "taxonomy": "molecule",
+  "summary": "Two-or-more option segmented control; selected segment uses accent.",
+  "figma": {
+    "source": "figma",
+    "fileKey": "Od2k1UKepsn9MCVPH6nyiu",
+    "nodeId": "1:193"
+  },
+  "props": [],
+  "behaviors": [
+    "hover",
+    "focus-visible"
+  ],
+  "docs": {
+    "summary": "Flutter TimeItSegmented — lib/src/components/segmented.dart.",
+    "whenToUse": [
+      "Appearance Light/Dark and similar exclusive choices."
+    ],
+    "whenNotToUse": [
+      "Multi-select filters."
+    ],
+    "a11y": [
+      "Segment labels must be unique and readable."
+    ],
+    "do": [
+      "Selected = accent + onAccent; unselected = surface + fg."
+    ],
+    "dont": [
+      "Style with Soft elevation."
+    ],
+    "related": [
+      "Button"
+    ]
+  },
+  "storybook": {
+    "title": "Components/SegmentedControl"
+  }
+}

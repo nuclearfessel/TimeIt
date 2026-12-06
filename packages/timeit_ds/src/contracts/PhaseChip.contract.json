@@ -1,0 +1,42 @@
+{
+  "name": "PhaseChip",
+  "opsStatus": "accepted",
+  "taxonomy": "atom",
+  "summary": "Standby / Work / Rest chip — filled phase or inactive surface with phase border.",
+  "figma": {
+    "source": "figma",
+    "fileKey": "Od2k1UKepsn9MCVPH6nyiu",
+    "nodeId": "1:172"
+  },
+  "props": [],
+  "behaviors": [
+    "hover",
+    "focus-visible",
+    "disabled"
+  ],
+  "docs": {
+    "summary": "Flutter TimeItPhaseChip — lib/src/components/phase_chip.dart. Inactive master: 1:146.",
+    "whenToUse": [
+      "Add-phase controls and phase filters."
+    ],
+    "whenNotToUse": [
+      "Full phase display — use Phase Band."
+    ],
+    "a11y": [
+      "Label is phase name by default."
+    ],
+    "do": [
+      "Use phase semantic colors from Foundations."
+    ],
+    "dont": [
+      "Invent a fourth phase without updating Foundations."
+    ],
+    "related": [
+      "PhaseBand",
+      "Button"
+    ]
+  },
+  "storybook": {
+    "title": "Components/PhaseChip"
+  }
+}

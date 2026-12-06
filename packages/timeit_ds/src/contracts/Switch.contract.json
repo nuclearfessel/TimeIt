@@ -1,0 +1,45 @@
+{
+  "name": "Switch",
+  "opsStatus": "accepted",
+  "taxonomy": "atom",
+  "summary": "Binary On/Off preference control — 52×32 track, accent On / line Off, chrome (white) thumb.",
+  "figma": {
+    "source": "figma",
+    "fileKey": "Od2k1UKepsn9MCVPH6nyiu",
+    "nodeId": "8:567"
+  },
+  "props": [],
+  "behaviors": [
+    "hover",
+    "focus-visible",
+    "disabled"
+  ],
+  "docs": {
+    "summary": "Flutter TimeItSwitch — lib/src/components/switch.dart. Pair with title + subtitle in Settings rows.",
+    "whenToUse": [
+      "Settings binary prefs (Alert sounds, Skip last rest, Vibrate, etc.)."
+    ],
+    "whenNotToUse": [
+      "Multi-option choices — use Segmented Control.",
+      "One-shot actions — use Button."
+    ],
+    "a11y": [
+      "Expose the preference name via the surrounding ListTile / Semantics.",
+      "Disabled when onChanged is null."
+    ],
+    "do": [
+      "Keep On fill = accent and Off fill = line.",
+      "Use TimeItSize.switchWidth / switchHeight."
+    ],
+    "dont": [
+      "Invent a third state.",
+      "Change On color away from accent."
+    ],
+    "related": [
+      "SegmentedControl"
+    ]
+  },
+  "storybook": {
+    "title": "Components/Switch"
+  }
+}

@@ -41,7 +41,7 @@ The owner will continue this work in **Cursor**. Cursor reads this `AGENTS.md` a
 - README is the public app readme (no open-questions list). Keep undecided items in `AGENTS.md` only.
 
 ## Open questions for the owner
-1. Richer cues later (voice / custom sounds), or keep current beeps?
+_(none — confirm tone after start/end beep trains shipped; richer voice/custom deferred unless revisited)_
 
 ## How the owner likes to work (observed)
 - Confirm before outward-facing or hard-to-undo actions: they approved each of these explicitly before it happened (downloading files, creating the repo, committing and pushing). Keep doing that — **except** for the trigger phrases below.
@@ -56,9 +56,22 @@ Full detail: `.cursor/rules/workflow-triggers.mdc`.
 2. **`Go!`** (case-sensitive): commit, push, merge to `main`, GitHub Release, then **TestFlight via GitHub Actions** (App Store Connect API secrets + `.github/workflows/ios-testflight.yml`), then clean/delete merged feature branches (never delete `main`). Release builds + Release + TestFlight run unless scoped (e.g. docs only / no release builds / no TestFlight). See `.cursor/rules/workflow-triggers.mdc`.
 3. **Versioning (same as Shopped):** each release bumps via `python scripts/bump_release_version.py --write`. Patch `0..9` then minor +1 (`1.0.9` → `1.1.0`); minor `0..9` then major +1 (`9.9.9` → `10.0.0`). `+build` +1 every release. No free-form patches like `1.0.10`. Prefer keeping only the three newest GitHub Releases.
 
+## Design system ops (owner, 2026-12-05)
+- **Ops kit (vendored):** `design-system-ops/` — snapshot of [`nuclearfessel/design-system-ops`](https://github.com/nuclearfessel/design-system-ops). Site: https://nuclearfessel.github.io/design-system-ops/. For DS work, follow `design-system-ops/AGENTS.md` + `design-system-ops/playbook/`.
+- **Coded DS home:** `packages/timeit_ds/` — Flutter Foundations + Components (target for setup / contracts / Check!). Not a separate GitHub repo.
+- **Figma:** Foundations `jr4P6fM9lFaP3hBpxiA2sL`; Components `Od2k1UKepsn9MCVPH6nyiu`.
+- **Figma Components layout (owner):** Things can be too vertical — prefer rows / multi-column grids for showcases and Documentation (not tall single columns). Showcase + README frames use **16px** corner radius. No local token/style ownership in Components — Foundations only. New components need showcase + component description + README card. Full detail: `.cursor/rules/design-system-ops.mdc`.
+- **Command precedence:** Product **`New!` / `Go!` / `implement`** still mean TimeIt app ship/branch (`.cursor/rules/workflow-triggers.mdc`). DSO’s Check! / New! / Go! apply only when the owner is clearly operating the **design system** (`packages/timeit_ds` or the ops kit itself). If ambiguous, ask — do not run DSO ship on the app, or app TestFlight on the DS package alone.
+- **Hard rule from DSO:** ops wires profile/contracts/checks; it does not restyle product UI to another system. AI authors contracts; Check! refuses; Monitor only displays.
+- **Check! won’t-fix (owner, 2026-12-05):** do **not** resurface — Focus state variants; semantic warning/success/info/danger; Foundations “no components”; Components-file “no variables” (tokens live in Foundations). Treat as closed noise, not open work.
+- **Foundations token dump (owner, 2026-12-05):** every **Check!** (and after Foundations publish) must `figma_export_tokens` → `packages/timeit_ds/lib/src/tokens/figma/foundations.tokens.json`, then `npm run sync:tokens` to mirror Monitor’s `src/tokens/foundations.tokens.json`. Details: `packages/timeit_ds/lib/src/tokens/SOURCE.md`.
+- Refresh the kit by re-copying from `nuclearfessel/design-system-ops` (this tree is not a git submodule).
+
 ## Project contents
 - `README.md`: public app overview (no open-questions list).
 - `app/`: Flutter app (iOS + Android).
+- `packages/timeit_ds/`: coded design system (Flutter) — Foundations + Components for the app to consume.
+- `design-system-ops/`: vendored ops kit (AGENTS + playbook + setup/Check! CLIs).
 - `docs/index.html` + `docs/guide.html` + `docs/site.css`: site + guide (phase-band layout, distinct from Shopped/EncodeIt). Publish like the other apps: `main` → `/docs`.
 - `docs/reference-apps.md`: shortlist details, why others were dropped, hands-on test checklist.
 - `docs/research.md`: market, design, accessibility and technical research with evidence tags and gaps.
@@ -103,7 +116,6 @@ Full detail: `.cursor/rules/workflow-triggers.mdc`.
 - Skip with owner scope: `docs only` / `no release builds` / `no TestFlight`.
 
 ## Suggested next steps
-1. Hands-on test the three shortlisted apps when useful (checklist in `docs/reference-apps.md`).
-2. Decide richer cues later. (Vibrate on alert and Lower music / mix-with-others are wired.)
-3. Accessibility: announcement model for screen readers; audio policy.
-4. Say **`Go!`** when ready to ship (includes TestFlight CI).
+1. Say **`Go!`** when ready to ship (includes TestFlight CI). Uncommitted on `feature-update-fixes`: cue trains + emphasis WAVs + end timing, a11y announcements, guide docs, accent `#AF4D00` + white onAccent. Foundations + Components libraries republished.
+2. Hands-on test the three shortlisted apps when useful (`docs/reference-apps.md`).
+3. Optional later: spoken phase names or fully custom sound files.

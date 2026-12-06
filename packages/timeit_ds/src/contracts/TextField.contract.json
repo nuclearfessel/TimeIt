@@ -1,0 +1,42 @@
+{
+  "name": "TextField",
+  "opsStatus": "accepted",
+  "taxonomy": "atom",
+  "summary": "Labeled text input with Foundations field size, radius, and border tokens.",
+  "figma": {
+    "source": "figma",
+    "fileKey": "Od2k1UKepsn9MCVPH6nyiu",
+    "nodeId": "1:156"
+  },
+  "props": [],
+  "behaviors": [
+    "hover",
+    "focus-visible",
+    "disabled"
+  ],
+  "docs": {
+    "summary": "Flutter TimeItTextField — lib/src/components/text_field.dart.",
+    "whenToUse": [
+      "Timer name and short text entry."
+    ],
+    "whenNotToUse": [
+      "Multi-line notes (not in Figma yet)."
+    ],
+    "a11y": [
+      "Visible floating label via InputDecoration.labelText (shipped app pattern)."
+    ],
+    "do": [
+      "Focus border uses accent + strong border width.",
+      "Match floating-label outline fields — do not invent a caption-above layout."
+    ],
+    "dont": [
+      "Skip the label when the field purpose is not clear from context."
+    ],
+    "related": [
+      "Card"
+    ]
+  },
+  "storybook": {
+    "title": "Components/TextField"
+  }
+}

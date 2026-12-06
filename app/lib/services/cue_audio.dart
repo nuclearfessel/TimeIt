@@ -7,7 +7,7 @@ import 'package:flutter/services.dart';
 import '../models/alert_tone.dart';
 import 'settings_store.dart';
 
-enum CueKind { phase, countdown, complete }
+enum CueKind { phase, countdown, confirm, complete }
 
 class CueAudio {
   CueAudio({this._settings}) {
@@ -167,14 +167,30 @@ class CueAudio {
       return switch (kind) {
         CueKind.phase => AlertTone.pip,
         CueKind.countdown => AlertTone.blip,
+        CueKind.confirm => AlertTone.chirp,
         CueKind.complete => AlertTone.chime,
       };
     }
     return switch (kind) {
       CueKind.phase => settings.startTone,
       CueKind.countdown => settings.endTone,
+      CueKind.confirm => settings.confirmTone,
       CueKind.complete => settings.finishTone,
     };
+  }
+
+  /// Soft short "do" for start/end trains; full "DOOOO" for confirm/finish.
+  @visibleForTesting
+  static double volumeFor(CueKind kind) {
+    return switch (kind) {
+      CueKind.phase || CueKind.countdown => 0.55,
+      CueKind.confirm || CueKind.complete => 1.0,
+    };
+  }
+
+  @visibleForTesting
+  static bool emphasisFor(CueKind kind) {
+    return kind == CueKind.confirm || kind == CueKind.complete;
   }
 
   Future<void> play(CueKind kind) async {
@@ -184,15 +200,24 @@ class CueAudio {
       _vibrate(kind);
     }
     if (settings != null && !settings.alertSounds) return;
-    await playTone(toneFor(kind));
+    await playTone(
+      toneFor(kind),
+      volume: volumeFor(kind),
+      emphasis: emphasisFor(kind),
+    );
   }
 
   /// Preview a tone from Settings (ignores the alert-sounds master switch).
-  Future<void> playTone(AlertTone tone) async {
+  Future<void> playTone(
+    AlertTone tone, {
+    double volume = 1.0,
+    bool emphasis = false,
+  }) async {
     try {
       await _applyBeepContext();
       await _player.stop();
-      await _player.play(AssetSource(tone.assetPath));
+      await _player.setVolume(volume.clamp(0.0, 1.0));
+      await _player.play(AssetSource(tone.assetPathFor(emphasis: emphasis)));
     } catch (_) {
       // Audio failure should never stop the timer UI.
     }
@@ -204,6 +229,7 @@ class CueAudio {
         case CueKind.countdown:
           HapticFeedback.lightImpact();
         case CueKind.phase:
+        case CueKind.confirm:
           HapticFeedback.mediumImpact();
         case CueKind.complete:
           HapticFeedback.heavyImpact();
@@ -227,7 +253,23 @@ class CueAudio {
     }
   }
 
-  /// Stops an in-flight one-per-second start-beep sequence.
+  /// Start-of-phase train: N start beeps (1/s), then confirm on the next count.
+  /// When N is 0, only the confirm plays.
+  Future<void> playStartTrain() async {
+    final n =
+        (_settings?.startBeepCount ?? 1).clamp(0, SettingsStore.maxBeepCount);
+    final generation = ++_playGeneration;
+    for (var i = 0; i < n; i++) {
+      if (generation != _playGeneration) return;
+      await play(CueKind.phase);
+      // Always wait one count after each beep so confirm lands on the next beat.
+      await Future<void>.delayed(const Duration(seconds: 1));
+      if (generation != _playGeneration) return;
+    }
+    await play(CueKind.confirm);
+  }
+
+  /// Stops an in-flight one-per-second start-beep / confirm sequence.
   void cancelRepeats() {
     _playGeneration++;
   }

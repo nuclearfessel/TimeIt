@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:timeit_ds/timeit_ds.dart';
 
 import '../models/alert_tone.dart';
 import '../services/cue_audio.dart';
@@ -21,15 +22,13 @@ class SettingsScreen extends StatelessWidget {
       animation: settings,
       builder: (context, _) {
         return Scaffold(
-          appBar: AppBar(
-            title: const Text('Settings'),
-          ),
+          appBar: const TimeItAppBar(title: 'Settings'),
           body: ListView(
             padding: EdgeInsets.fromLTRB(
-              16,
-              8,
-              16,
-              32 + MediaQuery.paddingOf(context).bottom,
+              TimeItSpace.insetMd,
+              TimeItSpace.s2,
+              TimeItSpace.insetMd,
+              TimeItSpace.s8 + MediaQuery.paddingOf(context).bottom,
             ),
             children: [
               _SectionLabel('Appearance'),
@@ -52,7 +51,7 @@ class SettingsScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 12),
-              SegmentedButton<AppAppearance>(
+              TimeItSegmented<AppAppearance>(
                 segments: const [
                   ButtonSegment(
                     value: AppAppearance.light,
@@ -75,31 +74,17 @@ class SettingsScreen extends StatelessWidget {
               const SizedBox(height: 28),
               _SectionLabel('Sound'),
               const SizedBox(height: 4),
-              SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                title: const Text('Lower music during workout'),
-                subtitle: Text(
-                  'Other audio, especially music, stays quieter the whole time a workout is running',
-                  style: TextStyle(
-                    color: colors.mute,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
+              _PrefSwitch(
+                title: 'Lower music during workout',
+                subtitle:
+                    'Other audio, especially music, stays quieter the whole time a workout is running',
                 value: settings.lowerMusicDuringWorkout,
                 onChanged: settings.setLowerMusicDuringWorkout,
               ),
-              SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                title: const Text('Alert sounds'),
-                subtitle: Text(
-                  'Start beeps, end beeps, and workout complete',
-                  style: TextStyle(
-                    color: colors.mute,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
+              _PrefSwitch(
+                title: 'Alert sounds',
+                subtitle:
+                    'Start beeps, end beeps, confirm, and workout complete',
                 value: settings.alertSounds,
                 onChanged: settings.setAlertSounds,
               ),
@@ -114,15 +99,16 @@ class SettingsScreen extends StatelessWidget {
               const SizedBox(height: 4),
               _ToneDropdown(
                 title: 'Start sound',
-                subtitle: 'Lead-in beep at the start of each phase',
+                subtitle: 'Short soft “do” at the start of each phase',
                 value: settings.startTone,
                 enabled: settings.alertSounds,
+                previewKind: CueKind.phase,
                 onChanged: settings.setStartTone,
               ),
               const SizedBox(height: 12),
               _BeepCountSlider(
                 title: 'End beeps',
-                subtitle: 'How many beeps leading into the end of each phase',
+                subtitle: 'How many short “do”s leading into the end of each phase',
                 value: settings.endBeepCount,
                 enabled: settings.alertSounds,
                 onChanged: settings.setEndBeepCount,
@@ -130,62 +116,53 @@ class SettingsScreen extends StatelessWidget {
               const SizedBox(height: 4),
               _ToneDropdown(
                 title: 'End sound',
-                subtitle: 'Lead-out beep into the end of each phase',
+                subtitle: 'Short soft “do” for the end-of-phase train',
                 value: settings.endTone,
                 enabled: settings.alertSounds,
+                previewKind: CueKind.countdown,
                 onChanged: settings.setEndTone,
               ),
               const SizedBox(height: 12),
               _ToneDropdown(
+                title: 'Confirm sound',
+                subtitle:
+                    '“DOOOO” after start beeps and after end beeps each phase',
+                value: settings.confirmTone,
+                enabled: settings.alertSounds,
+                previewKind: CueKind.confirm,
+                onChanged: settings.setConfirmTone,
+              ),
+              const SizedBox(height: 12),
+              _ToneDropdown(
                 title: 'Finish sound',
-                subtitle: 'Played when the workout completes',
+                subtitle: 'Final cue after the last phase confirm (all rounds done)',
                 value: settings.finishTone,
                 enabled: settings.alertSounds,
+                previewKind: CueKind.complete,
                 onChanged: settings.setFinishTone,
               ),
               const SizedBox(height: 8),
-              SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                title: const Text('Vibrate on alert'),
-                subtitle: Text(
-                  'Haptic pulse with start beeps, end beeps, and complete',
-                  style: TextStyle(
-                    color: colors.mute,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
+              _PrefSwitch(
+                title: 'Vibrate on alert',
+                subtitle:
+                    'Haptic pulse with start beeps, end beeps, confirm, and complete',
                 value: settings.vibrateOnAlert,
                 onChanged: settings.setVibrateOnAlert,
               ),
               const SizedBox(height: 28),
               _SectionLabel('Timers'),
               const SizedBox(height: 4),
-              SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                title: const Text('Skip last rest'),
-                subtitle: Text(
-                  'End the workout after the last work — omit a trailing rest',
-                  style: TextStyle(
-                    color: colors.mute,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
+              _PrefSwitch(
+                title: 'Skip last rest',
+                subtitle:
+                    'End the workout after the last work — omit a trailing rest',
                 value: settings.skipLastRest,
                 onChanged: settings.setSkipLastRest,
               ),
-              SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                title: const Text('Delete without confirmation'),
-                subtitle: Text(
-                  'Remove a timer immediately — skip the Delete timer? dialog',
-                  style: TextStyle(
-                    color: colors.mute,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
+              _PrefSwitch(
+                title: 'Delete without confirmation',
+                subtitle:
+                    'Remove a timer immediately — skip the Delete timer? dialog',
                 value: settings.deleteWithoutConfirmation,
                 onChanged: settings.setDeleteWithoutConfirmation,
               ),
@@ -223,58 +200,84 @@ class _AboutCard extends StatelessWidget {
         ? 'assets/brand/timeit-horizontal-dark.png'
         : 'assets/brand/timeit-horizontal-light.png';
 
-    return Material(
-      color: colors.surface,
-      shape: AppTheme.shape(side: BorderSide(color: colors.line)),
-      clipBehavior: Clip.antiAlias,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Align(
-              alignment: Alignment.centerLeft,
-              child: Image.asset(
-                wordmark,
-                height: 36,
-                filterQuality: FilterQuality.high,
-              ),
+    return TimeItCard(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Align(
+            alignment: Alignment.centerLeft,
+            child: Image.asset(
+              wordmark,
+              height: 36,
+              filterQuality: FilterQuality.high,
             ),
-            const SizedBox(height: 12),
-            Text(
-              'Workout interval timer · $_versionLabel',
-              style: TextStyle(
-                color: colors.mute,
-                fontWeight: FontWeight.w500,
-                fontSize: 13,
-              ),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            'Workout interval timer · $_versionLabel',
+            style: TextStyle(
+              color: colors.mute,
+              fontWeight: FontWeight.w500,
+              fontSize: 13,
             ),
-            const SizedBox(height: 4),
-            Text(
-              'Simple and advanced rounds — create and delete your own timers.',
-              style: TextStyle(
-                color: colors.mute,
-                fontWeight: FontWeight.w500,
-                fontSize: 13,
-                height: 1.35,
-              ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            'Simple and advanced rounds — create and delete your own timers.',
+            style: TextStyle(
+              color: colors.mute,
+              fontWeight: FontWeight.w500,
+              fontSize: 13,
+              height: 1.35,
             ),
-            const SizedBox(height: 8),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: TextButton.icon(
-                onPressed: () => _openGuide(context),
-                icon: const Icon(Icons.menu_book_outlined, size: 20),
-                label: const Text('User guide'),
-                style: TextButton.styleFrom(
-                  foregroundColor: colors.accent,
-                  padding: const EdgeInsets.symmetric(horizontal: 4),
-                ),
-              ),
+          ),
+          const SizedBox(height: 8),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TimeItButton(
+              label: 'User guide',
+              variant: TimeItButtonVariant.text,
+              compact: true,
+              icon: const Icon(Icons.menu_book_outlined, size: 20),
+              onPressed: () => _openGuide(context),
             ),
-          ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PrefSwitch extends StatelessWidget {
+  const _PrefSwitch({
+    required this.title,
+    required this.subtitle,
+    required this.value,
+    required this.onChanged,
+  });
+
+  final String title;
+  final String subtitle;
+  final bool value;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = TimeItColors.of(context);
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      title: Text(title),
+      subtitle: Text(
+        subtitle,
+        style: TextStyle(
+          color: colors.mute,
+          fontSize: 13,
+          fontWeight: FontWeight.w500,
         ),
       ),
+      trailing: TimeItSwitch(value: value, onChanged: onChanged),
+      onTap: () => onChanged(!value),
     );
   }
 }
@@ -375,6 +378,7 @@ class _ToneDropdown extends StatefulWidget {
     required this.subtitle,
     required this.value,
     required this.onChanged,
+    required this.previewKind,
     this.enabled = true,
   });
 
@@ -383,6 +387,8 @@ class _ToneDropdown extends StatefulWidget {
   final AlertTone value;
   final ValueChanged<AlertTone> onChanged;
   final bool enabled;
+  /// Preview uses this cue’s volume + short vs emphasis take.
+  final CueKind previewKind;
 
   @override
   State<_ToneDropdown> createState() => _ToneDropdownState();
@@ -442,7 +448,13 @@ class _ToneDropdownState extends State<_ToneDropdown> {
                 ? (next) {
                     if (next == null) return;
                     widget.onChanged(next);
-                    unawaited(_preview.playTone(next));
+                    unawaited(
+                      _preview.playTone(
+                        next,
+                        volume: CueAudio.volumeFor(widget.previewKind),
+                        emphasis: CueAudio.emphasisFor(widget.previewKind),
+                      ),
+                    );
                   }
                 : null,
           ),

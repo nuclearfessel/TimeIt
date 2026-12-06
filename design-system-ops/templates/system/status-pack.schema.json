@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://design-system-ops.local/system/status-pack.schema.json",
+  "title": "Check! status pack (deterministic gate receipt)",
+  "description": "Machine-readable result of a Check! run. Display-only for the Monitor — never Agree truth by itself.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "generatedAt", "profile", "lanes", "summary"],
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "generatedAt": { "type": "string", "minLength": 1 },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "maturity"],
+      "properties": {
+        "name": { "type": "string" },
+        "maturity": { "type": "string" },
+        "stack": { "type": "string" }
+      }
+    },
+    "split": {
+      "type": "string",
+      "description": "One-line authority split for agents and boards",
+      "const": "AI authors contracts; Check! refuses; Monitor only displays"
+    },
+    "lanes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "result"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "result": {
+            "type": "string",
+            "enum": ["pass", "fail", "deferred", "not-checked", "skipped"]
+          },
+          "blockers": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["severity", "message"],
+              "properties": {
+                "severity": {
+                  "type": "string",
+                  "enum": ["critical", "warning", "info"]
+                },
+                "message": { "type": "string", "minLength": 1 },
+                "code": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pass", "fail", "deferred", "notChecked", "skipped"],
+      "properties": {
+        "pass": { "type": "integer", "minimum": 0 },
+        "fail": { "type": "integer", "minimum": 0 },
+        "deferred": { "type": "integer", "minimum": 0 },
+        "notChecked": { "type": "integer", "minimum": 0 },
+        "skipped": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "note": { "type": "string" }
+  }
+}

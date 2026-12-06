@@ -189,9 +189,11 @@ void main() {
 
   testWidgets('08-run-landscape', (tester) async {
     final (settings, _) = await _seed();
-    // Emulator device screenshots ignore Flutter surface size and stay
-    // portrait; pin physical pixels so the saved PNG matches docs HTML
-    // (2772×1272) used by .shot-wide on GitHub Pages.
+    // Landscape must be a true landscape buffer. On Android emulators,
+    // takeScreenshot captures the device display — if the device is still
+    // portrait, pinning physicalSize alone stretches the frame (vertically
+    // crushed PNG). Rotate the AVD to landscape before this test, or replace
+    // the PNG from an adb landscape screencap (see scripts / guide assets).
     await _capture(
       binding,
       tester,

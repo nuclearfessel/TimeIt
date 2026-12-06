@@ -1,5 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
+import 'package:timeit_ds/timeit_ds.dart';
 
 import '../models/workout_timer.dart';
 import '../services/settings_store.dart';
@@ -23,11 +27,14 @@ class RunScreen extends StatefulWidget {
 
 class _RunScreenState extends State<RunScreen> {
   late final TimerEngine engine;
+  EngineStatus? _announcedStatus;
+  int? _announcedIndex;
 
   @override
   void initState() {
     super.initState();
     engine = TimerEngine(settings: widget.settings);
+    engine.addListener(_onEngineChanged);
     engine.load(
       widget.timer.expand(skipLastRest: widget.settings.skipLastRest),
     );
@@ -35,8 +42,36 @@ class _RunScreenState extends State<RunScreen> {
 
   @override
   void dispose() {
+    engine.removeListener(_onEngineChanged);
     engine.dispose();
     super.dispose();
+  }
+
+  void _onEngineChanged() {
+    final status = engine.status;
+    final index = engine.index;
+    if (status == _announcedStatus && index == _announcedIndex) return;
+    _announcedStatus = status;
+    _announcedIndex = index;
+
+    final message = switch (status) {
+      EngineStatus.running || EngineStatus.paused => () {
+          final phase = engine.phase?.label ?? 'Phase';
+          final secs = engine.remaining.inSeconds;
+          return '$phase, $secs seconds';
+        }(),
+      EngineStatus.finished => 'Workout complete',
+      EngineStatus.idle => null,
+    };
+    if (message == null || !mounted) return;
+    // Ignore announcement failures — never block the run UI.
+    try {
+      final view = View.maybeOf(context);
+      if (view == null) return;
+      unawaited(
+        SemanticsService.sendAnnouncement(view, message, TextDirection.ltr),
+      );
+    } catch (_) {}
   }
 
   Color _bg(BuildContext context) {
@@ -130,9 +165,10 @@ class _TimerPane extends StatelessWidget {
       children: [
         Row(
           children: [
-            IconButton(
+            TimeItIconButton(
               onPressed: onClose,
-              icon: Icon(Icons.close, color: onBg),
+              icon: Icons.close,
+              color: onBg,
             ),
             Expanded(
               child: Text(
@@ -181,16 +217,11 @@ class _TimerPane extends StatelessWidget {
                           ),
                         ),
                         SizedBox(height: gap),
-                        Text(
-                          digits,
-                          maxLines: 1,
-                          softWrap: false,
-                          style: AppTheme.digits.copyWith(
-                            fontSize: digitSize,
-                            height: 1,
-                            letterSpacing: -1,
-                            color: onBg,
-                          ),
+                        TimeItTimerDigits(
+                          text: digits,
+                          color: onBg,
+                          compact: tight,
+                          fontSize: digitSize,
                         ),
                         SizedBox(height: tight ? 8 : 16),
                         if (showProgress)
@@ -316,58 +347,44 @@ class _Controls extends StatelessWidget {
                 ? 'Resume'
                 : 'Start';
 
-    final primary = SizedBox(
-      height: horizontal ? 64 : 56,
-      child: FilledButton(
-        style: FilledButton.styleFrom(
-          backgroundColor: onBg,
-          foregroundColor: Colors.black,
-          shape: AppTheme.shape(),
-        ).copyWith(
-          overlayColor: AppTheme.pressOverlay(
-            pressed: Colors.black.withValues(alpha: 0.18),
-            hovered: Colors.black.withValues(alpha: 0.08),
-          ),
-        ),
-        onPressed: () {
-          if (finished) {
-            engine.stop();
-            engine.start();
-          } else {
-            engine.toggle();
-          }
-        },
-        child: Text(
-          primaryLabel,
-          style: TextStyle(
-            fontFamily: 'HeptaSlab',
-            fontSize: horizontal ? 20 : 18,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ),
+    final controlHeight = horizontal ? 64.0 : 56.0;
+    final primary = TimeItOnChromeButton(
+      label: primaryLabel,
+      onChrome: onBg,
+      height: controlHeight,
+      expanded: true,
+      onPressed: () {
+        if (finished) {
+          engine.stop();
+          engine.start();
+        } else {
+          engine.toggle();
+        }
+      },
     );
 
     if (horizontal) {
       return Row(
         children: [
           Expanded(
-            child: _RoundButton(
+            child: TimeItOnChromeButton(
               label: 'Reset',
-              onBg: onBg,
-              onPressed: engine.stop,
+              onChrome: onBg,
+              variant: TimeItOnChromeButtonVariant.outlined,
               height: 64,
+              onPressed: engine.stop,
             ),
           ),
           const SizedBox(width: 10),
           Expanded(flex: 2, child: primary),
           const SizedBox(width: 10),
           Expanded(
-            child: _RoundButton(
+            child: TimeItOnChromeButton(
               label: 'Skip',
-              onBg: onBg,
-              onPressed: finished ? null : engine.skip,
+              onChrome: onBg,
+              variant: TimeItOnChromeButtonVariant.outlined,
               height: 64,
+              onPressed: finished ? null : engine.skip,
             ),
           ),
         ],
@@ -382,73 +399,27 @@ class _Controls extends StatelessWidget {
         Row(
           children: [
             Expanded(
-              child: _RoundButton(
+              child: TimeItOnChromeButton(
                 label: 'Reset',
-                onBg: onBg,
+                onChrome: onBg,
+                variant: TimeItOnChromeButtonVariant.outlined,
+                height: 48,
                 onPressed: engine.stop,
               ),
             ),
             const SizedBox(width: 8),
             Expanded(
-              child: _RoundButton(
+              child: TimeItOnChromeButton(
                 label: 'Skip',
-                onBg: onBg,
+                onChrome: onBg,
+                variant: TimeItOnChromeButtonVariant.outlined,
+                height: 48,
                 onPressed: finished ? null : engine.skip,
               ),
             ),
           ],
         ),
       ],
-    );
-  }
-}
-
-class _RoundButton extends StatelessWidget {
-  const _RoundButton({
-    required this.label,
-    required this.onBg,
-    required this.onPressed,
-    this.height = 48,
-  });
-
-  final String label;
-  final Color onBg;
-  final VoidCallback? onPressed;
-  final double height;
-
-  @override
-  Widget build(BuildContext context) {
-    final enabled = onPressed != null;
-    final color = onBg.withValues(alpha: enabled ? 1 : 0.4);
-    return SizedBox(
-      height: height,
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: onPressed,
-          borderRadius: AppTheme.corners,
-          splashColor: color.withValues(alpha: 0.28),
-          highlightColor: color.withValues(alpha: 0.14),
-          child: Ink(
-            decoration: BoxDecoration(
-              borderRadius: AppTheme.corners,
-              border: Border.all(color: color.withValues(alpha: 0.55)),
-            ),
-            child: Center(
-              child: Text(
-                label,
-                style: TextStyle(
-                  fontFamily: 'PlusJakartaSans',
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 0.2,
-                  color: color,
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
     );
   }
 }

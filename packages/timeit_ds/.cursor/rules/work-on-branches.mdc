@@ -1,0 +1,10 @@
+---
+description: Branch habit for timeit_ds in the TimeIt monorepo
+alwaysApply: false
+globs:
+  - packages/timeit_ds/**
+---
+
+# Branches (timeit_ds)
+
+Use the TimeIt monorepo branch already in play — normally **`feature-update-fixes`** (root workflow). Do not create a separate `updates-fixes` branch for this package unless the owner explicitly wants DSO’s kit-style branch in a standalone DS repo (this is not that).

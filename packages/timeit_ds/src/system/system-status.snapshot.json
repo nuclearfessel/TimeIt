@@ -1,0 +1,133 @@
+{
+  "generatedAt": "2026-12-06T05:33:22.600Z",
+  "note": "Flutter has no Storybook — storybook/docs gaps overridden to Agree (N/A). Code surfaces are lib/src/components/*.dart (TimeIt*). Live Monitor audit should use Flutter dart detection + disabled storybookLinks/docs lanes.",
+  "split": "AI authors contracts; Check! refuses; Monitor only displays",
+  "lanes": {
+    "contracts": "not-checked",
+    "lintTokens": "not-checked",
+    "docs": "skipped",
+    "storybookLinks": "skipped",
+    "interactions": "skipped",
+    "consumer": "skipped",
+    "systemStatus": "pass",
+    "figmaConsole": "not-checked",
+    "monitor": "not-checked",
+    "accessibility": "not-run"
+  },
+  "overrides": [
+    {
+      "area": "Components",
+      "name": "AppBar",
+      "checkId": "storybook-title",
+      "status": "Agree",
+      "detail": "N/A — Flutter (no Storybook)"
+    },
+    {
+      "area": "Components",
+      "name": "Button",
+      "checkId": "storybook-title",
+      "status": "Agree",
+      "detail": "N/A — Flutter (no Storybook)"
+    },
+    {
+      "area": "Components",
+      "name": "Card",
+      "checkId": "storybook-title",
+      "status": "Agree",
+      "detail": "N/A — Flutter (no Storybook)"
+    },
+    {
+      "area": "Components",
+      "name": "FabExtended",
+      "checkId": "storybook-title",
+      "status": "Agree",
+      "detail": "N/A — Flutter (no Storybook)"
+    },
+    {
+      "area": "Components",
+      "name": "IconButton",
+      "checkId": "storybook-title",
+      "status": "Agree",
+      "detail": "N/A — Flutter (no Storybook)"
+    },
+    {
+      "area": "Components",
+      "name": "PhaseBand",
+      "checkId": "storybook-title",
+      "status": "Agree",
+      "detail": "N/A — Flutter (no Storybook)"
+    },
+    {
+      "area": "Components",
+      "name": "PhaseChip",
+      "checkId": "storybook-title",
+      "status": "Agree",
+      "detail": "N/A — Flutter (no Storybook)"
+    },
+    {
+      "area": "Components",
+      "name": "SegmentedControl",
+      "checkId": "storybook-title",
+      "status": "Agree",
+      "detail": "N/A — Flutter (no Storybook)"
+    },
+    {
+      "area": "Components",
+      "name": "Switch",
+      "checkId": "storybook-title",
+      "status": "Agree",
+      "detail": "N/A — Flutter (no Storybook)"
+    },
+    {
+      "area": "Components",
+      "name": "TextField",
+      "checkId": "storybook-title",
+      "status": "Agree",
+      "detail": "N/A — Flutter (no Storybook)"
+    },
+    {
+      "area": "Components",
+      "name": "TextLink",
+      "checkId": "storybook-title",
+      "status": "Agree",
+      "detail": "N/A — Flutter (no Storybook)"
+    },
+    {
+      "area": "Components",
+      "name": "TimerDigits",
+      "checkId": "storybook-title",
+      "status": "Agree",
+      "detail": "N/A — Flutter (no Storybook)"
+    }
+  ],
+  "checkStatusPack": ".tmp/check-status-pack.json",
+  "figmaLive": {
+    "schemaVersion": 1,
+    "generatedAt": "2026-12-06T04:14:20.000Z",
+    "source": "live-bridge",
+    "files": {
+      "foundations": {
+        "fileKey": "jr4P6fM9lFaP3hBpxiA2sL",
+        "variables": 147,
+        "collections": 12,
+        "descriptionCoverage": "147/147",
+        "notes": [
+          "color/on-accent aliases ink; color/link + color/accent/link present",
+          "chip/rest/color/label aliases white",
+          "Semantic warning/success/info/danger absent — deferred as mobile audit noise"
+        ]
+      },
+      "components": {
+        "fileKey": "Od2k1UKepsn9MCVPH6nyiu",
+        "localVariables": 0,
+        "localStyles": 0,
+        "contractNodesResolved": 12,
+        "notes": [
+          "Rebound 10 small-UI fills to on-accent / link / white this Check!",
+          "WCAG contrast cleared on Button/FAB/Text Link/Phase Chip; Focus deferred (mobile noise)"
+        ]
+      }
+    },
+    "result": "pass-with-deferred"
+  }
+}

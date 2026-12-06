@@ -1,0 +1,38 @@
+{
+  "name": "fixture-proposed",
+  "maturity": "disconnected",
+  "stack": "unknown",
+  "defaultBranch": "main",
+  "figma": {
+    "foundationsFileKey": "FIX_FOUNDATIONS",
+    "componentsFileKey": "FIX_COMPONENTS",
+    "compositionAllowlistPrefixes": []
+  },
+  "paths": {
+    "contractsDir": "contracts",
+    "componentsDirs": ["src/components"],
+    "tokensGlobs": [],
+    "scriptsDir": "scripts/check",
+    "systemStatusSnapshot": "system/system-status.snapshot.json",
+    "metricsJson": "system/metrics/latest.json",
+    "metricsTs": "system/metrics/latest.ts"
+  },
+  "exportStrategy": "none",
+  "lanes": {
+    "contracts": true,
+    "lintTokens": false,
+    "docs": false,
+    "storybookLinks": false,
+    "interactions": false,
+    "consumer": false,
+    "systemStatus": true,
+    "figmaConsole": true,
+    "monitor": false
+  },
+  "monitor": {
+    "rootEnv": "FIGMA_CONSOLE_MONITOR_ROOT",
+    "labRootEnv": "FIGMA_CONSOLE_MONITOR_LAB_ROOT",
+    "siblingName": "figma-console-monitor",
+    "siblingNames": ["figma-console-monitor", "figma-console-monitor-lab"]
+  }
+}

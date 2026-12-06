@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:timeit_ds/timeit_ds.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../theme/app_theme.dart';
@@ -15,6 +16,7 @@ class GuideScreen extends StatefulWidget {
 
 class _GuideScreenState extends State<GuideScreen> {
   final _scroll = ScrollController();
+  bool _showBackToTop = false;
 
   final _startKey = GlobalKey();
   final _simpleKey = GlobalKey();
@@ -24,15 +26,48 @@ class _GuideScreenState extends State<GuideScreen> {
   final _settingsKey = GlobalKey();
   final _installKey = GlobalKey();
 
+  static const _showBackAfter = 120.0;
+
+  GlobalKey _keyFor(String id) => switch (id) {
+        'start' => _startKey,
+        'simple' => _simpleKey,
+        'advanced' => _advancedKey,
+        'run' => _runKey,
+        'sounds' => _soundsKey,
+        'settings' => _settingsKey,
+        'install' => _installKey,
+        _ => _startKey,
+      };
+
   Future<void> _jumpTo(GlobalKey key) async {
+    // Wait a frame so the target exists (SingleChildScrollView builds all kids).
+    await WidgetsBinding.instance.endOfFrame;
+    if (!mounted) return;
     final ctx = key.currentContext;
-    if (ctx == null) return;
+    if (ctx == null || !ctx.mounted) return;
     await Scrollable.ensureVisible(
       ctx,
       duration: const Duration(milliseconds: 320),
       curve: Curves.easeOutCubic,
-      alignment: 0.05,
+      alignment: 0.02,
     );
+  }
+
+  Future<void> _scrollToTop() async {
+    if (!_scroll.hasClients) return;
+    await _scroll.animateTo(
+      0,
+      duration: const Duration(milliseconds: 320),
+      curve: Curves.easeOutCubic,
+    );
+  }
+
+  void _onScroll() {
+    if (!_scroll.hasClients) return;
+    final next = _scroll.offset >= _showBackAfter;
+    if (next != _showBackToTop) {
+      setState(() => _showBackToTop = next);
+    }
   }
 
   Future<void> _openUrl(Uri uri) async {
@@ -45,7 +80,14 @@ class _GuideScreenState extends State<GuideScreen> {
   }
 
   @override
+  void initState() {
+    super.initState();
+    _scroll.addListener(_onScroll);
+  }
+
+  @override
   void dispose() {
+    _scroll.removeListener(_onScroll);
     _scroll.dispose();
     super.dispose();
   }
@@ -53,37 +95,33 @@ class _GuideScreenState extends State<GuideScreen> {
   @override
   Widget build(BuildContext context) {
     final colors = TimeItColors.of(context);
+    final bottomInset = MediaQuery.paddingOf(context).bottom;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('User guide')),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+      appBar: const TimeItAppBar(title: 'User guide'),
+      body: Stack(
         children: [
-          _JumpBar(
-            onJump: (id) {
-              final key = switch (id) {
-                'start' => _startKey,
-                'simple' => _simpleKey,
-                'advanced' => _advancedKey,
-                'run' => _runKey,
-                'sounds' => _soundsKey,
-                'settings' => _settingsKey,
-                'install' => _installKey,
-                _ => _startKey,
-              };
-              unawaited(_jumpTo(key));
-            },
-          ),
-          Expanded(
-            child: ListView(
-              controller: _scroll,
-              padding: EdgeInsets.fromLTRB(
-                16,
-                12,
-                16,
-                32 + MediaQuery.paddingOf(context).bottom,
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // Sticky like docs `.jump-sticky` — sits above the scrolling body.
+              _JumpSelect(
+                onJump: (id) => _jumpTo(_keyFor(id)),
               ),
-              children: [
+              Expanded(
+                // Not a lazy ListView — section GlobalKeys must stay mounted
+                // so the sticky dropdown can jump to any section.
+                child: SingleChildScrollView(
+                  controller: _scroll,
+                  padding: EdgeInsets.fromLTRB(
+                    16,
+                    12,
+                    16,
+                    32 + bottomInset + (_showBackToTop ? 64 : 0),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
                 Text(
                   'Using TimeIt',
                   style: TextStyle(
@@ -268,21 +306,23 @@ class _GuideScreenState extends State<GuideScreen> {
                     const _Body('By default TimeIt plays:'),
                     const SizedBox(height: 10),
                     _bullets(const [
-                      'Start (lead-in) beeps when a phase begins — count 0–5, one per second, with a chosen start sound',
-                      'End (lead-out) beeps leading into the end of each phase — count 0–5, with a chosen end sound',
-                      'A finish sound when the workout completes — chosen separately',
+                      'Start of each phase — soft “do” beeps (0–5), then a louder longer confirm (do do do DOOOO)',
+                      'End of each phase — the same pattern with end beeps + confirm',
+                      'All rounds done — after the last phase confirm, a separate finish sound',
                     ]),
                     const SizedBox(height: 12),
                     const _Body(
                       'Each cue uses one of six tones: Blip, Pip, Chime, Buzz, '
-                      'Chirp, or Pulse. Pick them in Settings; changing a dropdown '
-                      'plays a preview. Turn Alert sounds off to silence all three. '
-                      'Vibrate on alert adds a haptic pulse on the same cues and '
-                      'still works if alert sounds are off. Lower music during '
-                      'workout is for other audio, especially music — that stays '
-                      'quieter the whole time a workout is running (pause/stop '
-                      'restores full volume); leave it off and music/podcasts stay '
-                      'at full volume.',
+                      'Chirp, or Pulse. Start/end use the short soft take; '
+                      'confirm/finish use a longer, higher-intensity take. Pick '
+                      'tones in Settings; changing a dropdown plays a preview '
+                      'at that cue’s intensity. Turn Alert sounds off to '
+                      'silence them. Vibrate on alert adds a haptic pulse on '
+                      'the same cues and still works if alert sounds are off. '
+                      'Lower music during workout is for other audio, '
+                      'especially music — that stays quieter the whole time a '
+                      'workout is running (pause/stop restores full volume); '
+                      'leave it off and music/podcasts stay at full volume.',
                     ),
                   ],
                 ),
@@ -311,11 +351,12 @@ class _GuideScreenState extends State<GuideScreen> {
                     const _Subhead('Sound'),
                     _bullets(const [
                       'Lower music during workout — for other audio, especially music, that is quieter while a workout is running; off keeps full volume',
-                      'Alert sounds — master on/off for start, end, and finish cues',
+                      'Alert sounds — master on/off for start, end, confirm, and finish cues',
                       'Start beeps — count 0–5, plus Start sound dropdown (six tones)',
                       'End beeps — count 0–5, plus End sound dropdown',
-                      'Finish sound — dropdown for workout complete',
-                      'Vibrate on alert — haptic pulse with start / end / finish cues',
+                      'Confirm sound — louder, longer cue after the beep train',
+                      'Finish sound — louder, longer cue when the workout completes',
+                      'Vibrate on alert — haptic pulse with start / end / confirm / finish cues',
                     ]),
                     const SizedBox(height: 14),
                     const _Subhead('Timers'),
@@ -388,28 +429,55 @@ class _GuideScreenState extends State<GuideScreen> {
                   ],
                 ),
               ],
-            ),
+                    ),
+                  ),
+                ),
+            ],
           ),
+          if (_showBackToTop)
+            Positioned(
+              right: 20,
+              bottom: 20 + bottomInset,
+              child: _BackToTopButton(
+                onPressed: () => unawaited(_scrollToTop()),
+              ),
+            ),
         ],
       ),
     );
   }
 }
 
-class _JumpBar extends StatelessWidget {
-  const _JumpBar({required this.onJump});
+/// Sticky “On this page” control — matches docs guide dropdown on narrow screens.
+class _JumpSelect extends StatefulWidget {
+  const _JumpSelect({required this.onJump});
 
-  final void Function(String id) onJump;
+  final Future<void> Function(String id) onJump;
 
-  static const _chips = <(String id, String label, Color color)>[
-    ('start', 'Start', PhaseColors.standby),
-    ('simple', 'Simple', PhaseColors.work),
-    ('advanced', 'Advanced', PhaseColors.rest),
-    ('run', 'Run', PhaseColors.work),
-    ('sounds', 'Sounds', PhaseColors.standby),
-    ('settings', 'Settings', PhaseColors.rest),
-    ('install', 'Install', PhaseColors.work),
+  @override
+  State<_JumpSelect> createState() => _JumpSelectState();
+}
+
+class _JumpSelectState extends State<_JumpSelect> {
+  static const _sections = <(String id, String label)>[
+    ('start', 'Start'),
+    ('simple', 'Simple'),
+    ('advanced', 'Advanced'),
+    ('run', 'Run'),
+    ('sounds', 'Sounds'),
+    ('settings', 'Settings'),
+    ('install', 'Install'),
   ];
+
+  /// Bump to clear selection after jump (same as docs `selectedIndex = 0`).
+  int _menuKey = 0;
+
+  Future<void> _handleChange(String? id) async {
+    if (id == null) return;
+    await widget.onJump(id);
+    if (!mounted) return;
+    setState(() => _menuKey += 1);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -417,60 +485,120 @@ class _JumpBar extends StatelessWidget {
 
     return Material(
       color: colors.surface,
+      elevation: 0,
       child: Container(
         decoration: BoxDecoration(
           border: Border(bottom: BorderSide(color: colors.line)),
         ),
-        padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
-        child: SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            children: [
-              for (var i = 0; i < _chips.length; i++) ...[
-                if (i > 0) const SizedBox(width: 8),
-                _JumpChip(
-                  label: _chips[i].$2,
-                  color: _chips[i].$3,
-                  onTap: () => onJump(_chips[i].$1),
+        padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
+        child: Row(
+          children: [
+            Text(
+              'On this page',
+              style: TextStyle(
+                fontSize: 11.5,
+                fontWeight: FontWeight.w600,
+                letterSpacing: 0.7,
+                color: colors.mute,
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: DropdownButtonFormField<String>(
+                key: ValueKey(_menuKey),
+                isExpanded: true,
+                initialValue: null,
+                hint: Text(
+                  'Jump to section',
+                  style: TextStyle(
+                    color: colors.fg,
+                    fontWeight: FontWeight.w500,
+                    fontSize: 15,
+                  ),
                 ),
-              ],
-            ],
-          ),
+                decoration: InputDecoration(
+                  isDense: true,
+                  filled: true,
+                  fillColor: Color.lerp(colors.bg, colors.surface, 0.12),
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 10,
+                  ),
+                  border: OutlineInputBorder(
+                    borderRadius: AppTheme.corners,
+                    borderSide: BorderSide(color: colors.line),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: AppTheme.corners,
+                    borderSide: BorderSide(color: colors.line),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: AppTheme.corners,
+                    borderSide: BorderSide(
+                      color: PhaseColors.work.withValues(alpha: 0.7),
+                      width: 1.5,
+                    ),
+                  ),
+                ),
+                icon: Icon(Icons.expand_more, color: colors.mute),
+                dropdownColor: colors.surface,
+                items: [
+                  for (final s in _sections)
+                    DropdownMenuItem(
+                      value: s.$1,
+                      child: Text(
+                        s.$2,
+                        style: TextStyle(
+                          color: colors.fg,
+                          fontWeight: FontWeight.w500,
+                          fontSize: 15,
+                        ),
+                      ),
+                    ),
+                ],
+                onChanged: (id) => unawaited(_handleChange(id)),
+              ),
+            ),
+          ],
         ),
       ),
     );
   }
 }
 
-class _JumpChip extends StatelessWidget {
-  const _JumpChip({
-    required this.label,
-    required this.color,
-    required this.onTap,
-  });
+/// Matches docs `.back-to-top` (fixed bottom-right).
+class _BackToTopButton extends StatelessWidget {
+  const _BackToTopButton({required this.onPressed});
 
-  final String label;
-  final Color color;
-  final VoidCallback onTap;
+  final VoidCallback onPressed;
 
   @override
   Widget build(BuildContext context) {
     final colors = TimeItColors.of(context);
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final bg = dark ? colors.fg : const Color(0xFF161618);
+    final border = PhaseColors.work;
 
     return Material(
-      color: color.withValues(alpha: 0.14),
-      shape: AppTheme.shape(side: BorderSide(color: color.withValues(alpha: 0.45))),
+      color: bg,
+      elevation: 8,
+      shadowColor: Colors.black.withValues(alpha: 0.28),
+      shape: RoundedRectangleBorder(
+        borderRadius: AppTheme.corners,
+        side: BorderSide(color: border, width: 2),
+      ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        onTap: onPressed,
+        child: const Padding(
+          padding: EdgeInsets.symmetric(horizontal: 18, vertical: 12),
           child: Text(
-            label,
+            'Back to top',
             style: TextStyle(
-              color: colors.fg,
-              fontWeight: FontWeight.w600,
-              fontSize: 13,
+              color: Colors.white,
+              fontWeight: FontWeight.w700,
+              fontSize: 14,
+              letterSpacing: 0.3,
             ),
           ),
         ),
@@ -631,17 +759,7 @@ class _ExternalLink extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Align(
-      alignment: Alignment.centerLeft,
-      child: TextButton(
-        onPressed: onTap,
-        style: TextButton.styleFrom(
-          foregroundColor: PhaseColors.work,
-          padding: const EdgeInsets.symmetric(horizontal: 4),
-        ),
-        child: Text(label),
-      ),
-    );
+    return TimeItTextLink(label: label, onPressed: onTap);
   }
 }
 
@@ -899,25 +1017,46 @@ class _Shot extends StatelessWidget {
   final String caption;
   final bool wide;
 
+  /// Guide PNG pixel sizes (must match assets under assets/guide/).
+  static const _portraitAspect = 1272 / 2752;
+  static const _landscapeAspect = 2772 / 1272;
+
+  /// Portrait phone short side (display width cap).
+  static const _phoneShortSide = 280.0;
+
+  /// Landscape max width — same idea as docs `.shot-wide` (~46rem).
+  static const _wideMaxWidth = 560.0;
+
   @override
   Widget build(BuildContext context) {
     final colors = TimeItColors.of(context);
+    final aspect = wide ? _landscapeAspect : _portraitAspect;
+    final maxWidth = wide ? _wideMaxWidth : _phoneShortSide;
 
+    // Fit full frame in the available width (height from aspect) — like
+    // docs `width: 100%; height: auto`. No horizontal clip on the right.
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Align(
           alignment: Alignment.center,
           child: ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: wide ? 560 : 280),
-            child: Material(
-              color: colors.surface,
-              shape: AppTheme.shape(side: BorderSide(color: colors.line)),
-              clipBehavior: Clip.antiAlias,
-              child: Image.asset(
-                asset,
-                fit: BoxFit.fitWidth,
-                filterQuality: FilterQuality.medium,
+            constraints: BoxConstraints(maxWidth: maxWidth),
+            child: AspectRatio(
+              aspectRatio: aspect,
+              child: Material(
+                color: colors.surface,
+                shape: AppTheme.shape(side: BorderSide(color: colors.line)),
+                clipBehavior: Clip.antiAlias,
+                child: Image.asset(
+                  asset,
+                  fit: BoxFit.contain,
+                  width: double.infinity,
+                  height: double.infinity,
+                  alignment: Alignment.center,
+                  filterQuality: FilterQuality.medium,
+                  gaplessPlayback: true,
+                ),
               ),
             ),
           ),

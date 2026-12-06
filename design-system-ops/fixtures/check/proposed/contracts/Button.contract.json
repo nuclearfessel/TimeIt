@@ -1,0 +1,21 @@
+{
+  "name": "Button",
+  "opsStatus": "proposed",
+  "taxonomy": "atom",
+  "summary": "Proposed stub for Button — must be refused until a human accepts.",
+  "figma": {
+    "source": "code",
+    "fileKey": "FIX_COMPONENTS"
+  },
+  "props": [],
+  "behaviors": ["hover", "focus-visible", "disabled"],
+  "docs": {
+    "summary": "Draft docs for Button awaiting human accept.",
+    "whenToUse": ["When a primary action is needed."],
+    "whenNotToUse": ["When a link is more appropriate."],
+    "a11y": ["Document name and keyboard activation."],
+    "do": ["Accept only after review."],
+    "dont": ["Invent Agree from this stub."],
+    "related": []
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "timeit_ds",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "TimeIt coded design system (Flutter Foundations + Components). Ops checks via design-system-ops.",
+  "scripts": {
+    "sync:tokens": "node scripts/sync-foundations-tokens.mjs",
+    "check:contracts": "node scripts/check/contracts.mjs",
+    "check:lint-tokens": "node scripts/check/lint-tokens.mjs",
+    "check:docs": "node scripts/check/docs.mjs",
+    "check:storybook-links": "node scripts/check/storybook-links.mjs",
+    "check:interactions": "node scripts/check/interactions.mjs",
+    "check:consumer": "node scripts/check/consumer.mjs",
+    "check:figma": "node scripts/check/figma.mjs",
+    "check:figma-rest": "node scripts/check/figma-rest.mjs",
+    "check:system-status": "node scripts/check/system-status.mjs",
+    "check:report-monitor": "node scripts/check/report-monitor.mjs",
+    "check": "npm run check:contracts && npm run check:lint-tokens && npm run check:docs && npm run check:storybook-links && npm run check:interactions && npm run check:consumer && npm run check:system-status"
+  }
+}

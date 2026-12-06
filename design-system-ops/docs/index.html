@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>design-system-ops</title>
+    <meta
+      name="description"
+      content="Not a UI kit — a friendly ops kit so an AI agent can run your design system the same way every time, on any stack."
+    />
+    <meta property="og:title" content="design-system-ops" />
+    <meta
+      property="og:description"
+      content="Instructions you give an agent to operate your design system: profile, health checks, and ship — when you say so."
+    />
+    <meta
+      property="og:url"
+      content="https://nuclearfessel.github.io/design-system-ops/"
+    />
+    <meta
+      property="og:image"
+      content="https://nuclearfessel.github.io/design-system-ops/brand/Social/dso-social-preview-colour-light.png"
+    />
+    <link rel="icon" href="brand/Favicon/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=dark_mode,light_mode"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="site.css" />
+    <script src="theme.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="site-brand" href="./">
+          <img
+            class="brand-lockup brand-lockup--light"
+            src="brand/SVG/dso-lockup-colour-light.svg"
+            alt="design-system-ops"
+            width="260"
+            height="28"
+          />
+          <img
+            class="brand-lockup brand-lockup--dark"
+            src="brand/SVG/dso-lockup-colour-dark.svg"
+            alt=""
+            width="260"
+            height="28"
+          />
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="./" aria-current="page">Home</a>
+          <a href="guide.html">Guide</a>
+          <a href="cheatsheet.html">Cheat sheet</a>
+          <a href="https://github.com/nuclearfessel/design-system-ops">GitHub</a>
+          <button type="button" class="theme-toggle" data-theme-toggle>
+            <span class="theme-icon-stack" aria-hidden="true">
+              <span class="material-symbols-outlined theme-icon theme-icon--light">light_mode</span>
+              <span class="material-symbols-outlined theme-icon theme-icon--dark">dark_mode</span>
+            </span>
+          </button>
+        </nav>
+      </header>
+    </div>
+
+    <div class="hero-band">
+      <img
+        class="hero-img hero-img--light"
+        src="brand/directions/B-gatehouse-hero-light.svg"
+        alt="The ops layer for design systems. Not a UI kit — Check!, New!, Go!."
+        width="1080"
+        height="420"
+      />
+      <img
+        class="hero-img hero-img--dark"
+        src="brand/directions/B-gatehouse-hero-dark.svg"
+        alt=""
+        width="1080"
+        height="420"
+        aria-hidden="true"
+      />
+    </div>
+
+    <div class="site-shell">
+      <main id="main" class="page">
+        <h1>Ops skills for any design system</h1>
+        <p class="lede">
+          This isn’t a component library. It’s a small kit of instructions you give an AI agent so it can
+          <em>operate</em> your design system the same way every time — look around, figure out how mature
+          things are, connect Figma and code, check health, and ship — without rebuilding your UI or
+          assuming you’re on React, Storybook, or any particular stack.
+        </p>
+        <p class="lede">
+          Drop <code>AGENTS.md</code> and the <code>playbook/</code> into the agent’s context and tell it to
+          follow along. A short <code>ds.profile.json</code> on <em>your</em> system tells it where things live
+          (folders, Figma files, which checks matter). You’re still in charge of the big verbs:
+          say <span class="cmd">Check!</span> when you want a health pass,
+          <span class="cmd-new">New!</span> when you want a fresh work branch,
+          <span class="cmd-go">Go!</span> when you’re ready to ship.
+          Figma answers come from a live Desktop Bridge session; anything sitting in the Monitor is just a report.
+        </p>
+        <p class="lede">
+          One line to remember:
+          <strong>AI authors contracts; <span class="cmd">Check!</span> refuses; Monitor only displays.</strong>
+        </p>
+        <div class="cta-row">
+          <a class="button button-primary" href="cheatsheet.html">Command cheat sheet</a>
+          <a class="button" href="guide.html">Install &amp; use</a>
+          <a class="button button-check" href="cheatsheet.html#check">Check!</a>
+        </div>
+
+        <h2 id="authority">Who does what</h2>
+        <p class="lede">
+          This is the <strong>skills core</strong> — not just this site.
+          Agents follow it via <code>AGENTS.md</code>, the playbook, and the Check! scripts.
+        </p>
+        <div class="split-flow" aria-label="Authority split">
+          <div class="card">
+            <p class="card-kicker">Author</p>
+            <h3>You + AI</h3>
+            <p>Interview once. Propose stubs. Pair when it’s clear. Soft answers stay in intent — Check! never re-asks.</p>
+          </div>
+          <div class="card">
+            <p class="card-kicker">Refuse</p>
+            <h3><span class="cmd">Check!</span></h3>
+            <p>Same inputs → same pass/fail. Profile + contracts + live Bridge. Proposed stubs fail until you accept them.</p>
+          </div>
+          <div class="card">
+            <p class="card-kicker">Display</p>
+            <h3>Monitor</h3>
+            <p>Optional board for the last gate receipt. Soft-skip if missing. Packs are reports — not truth.</p>
+          </div>
+        </div>
+        <p class="note">
+          Detail in the <a href="guide.html#authority">Guide</a>
+          and
+          <a href="https://github.com/nuclearfessel/design-system-ops/blob/master/playbook/reference/determinism.md">determinism.md</a>.
+        </p>
+
+        <h2>How the skills work</h2>
+        <ol class="compact">
+          <li>
+            <strong>Plain Markdown, any agent.</strong>
+            No special installer. Put the docs in context and say “follow <code>AGENTS.md</code>.”
+          </li>
+          <li>
+            <strong>Your profile does the adapting.</strong>
+            Same playbook for every system; <code>ds.profile.json</code> swaps in <em>your</em> paths and lanes.
+          </li>
+          <li>
+            <strong>One familiar loop.</strong>
+            Look around → classify → profile → connect → contracts → check health → ship when you say so.
+          </li>
+          <li>
+            <strong>You’re the gate.</strong>
+            Mentioning Check!, New!, or Go! in conversation isn’t a command. The agent only runs them when you mean it.
+          </li>
+          <li>
+            <strong>Health truth depends on maturity.</strong>
+            AI authors contracts; <span class="cmd">Check!</span> refuses; Monitor only displays.
+            Never trust Monitor packs or snapshots. Early on, live Figma (Desktop Bridge) is what exists.
+            Once contracts are paired (Disconnected / Wired), neither Figma nor code alone wins —
+            <span class="cmd">Check!</span> judges both against the contract.
+          </li>
+        </ol>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3><a href="guide.html">Guide</a></h3>
+            <p>Get set up, point an agent at the kit, and walk through the first loop.</p>
+          </div>
+          <div class="card">
+            <h3><a href="cheatsheet.html">Cheat sheet</a></h3>
+            <p>Every command, CLI, and copy-paste prompt on one page when you need a reminder.</p>
+          </div>
+          <div class="card">
+            <h3><a href="guide.html#companions">MCP &amp; Monitor</a></h3>
+            <p>How this kit talks to Figma Console MCP and the optional Monitor board.</p>
+          </div>
+        </div>
+
+        <h2 id="companions">How it fits with Console MCP &amp; Monitor</h2>
+        <p class="lede">
+          Three pieces, three jobs. Monitor packs are never pass/fail. Bridge samples live Figma;
+          contracts decide agreement once both sides exist.
+        </p>
+        <div class="grid-3 companions">
+          <div class="card">
+            <p class="card-kicker">Playbook</p>
+            <h3>design-system-ops</h3>
+            <p>
+              Owns the loop: profile, contracts, <span class="cmd">Check!</span>,
+              <span class="cmd-new">New!</span>, <span class="cmd-go">Go!</span> on
+              <em>your</em> design system. Uses MCP to read live Figma, compares against contracts
+              when paired, and may nudge the Monitor with a report afterward.
+            </p>
+          </div>
+          <div class="card">
+            <p class="card-kicker">Live pipe</p>
+            <h3><a href="https://docs.figma-console-mcp.southleft.com/">Console MCP</a></h3>
+            <p>
+              Required for Figma gates. Desktop Bridge reconnects, lists open files, refreshes
+              variables, and audits the real library — not the official Figma plugin MCP.
+            </p>
+          </div>
+          <div class="card">
+            <p class="card-kicker">Display</p>
+            <h3><a href="https://nuclearfessel.github.io/figma-console-monitor/">Monitor</a></h3>
+            <p>
+              Optional board for the last <span class="cmd">Check!</span> receipt
+              (shipping or Lab). No board? Soft-skip. Packs aren’t truth —
+              we never edit or ship either from here.
+              <a href="guide.html#companions-boards">How to hook one up →</a>
+            </p>
+          </div>
+        </div>
+        <p class="note">
+          More detail in the <a href="guide.html#companions">Guide</a>
+          and <a href="https://github.com/nuclearfessel/design-system-ops/blob/master/playbook/reference/monitor.md">monitor.md</a>.
+        </p>
+
+        <h2>Maturity</h2>
+        <p class="lede">
+          Before scaffolding anything, ask where the system is today — or run the
+          <a href="guide.html#setup">setup wizard</a> (optional git clone included).
+          That choice sets how we connect and what “truth” means for health. Early stages lean on live
+          Figma; once both sides are paired, contracts are the shared definition — Check! looks for
+          agreement, not a single winner.
+        </p>
+        <div class="stages" aria-label="Maturity stages">
+          <div class="stage s1">
+            <small>01</small>
+            <strong>Infancy</strong>
+            <span>Mostly Figma; little or no code. Ops-home + live Figma. See <a href="guide.html#design-only">design-only</a>.</span>
+          </div>
+          <div class="stage s2">
+            <small>02</small>
+            <strong>Partial</strong>
+            <span>Some code and Figma, with holes. Fill gaps; start pairing what you can.</span>
+          </div>
+          <div class="stage s3">
+            <small>03</small>
+            <strong>Disconnected</strong>
+            <span>Both sides exist, unpaired. Connect + contracts — <a href="guide.html#disconnected">Guide</a>.</span>
+          </div>
+          <div class="stage s4">
+            <small>04</small>
+            <strong>Wired</strong>
+            <span>Profile, contracts, and checks in place. Check! judges agreement against the schema.</span>
+          </div>
+        </div>
+        <p class="note">
+          Want the full checklist?
+          See <a href="https://github.com/nuclearfessel/design-system-ops/blob/master/playbook/reference/maturity.md">maturity.md</a>,
+          <a href="guide.html#design-only">design-only</a>,
+          <a href="guide.html#disconnected">disconnected</a>,
+          or <a href="guide.html#classify">classify</a> in the Guide.
+        </p>
+
+        <footer class="site-footer">
+          <p class="site-footer-copy">
+            <a href="https://github.com/nuclearfessel/design-system-ops/blob/master/LICENSE.md">MIT</a>
+            ·
+            <a href="https://github.com/nuclearfessel/design-system-ops">Source</a>
+            ·
+            <a href="https://nuclearfessel.github.io/figma-console-monitor/">Monitor</a>
+            (report-only)
+          </p>
+          <span class="site-footer-dock" aria-hidden="true"></span>
+        </footer>
+      </main>
+    </div>
+
+    <button type="button" id="back-to-top" class="back-to-top" hidden>Back to top</button>
+    <script src="back-to-top.js" defer></script>
+  </body>
+</html>

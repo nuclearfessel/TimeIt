@@ -1,0 +1,45 @@
+{
+  "name": "FabExtended",
+  "opsStatus": "accepted",
+  "taxonomy": "atom",
+  "summary": "Extended floating create action — darker accent fill, white onAccent icon + label (AA), 22px horizontal padding.",
+  "figma": {
+    "source": "figma",
+    "fileKey": "Od2k1UKepsn9MCVPH6nyiu",
+    "nodeId": "8:522"
+  },
+  "props": [],
+  "behaviors": [
+    "hover",
+    "focus-visible",
+    "disabled"
+  ],
+  "docs": {
+    "summary": "Flutter TimeItFabExtended — lib/src/components/fab.dart. Home list when timers exist.",
+    "whenToUse": [
+      "Home floating “New timer” when the list is non-empty."
+    ],
+    "whenNotToUse": [
+      "Empty Home CTAs — use Button / Filled in the empty state.",
+      "Inline form submits — use Button."
+    ],
+    "a11y": [
+      "Label from the extended text.",
+      "Disabled when onPressed is null."
+    ],
+    "do": [
+      "Use TimeItSize.fabPaddingX and fabGap.",
+      "Keep darker accent fill and white onAccent label/icon for AA."
+    ],
+    "dont": [
+      "Show on empty Home (empty state owns create).",
+      "Restyle away from accent."
+    ],
+    "related": [
+      "Button"
+    ]
+  },
+  "storybook": {
+    "title": "Components/FabExtended"
+  }
+}

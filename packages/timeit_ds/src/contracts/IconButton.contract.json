@@ -1,0 +1,43 @@
+{
+  "name": "IconButton",
+  "opsStatus": "accepted",
+  "taxonomy": "atom",
+  "summary": "44×44 icon hit target for app bar and card actions.",
+  "figma": {
+    "source": "figma",
+    "fileKey": "Od2k1UKepsn9MCVPH6nyiu",
+    "nodeId": "3:56"
+  },
+  "props": [],
+  "behaviors": [
+    "hover",
+    "focus-visible",
+    "disabled"
+  ],
+  "docs": {
+    "summary": "Flutter TimeItIconButton — lib/src/components/icon_button.dart.",
+    "whenToUse": [
+      "Toolbar and inline icon actions."
+    ],
+    "whenNotToUse": [
+      "Labeled CTAs — use Button."
+    ],
+    "a11y": [
+      "Provide tooltip or semantics label at call site."
+    ],
+    "do": [
+      "Keep TimeItSize.iconButton hit target for toolbar actions.",
+      "Pass color for on-chrome run close; compact + iconSize for steppers."
+    ],
+    "dont": [
+      "Shrink below 44 for primary toolbar actions without an accessibility alternative."
+    ],
+    "related": [
+      "Button",
+      "AppBar"
+    ]
+  },
+  "storybook": {
+    "title": "Components/IconButton"
+  }
+}

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:timeit_ds/timeit_ds.dart';
 
 import '../models/interval_step.dart';
 import '../models/phase_type.dart';
@@ -211,12 +212,14 @@ class _EditorScreenState extends State<EditorScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.isNew ? 'New timer' : 'Edit timer'),
+      appBar: TimeItAppBar(
+        title: widget.isNew ? 'New timer' : 'Edit timer',
         actions: [
-          TextButton(
+          TimeItButton(
+            label: 'Save',
+            variant: TimeItButtonVariant.text,
+            compact: true,
             onPressed: _save,
-            child: const Text('Save'),
           ),
         ],
       ),
@@ -224,18 +227,15 @@ class _EditorScreenState extends State<EditorScreen> {
         controller: _pageScroll,
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
         children: [
-          TextField(
+          TimeItTextField(
             controller: _name,
+            label: 'Name',
             style: AppTheme.header.copyWith(fontSize: 22),
             textInputAction: TextInputAction.next,
             onTap: () {
               // Some devices keep focus without showing the IME; force it.
               SystemChannels.textInput.invokeMethod<void>('TextInput.show');
             },
-            decoration: InputDecoration(
-              labelText: 'Name',
-              border: OutlineInputBorder(borderRadius: AppTheme.corners),
-            ),
           ),
           const SizedBox(height: 16),
           Text(
@@ -467,7 +467,9 @@ class _EditorScreenState extends State<EditorScreen> {
         const SizedBox(height: 8),
       Align(
         alignment: Alignment.centerLeft,
-        child: FilledButton.icon(
+        child: TimeItButton(
+          label: 'Add round',
+          icon: const Icon(Icons.add, weight: 700),
           onPressed: () {
             setState(() {
               draft.advancedRounds.add(
@@ -480,22 +482,6 @@ class _EditorScreenState extends State<EditorScreen> {
               );
             });
           },
-          style: FilledButton.styleFrom(
-            backgroundColor: colors.accent,
-            foregroundColor: Colors.white,
-            padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
-            shape: AppTheme.shape(),
-          ).copyWith(
-            overlayColor: AppTheme.pressOverlay(
-              pressed: Colors.white.withValues(alpha: 0.28),
-              hovered: Colors.white.withValues(alpha: 0.14),
-            ),
-          ),
-          icon: const Icon(Icons.add, weight: 700),
-          label: const Text(
-            'Add round',
-            style: TextStyle(fontWeight: FontWeight.w700),
-          ),
         ),
       ),
     ];
@@ -539,11 +525,10 @@ class _RoundCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = TimeItColors.of(context);
-    return Card(
+    return TimeItCard(
       margin: const EdgeInsets.only(bottom: 12),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(8, 10, 8, 12),
-        child: Column(
+      padding: const EdgeInsets.fromLTRB(8, 10, 8, 12),
+      child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Row(
@@ -561,25 +546,16 @@ class _RoundCard extends StatelessWidget {
                     style: AppTheme.header.copyWith(fontSize: 18),
                   ),
                 ),
-                IconButton(
+                TimeItIconButton(
                   tooltip: 'Duplicate round',
                   onPressed: onDuplicateRound,
-                  // Smaller glyph; same 48×48 padded hit target as delete.
+                  icon: Icons.copy_outlined,
                   iconSize: 20,
-                  style: IconButton.styleFrom(
-                    minimumSize: const Size(48, 48),
-                    tapTargetSize: MaterialTapTargetSize.padded,
-                  ),
-                  icon: const Icon(Icons.copy_outlined),
                 ),
-                IconButton(
+                TimeItIconButton(
                   tooltip: 'Delete round',
                   onPressed: onDeleteRound,
-                  style: IconButton.styleFrom(
-                    minimumSize: const Size(48, 48),
-                    tapTargetSize: MaterialTapTargetSize.padded,
-                  ),
-                  icon: const Icon(Icons.delete_outline),
+                  icon: Icons.delete_outline,
                 ),
               ],
             ),
@@ -632,7 +608,6 @@ class _RoundCard extends StatelessWidget {
                 ),
               ),
           ],
-        ),
       ),
     );
   }
@@ -672,21 +647,13 @@ class _RoundsStepper extends StatelessWidget {
     required bool enabled,
     required VoidCallback onPressed,
   }) {
-    return IconButton(
+    return TimeItIconButton(
       onPressed: enabled ? onPressed : null,
       tooltip: tooltip,
-      visualDensity: VisualDensity.compact,
-      style: IconButton.styleFrom(
-        foregroundColor: colors.fg,
-        disabledForegroundColor: colors.mute.withValues(alpha: 0.35),
-        padding: const EdgeInsets.all(8),
-      ).copyWith(
-        overlayColor: AppTheme.pressOverlay(
-          pressed: colors.accent.withValues(alpha: 0.20),
-          hovered: colors.accent.withValues(alpha: 0.10),
-        ),
-      ),
-      icon: Icon(icon, size: 22),
+      compact: true,
+      iconSize: 22,
+      icon: icon,
+      color: colors.fg,
     );
   }
 
@@ -695,11 +662,10 @@ class _RoundsStepper extends StatelessWidget {
     final colors = TimeItColors.of(context);
     final fieldFill = Color.lerp(colors.bg, colors.surface, 0.22)!;
 
-    return Card(
+    return TimeItCard(
       margin: const EdgeInsets.only(bottom: 8),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
-        child: Row(
+      padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
+      child: Row(
           children: [
             const SizedBox(width: 8),
             Expanded(
@@ -768,7 +734,6 @@ class _RoundsStepper extends StatelessWidget {
               ),
             ),
           ],
-        ),
       ),
     );
   }
@@ -826,10 +791,6 @@ class _RoundsWheelSheetState extends State<_RoundsWheelSheet> {
     final colors = TimeItColors.of(context);
     final inset = MediaQuery.viewInsetsOf(context).bottom;
     final fieldFill = Color.lerp(colors.bg, colors.surface, 0.22)!;
-    final border = OutlineInputBorder(
-      borderSide: BorderSide(color: colors.line),
-      borderRadius: AppTheme.corners,
-    );
 
     return SafeArea(
       child: Padding(
@@ -873,43 +834,37 @@ class _RoundsWheelSheetState extends State<_RoundsWheelSheet> {
             ),
             const SizedBox(height: 8),
             // Same keyboard path as Name — default text IME, digits only.
-            TextField(
+            TimeItTextField(
               controller: _text,
+              label: 'Or type rounds',
               keyboardType: TextInputType.text,
               textInputAction: TextInputAction.done,
               inputFormatters: [FilteringTextInputFormatter.digitsOnly],
               autocorrect: false,
               enableSuggestions: false,
+              fillColor: fieldFill,
               onChanged: (raw) {
                 final parsed = int.tryParse(raw);
                 if (parsed == null) return;
                 _setSelected(parsed, updateText: false, jumpWheel: true);
               },
               onSubmitted: (_) => Navigator.pop(context, _selected),
-              decoration: InputDecoration(
-                labelText: 'Or type rounds',
-                filled: true,
-                fillColor: fieldFill,
-                border: border,
-                enabledBorder: border,
-                focusedBorder: OutlineInputBorder(
-                  borderSide: BorderSide(color: colors.accent, width: 1.5),
-                  borderRadius: AppTheme.corners,
-                ),
-              ),
             ),
             const SizedBox(height: 8),
             Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                TextButton(
+                TimeItButton(
+                  label: 'Cancel',
+                  variant: TimeItButtonVariant.text,
+                  compact: true,
                   onPressed: () => Navigator.pop(context),
-                  child: const Text('Cancel'),
                 ),
                 const SizedBox(width: 8),
-                FilledButton(
+                TimeItButton(
+                  label: 'Set',
+                  compact: true,
                   onPressed: () => Navigator.pop(context, _selected),
-                  child: const Text('Set'),
                 ),
               ],
             ),
@@ -929,7 +884,6 @@ class _PhaseAddControl extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = TimeItColors.of(context);
-    final fieldFill = Color.lerp(colors.bg, colors.surface, 0.22)!;
     return Row(
       children: [
         Text(
@@ -945,7 +899,6 @@ class _PhaseAddControl extends StatelessWidget {
           if (i > 0) const SizedBox(width: 6),
           _PhaseTextChip(
             type: PhaseType.values[i],
-            fill: fieldFill,
             onPressed: () => onAdd(PhaseType.values[i]),
           ),
         ],
@@ -954,47 +907,22 @@ class _PhaseAddControl extends StatelessWidget {
   }
 }
 
-/// Label-only phase chip — phase color on the border for the cue.
+/// Add-phase chip — DS inactive Phase Chip (phase border cue).
 class _PhaseTextChip extends StatelessWidget {
   const _PhaseTextChip({
     required this.type,
-    required this.fill,
     required this.onPressed,
   });
 
   final PhaseType type;
-  final Color fill;
   final VoidCallback onPressed;
 
   @override
   Widget build(BuildContext context) {
-    final colors = TimeItColors.of(context);
-    final phase = PhaseColors.of(type);
-    return Material(
-      color: fill,
-      shape: AppTheme.shape(side: BorderSide(color: phase)),
-      child: InkWell(
-        onTap: onPressed,
-        customBorder: AppTheme.shape(),
-        child: SizedBox(
-          height: 8 + 20 + 8,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            child: Center(
-              child: Text(
-                type.label,
-                softWrap: false,
-                style: TextStyle(
-                  fontWeight: FontWeight.w600,
-                  fontSize: 14,
-                  height: 1.2,
-                  color: colors.fg,
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
+    return TimeItPhaseChip(
+      phase: type.asDs,
+      active: false,
+      onPressed: onPressed,
     );
   }
 }
@@ -1036,21 +964,13 @@ class _InlineTimesStepper extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              IconButton(
+              TimeItIconButton(
                 onPressed: value > 1 ? () => onNudge(value - 1) : null,
                 tooltip: 'Decrease',
-                visualDensity: VisualDensity.compact,
-                style: IconButton.styleFrom(
-                  foregroundColor: colors.fg,
-                  disabledForegroundColor: colors.mute.withValues(alpha: 0.35),
-                  padding: const EdgeInsets.all(8),
-                ).copyWith(
-                  overlayColor: AppTheme.pressOverlay(
-                    pressed: colors.accent.withValues(alpha: 0.20),
-                    hovered: colors.accent.withValues(alpha: 0.10),
-                  ),
-                ),
-                icon: const Icon(Icons.remove, size: 20),
+                compact: true,
+                iconSize: 20,
+                icon: Icons.remove,
+                color: colors.fg,
               ),
               Material(
                 color: Colors.transparent,
@@ -1070,21 +990,13 @@ class _InlineTimesStepper extends StatelessWidget {
                   ),
                 ),
               ),
-              IconButton(
+              TimeItIconButton(
                 onPressed: value < 99 ? () => onNudge(value + 1) : null,
                 tooltip: 'Increase',
-                visualDensity: VisualDensity.compact,
-                style: IconButton.styleFrom(
-                  foregroundColor: colors.fg,
-                  disabledForegroundColor: colors.mute.withValues(alpha: 0.35),
-                  padding: const EdgeInsets.all(8),
-                ).copyWith(
-                  overlayColor: AppTheme.pressOverlay(
-                    pressed: colors.accent.withValues(alpha: 0.20),
-                    hovered: colors.accent.withValues(alpha: 0.10),
-                  ),
-                ),
-                icon: const Icon(Icons.add, size: 20),
+                compact: true,
+                iconSize: 20,
+                icon: Icons.add,
+                color: colors.fg,
               ),
             ],
           ),
@@ -1197,15 +1109,8 @@ class _PhaseStackCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = TimeItColors.of(context);
-    return Material(
-      color: colors.surface,
-      elevation: 0,
-      shadowColor: Colors.transparent,
-      shape: AppTheme.shape(side: BorderSide(color: colors.line)),
-      clipBehavior: Clip.antiAlias,
-      child: child,
-    );
+    // Same chrome as before: surface + line border, no extra padding.
+    return TimeItCard(padding: EdgeInsets.zero, child: child);
   }
 }
 
@@ -1279,6 +1184,7 @@ class _StepTile extends StatelessWidget {
                     ),
                   ),
                 ),
+                // Duration uses header numerals (16) — not Button type style.
                 TextButton(
                   onPressed: onDuration,
                   child: Text(
@@ -1286,9 +1192,10 @@ class _StepTile extends StatelessWidget {
                     style: AppTheme.header.copyWith(fontSize: 16),
                   ),
                 ),
-                IconButton(
+                TimeItIconButton(
                   onPressed: onDelete,
-                  icon: const Icon(Icons.close),
+                  icon: Icons.close,
+                  compact: true,
                 ),
               ],
             ),
@@ -1442,10 +1349,6 @@ class _DurationWheelSheetState extends State<_DurationWheelSheet> {
     final colors = TimeItColors.of(context);
     final inset = MediaQuery.viewInsetsOf(context).bottom;
     final fieldFill = Color.lerp(colors.bg, colors.surface, 0.22)!;
-    final border = OutlineInputBorder(
-      borderSide: BorderSide(color: colors.line),
-      borderRadius: AppTheme.corners,
-    );
 
     return SafeArea(
       child: Padding(
@@ -1486,43 +1389,37 @@ class _DurationWheelSheetState extends State<_DurationWheelSheet> {
             ),
             const SizedBox(height: 8),
             // Same keyboard path as Name — default text IME, digits only.
-            TextField(
+            TimeItTextField(
               controller: _text,
+              label: 'Or type total seconds',
               keyboardType: TextInputType.text,
               textInputAction: TextInputAction.done,
               inputFormatters: [FilteringTextInputFormatter.digitsOnly],
               autocorrect: false,
               enableSuggestions: false,
+              fillColor: fieldFill,
               onChanged: (raw) {
                 final parsed = int.tryParse(raw);
                 if (parsed == null) return;
                 _applyTotalSeconds(parsed, updateText: false);
               },
               onSubmitted: (_) => Navigator.pop(context, _totalSeconds),
-              decoration: InputDecoration(
-                labelText: 'Or type total seconds',
-                filled: true,
-                fillColor: fieldFill,
-                border: border,
-                enabledBorder: border,
-                focusedBorder: OutlineInputBorder(
-                  borderSide: BorderSide(color: colors.accent, width: 1.5),
-                  borderRadius: AppTheme.corners,
-                ),
-              ),
             ),
             const SizedBox(height: 8),
             Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                TextButton(
+                TimeItButton(
+                  label: 'Cancel',
+                  variant: TimeItButtonVariant.text,
+                  compact: true,
                   onPressed: () => Navigator.pop(context),
-                  child: const Text('Cancel'),
                 ),
                 const SizedBox(width: 8),
-                FilledButton(
+                TimeItButton(
+                  label: 'Set',
+                  compact: true,
                   onPressed: () => Navigator.pop(context, _totalSeconds),
-                  child: const Text('Set'),
                 ),
               ],
             ),

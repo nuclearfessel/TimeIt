@@ -12,3 +12,4 @@ Key rules (full detail in `AGENTS.md`):
 - Confirm before downloads, commits, pushes or other outward-facing actions — except when the owner uses the workflow triggers in `workflow-triggers.mdc` (`implement` / `New!` / `Go!`).
 - Separate verified facts from inference, and say when something was not tested hands-on.
 - See `.cursor/rules/workflow-triggers.mdc` for branch and ship commands.
+- **Design system:** ops kit is `design-system-ops/`; coded DS home is `packages/timeit_ds/`. For DS ops work, also follow `design-system-ops/AGENTS.md`. Product `New!`/`Go!` still mean the TimeIt app ship unless the owner is clearly operating the design system.

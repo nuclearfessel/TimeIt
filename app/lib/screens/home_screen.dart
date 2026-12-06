@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:timeit_ds/timeit_ds.dart';
 
 import '../models/workout_timer.dart';
 import '../services/settings_store.dart';
@@ -44,8 +45,8 @@ class HomeScreen extends StatelessWidget {
       builder: (context, _) {
         final timers = store.timers;
         return Scaffold(
-          appBar: AppBar(
-            title: Row(
+          appBar: TimeItAppBar(
+            titleWidget: Row(
               children: [
                 Image.asset(
                   'assets/brand/timeit-mark-color.png',
@@ -58,7 +59,7 @@ class HomeScreen extends StatelessWidget {
               ],
             ),
             actions: [
-              IconButton(
+              TimeItIconButton(
                 tooltip: 'Settings',
                 onPressed: () {
                   Navigator.of(context).push(
@@ -67,7 +68,7 @@ class HomeScreen extends StatelessWidget {
                     ),
                   );
                 },
-                icon: const Icon(Icons.settings_outlined),
+                icon: Icons.settings_outlined,
               ),
             ],
           ),
@@ -122,14 +123,18 @@ class HomeScreen extends StatelessWidget {
                                 title: const Text('Delete timer?'),
                                 content: Text('Remove “${timer.name}”?'),
                                 actions: [
-                                  TextButton(
+                                  TimeItButton(
+                                    label: 'Cancel',
+                                    variant: TimeItButtonVariant.text,
+                                    compact: true,
                                     onPressed: () =>
                                         Navigator.pop(ctx, false),
-                                    child: const Text('Cancel'),
                                   ),
-                                  TextButton(
+                                  TimeItButton(
+                                    label: 'Delete',
+                                    variant: TimeItButtonVariant.text,
+                                    compact: true,
                                     onPressed: () => Navigator.pop(ctx, true),
-                                    child: const Text('Delete'),
                                   ),
                                 ],
                               ),
@@ -145,7 +150,8 @@ class HomeScreen extends StatelessWidget {
               ? null
               : Padding(
                   padding: const EdgeInsets.only(right: 16, bottom: 12),
-                  child: FloatingActionButton.extended(
+                  child: TimeItFabExtended(
+                    label: 'New timer',
                     onPressed: () async {
                       final kind = await showModalBottomSheet<TimerKind>(
                         context: context,
@@ -194,11 +200,6 @@ class HomeScreen extends StatelessWidget {
                         await _create(context, kind);
                       }
                     },
-                    icon: const Icon(Icons.add, weight: 700),
-                    label: const Text(
-                      'New timer',
-                      style: TextStyle(fontWeight: FontWeight.w700),
-                    ),
                   ),
                 ),
         );
@@ -213,15 +214,6 @@ class _EmptyState extends StatelessWidget {
   final VoidCallback onSimple;
   final VoidCallback onAdvanced;
 
-  static const _ctaLabelStyle = TextStyle(
-    fontFamily: 'PlusJakartaSans',
-    fontWeight: FontWeight.w700,
-    fontSize: 15,
-    height: 1.2,
-  );
-
-  static const _ctaPadding = EdgeInsets.symmetric(horizontal: 22, vertical: 14);
-
   @override
   Widget build(BuildContext context) {
     final colors = TimeItColors.of(context);
@@ -230,51 +222,42 @@ class _EmptyState extends StatelessWidget {
     final logoSize = landscape ? 72.0 : 112.0;
     final headlineSize = landscape ? 22.0 : 26.0;
 
-    final primary = FilledButton(
-      onPressed: onSimple,
-      style: FilledButton.styleFrom(
-        padding: _ctaPadding,
-        minimumSize: const Size(0, 48),
-        textStyle: _ctaLabelStyle,
-      ).copyWith(
-        overlayColor: AppTheme.pressOverlay(
-          pressed: Colors.white.withValues(alpha: 0.28),
-          hovered: Colors.white.withValues(alpha: 0.14),
-        ),
-      ),
-      child: const Text('Create timer'),
-    );
-    final secondary = OutlinedButton(
-      onPressed: onAdvanced,
-      style: OutlinedButton.styleFrom(
-        foregroundColor: colors.fg,
-        side: BorderSide(color: colors.line),
-        padding: _ctaPadding,
-        minimumSize: const Size(0, 48),
-        textStyle: _ctaLabelStyle,
-      ).copyWith(
-        overlayColor: AppTheme.pressOverlay(
-          pressed: colors.accent.withValues(alpha: 0.20),
-          hovered: colors.accent.withValues(alpha: 0.10),
-        ),
-      ),
-      child: const Text('Create advanced timer'),
-    );
-
     final ctas = landscape
         ? Row(
             children: [
-              Expanded(child: primary),
+              Expanded(
+                child: TimeItButton(
+                  label: 'Create timer',
+                  onPressed: onSimple,
+                  expanded: true,
+                ),
+              ),
               const SizedBox(width: 12),
-              Expanded(child: secondary),
+              Expanded(
+                child: TimeItButton(
+                  label: 'Create advanced timer',
+                  onPressed: onAdvanced,
+                  variant: TimeItButtonVariant.outlined,
+                  expanded: true,
+                ),
+              ),
             ],
           )
         : Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              primary,
+              TimeItButton(
+                label: 'Create timer',
+                onPressed: onSimple,
+                expanded: true,
+              ),
               const SizedBox(height: 12),
-              secondary,
+              TimeItButton(
+                label: 'Create advanced timer',
+                onPressed: onAdvanced,
+                variant: TimeItButtonVariant.outlined,
+                expanded: true,
+              ),
             ],
           );
 
@@ -359,52 +342,42 @@ class _TimerCard extends StatelessWidget {
         ? '${timer.simpleSteps.length} phases · ${timer.rounds} rounds · $total'
         : '${timer.advancedRoundCount} rounds · ${timer.advancedRounds.fold<int>(0, (n, r) => n + r.repeats)} runs · $total';
 
-    return Material(
-      color: colors.surface,
-      shape: RoundedRectangleBorder(
-        borderRadius: AppTheme.corners,
-        side: BorderSide(color: colors.line),
-      ),
-      child: InkWell(
-        borderRadius: AppTheme.corners,
-        onTap: onStart,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 14, 8, 14),
-          child: Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      timer.name,
-                      style: AppTheme.header.copyWith(fontSize: 18),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      '$kindLabel · $summary',
-                      style: TextStyle(
-                        color: colors.mute,
-                        fontSize: 13,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                  ],
+    return TimeItCard(
+      onTap: onStart,
+      padding: const EdgeInsets.fromLTRB(16, 14, 8, 14),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  timer.name,
+                  style: AppTheme.header.copyWith(fontSize: 18),
                 ),
-              ),
-              IconButton(
-                tooltip: 'Edit',
-                onPressed: onEdit,
-                icon: const Icon(Icons.edit_outlined),
-              ),
-              IconButton(
-                tooltip: 'Delete',
-                onPressed: onDelete,
-                icon: const Icon(Icons.delete_outline),
-              ),
-            ],
+                const SizedBox(height: 4),
+                Text(
+                  '$kindLabel · $summary',
+                  style: TextStyle(
+                    color: colors.mute,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ],
+            ),
           ),
-        ),
+          TimeItIconButton(
+            tooltip: 'Edit',
+            onPressed: onEdit,
+            icon: Icons.edit_outlined,
+          ),
+          TimeItIconButton(
+            tooltip: 'Delete',
+            onPressed: onDelete,
+            icon: Icons.delete_outline,
+          ),
+        ],
       ),
     );
   }
@@ -424,38 +397,31 @@ class _NewTimerSheetOption extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = TimeItColors.of(context);
-    return Material(
-      color: colors.bg,
-      borderRadius: AppTheme.corners,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: AppTheme.corners,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: const TextStyle(
-                  fontWeight: FontWeight.w600,
-                  fontSize: 16,
-                  height: 1.2,
-                ),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                subtitle,
-                style: TextStyle(
-                  color: colors.mute,
-                  fontWeight: FontWeight.w500,
-                  fontSize: 13,
-                  height: 1.35,
-                ),
-              ),
-            ],
+    return TimeItCard(
+      onTap: onTap,
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: const TextStyle(
+              fontWeight: FontWeight.w600,
+              fontSize: 16,
+              height: 1.2,
+            ),
           ),
-        ),
+          const SizedBox(height: 6),
+          Text(
+            subtitle,
+            style: TextStyle(
+              color: colors.mute,
+              fontWeight: FontWeight.w500,
+              fontSize: 13,
+              height: 1.35,
+            ),
+          ),
+        ],
       ),
     );
   }

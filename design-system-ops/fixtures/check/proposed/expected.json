@@ -1,0 +1,6 @@
+{
+  "contractsExitCode": 1,
+  "contractsResult": "fail",
+  "mustIncludeFindingCode": "proposed-unaccepted",
+  "note": "Proposed stubs must fail Check! until opsStatus is accepted"
+}

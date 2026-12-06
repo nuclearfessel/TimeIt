@@ -1,0 +1,19 @@
+{
+  "$schema": "https://figma-console-mcp.southleft.com/schemas/tokens.config.v1.json",
+  "figmaFile": "jr4P6fM9lFaP3hBpxiA2sL",
+  "source": {
+    "dir": "lib/src/tokens/figma",
+    "canonical": "dtcg"
+  },
+  "generated": {
+    "dir": "lib/src/tokens/figma",
+    "formats": [
+      {
+        "format": "dtcg",
+        "outputPath": "lib/src/tokens/figma/foundations.tokens.json"
+      }
+    ]
+  },
+  "conflictResolution": "ask",
+  "notes": "Foundations-only. After export, run npm run sync:tokens to mirror into src/tokens/ for Monitor."
+}

@@ -186,11 +186,15 @@
       <h2>Sounds</h2>
       <p>By default TimeIt plays:</p>
       <ul>
-        <li>Start (lead-in) beeps when a phase begins — count 0–5, one per second, with a chosen start sound</li>
-        <li>End (lead-out) beeps leading into the end of each phase — count 0–5, with a chosen end sound</li>
-        <li>A finish sound when the workout completes — chosen separately</li>
+        <li>At the <strong>start of each phase</strong>: start beeps (0–5 soft short “do”s), then a louder longer <strong>confirm</strong> (<em>do do do DOOOO</em>)</li>
+        <li>At the <strong>end of each phase</strong>: the same pattern with end beeps + the same confirm</li>
+        <li>When <strong>all rounds are done</strong>: after that last phase confirm, a separate <strong>finish</strong> sound</li>
       </ul>
-      <p>Each cue uses one of six tones: <strong>Blip</strong>, <strong>Pip</strong>, <strong>Chime</strong>, <strong>Buzz</strong>, <strong>Chirp</strong>, or <strong>Pulse</strong>. Pick them in Settings; changing a dropdown plays a preview. Turn <strong>Alert sounds</strong> off to silence all three. <strong>Vibrate on alert</strong> adds a haptic pulse on the same cues and still works if alert sounds are off. <strong>Lower music during workout</strong> is for other audio, especially music — that stays quieter the whole time a workout is running (pause/stop restores full volume); leave it off and music/podcasts stay at full volume.</p>
+      <p>Each cue uses one of six tones: <strong>Blip</strong>, <strong>Pip</strong>, <strong>Chime</strong>, <strong>Buzz</strong>, <strong>Chirp</strong>, or <strong>Pulse</strong>. Start/end use the short soft take; confirm/finish use a longer, higher-intensity take. Pick them in Settings; changing a dropdown plays a preview at that cue’s intensity. Turn <strong>Alert sounds</strong> off to silence all of them. <strong>Vibrate on alert</strong> adds a haptic pulse on the same cues and still works if alert sounds are off.</p>
+      <h3>Audio policy</h3>
+      <p>Beeps always <strong>mix</strong> with other apps — TimeIt does not take exclusive audio focus for cues. <strong>Lower music during workout</strong> is separate: when it is on, other audio (especially music) stays quieter for the whole running workout; pause or stop restores full volume. Leave it off and music or podcasts stay at full volume while cues still play on top.</p>
+      <h3>Screen readers</h3>
+      <p>On the run screen, TalkBack and VoiceOver get a short announcement when the phase changes or the workout finishes (phase name and remaining seconds, or “Workout complete”). TimeIt does not announce every ticking second.</p>
     </section>
 
     <section class="rest" id="settings">
@@ -208,11 +212,12 @@
       <h3>Sound</h3>
       <ul>
         <li>Lower music during workout — for other audio, especially music, that is quieter while a workout is running; off keeps full volume</li>
-        <li>Alert sounds — master on/off for start, end, and finish cues</li>
+        <li>Alert sounds — master on/off for start, end, confirm, and finish cues</li>
         <li>Start beeps — count 0–5, plus Start sound dropdown (six tones)</li>
         <li>End beeps — count 0–5, plus End sound dropdown</li>
+        <li>Confirm sound — plays on the count after start beeps and after end beeps</li>
         <li>Finish sound — dropdown for workout complete</li>
-        <li>Vibrate on alert — haptic pulse with start / end / finish cues</li>
+        <li>Vibrate on alert — haptic pulse with start / end / confirm / finish cues</li>
       </ul>
       <h3>Timers</h3>
       <ul>

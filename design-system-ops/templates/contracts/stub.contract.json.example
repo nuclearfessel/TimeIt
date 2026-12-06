@@ -1,0 +1,22 @@
+{
+  "name": "ExampleComponent",
+  "opsStatus": "accepted",
+  "taxonomy": "atom",
+  "summary": "Stub contract invented from Figma inventory — fill docs and props as the implementation grows.",
+  "figma": {
+    "source": "figma",
+    "fileKey": "REPLACE_COMPONENTS_FILE_KEY",
+    "nodeId": "0:1"
+  },
+  "props": [],
+  "behaviors": ["hover", "focus-visible", "disabled"],
+  "docs": {
+    "summary": "Placeholder summary for a Figma-paired component stub.",
+    "whenToUse": ["When this surface is the right control for the job."],
+    "whenNotToUse": ["When a different component in the system fits better."],
+    "a11y": ["Ensure keyboard and name/role are documented as implementation lands."],
+    "do": ["Pair Figma variants to implementation props as they appear."],
+    "dont": ["Treat this stub as a finished contract."],
+    "related": []
+  }
+}

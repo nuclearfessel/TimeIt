@@ -101,10 +101,12 @@ void main() {
     expect(settings.deleteWithoutConfirmation, isFalse);
     expect(settings.startTone, AlertTone.pip);
     expect(settings.endTone, AlertTone.blip);
+    expect(settings.confirmTone, AlertTone.chirp);
     expect(settings.finishTone, AlertTone.chime);
 
     await settings.setStartTone(AlertTone.buzz);
     await settings.setEndTone(AlertTone.chirp);
+    await settings.setConfirmTone(AlertTone.pulse);
     await settings.setFinishTone(AlertTone.pulse);
     await settings.setSkipLastRest(false);
     await settings.setDeleteWithoutConfirmation(true);
@@ -116,6 +118,7 @@ void main() {
     await again.load();
     expect(again.startTone, AlertTone.buzz);
     expect(again.endTone, AlertTone.chirp);
+    expect(again.confirmTone, AlertTone.pulse);
     expect(again.finishTone, AlertTone.pulse);
     expect(again.skipLastRest, isFalse);
     expect(again.deleteWithoutConfirmation, isTrue);
