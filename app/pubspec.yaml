@@ -18,6 +18,7 @@ dependencies:
   url_launcher: ^6.3.3
   timeit_ds:
     path: ../packages/timeit_ds
+  wakelock_plus: ^1.8.2
 
 dev_dependencies:
   flutter_test:

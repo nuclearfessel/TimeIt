@@ -236,7 +236,8 @@ class _GuideScreenState extends State<GuideScreen> {
                       'Inside a round, use Add phase chips (Standby / Work / Rest)',
                       'Set each phase duration with the same min/sec wheels (or typed total seconds)',
                       'Drag to reorder phases within a round',
-                      'Drag rounds up or down to reorder them — Round 1, 2, 3… renumber automatically',
+                      'Tap a round’s name to rename it (empty name falls back to Round 1, 2, 3…)',
+                      'Drag rounds up or down to reorder them — untitled rounds renumber automatically',
                       'Duplicate or delete a round; rounds run in order from first to last',
                     ]),
                     const SizedBox(height: 12),
@@ -362,6 +363,7 @@ class _GuideScreenState extends State<GuideScreen> {
                     const SizedBox(height: 14),
                     const _Subhead('Timers'),
                     _bullets(const [
+                      'Keep screen on — while a workout is running or paused, don’t let the phone sleep (off by default)',
                       'Skip last rest — end after the last work; omit a trailing rest (on by default)',
                       'Delete without confirmation — trash removes a timer immediately',
                     ]),

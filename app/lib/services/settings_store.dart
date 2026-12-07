@@ -36,6 +36,7 @@ class SettingsStore extends ChangeNotifier {
   static const _deleteWithoutConfirmKey =
       'timeit.settings.delete_without_confirm.v1';
   static const _skipLastRestKey = 'timeit.settings.skip_last_rest.v1';
+  static const _keepScreenOnKey = 'timeit.settings.keep_screen_on.v1';
   static const _startToneKey = 'timeit.settings.start_tone.v1';
   static const _endToneKey = 'timeit.settings.end_tone.v1';
   static const _confirmToneKey = 'timeit.settings.confirm_tone.v1';
@@ -81,6 +82,9 @@ class SettingsStore extends ChangeNotifier {
   /// When true, trailing rest at the end of a workout is omitted.
   bool skipLastRest = true;
 
+  /// When true, the screen stays awake while a workout run is in progress.
+  bool keepScreenOnDuringWorkout = false;
+
   Future<void> load() async {
     final prefs = await SharedPreferences.getInstance();
     appearance = AppAppearance.fromName(prefs.getString(_appearanceKey));
@@ -109,6 +113,7 @@ class SettingsStore extends ChangeNotifier {
     deleteWithoutConfirmation =
         prefs.getBool(_deleteWithoutConfirmKey) ?? false;
     skipLastRest = prefs.getBool(_skipLastRestKey) ?? true;
+    keepScreenOnDuringWorkout = prefs.getBool(_keepScreenOnKey) ?? false;
     loaded = true;
     notifyListeners();
   }
@@ -204,5 +209,12 @@ class SettingsStore extends ChangeNotifier {
     notifyListeners();
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_skipLastRestKey, value);
+  }
+
+  Future<void> setKeepScreenOnDuringWorkout(bool value) async {
+    keepScreenOnDuringWorkout = value;
+    notifyListeners();
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_keepScreenOnKey, value);
   }
 }

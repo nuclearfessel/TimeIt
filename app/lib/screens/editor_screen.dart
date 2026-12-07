@@ -184,6 +184,20 @@ class _EditorScreenState extends State<EditorScreen> {
     if (next != null) _setRounds(next);
   }
 
+  Future<void> _renameRound(TimerRound round, int roundNumber) async {
+    final next = await showModalBottomSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (_) => _RoundNameSheet(
+        initialName: round.name,
+        placeholder: 'Round $roundNumber',
+      ),
+    );
+    if (next == null || !mounted) return;
+    setState(() => round.name = next.trim());
+  }
+
   Future<PhaseType?> _pickPhase(BuildContext context) {
     final colors = TimeItColors.of(context);
     return showModalBottomSheet<PhaseType>(
@@ -394,11 +408,13 @@ class _EditorScreenState extends State<EditorScreen> {
             onDeleteRound: () {
               setState(() => draft.advancedRounds.removeAt(roundIndex));
             },
+            onRenameRound: () => unawaited(_renameRound(round, roundIndex + 1)),
             onDuplicateRound: () {
               setState(() {
                 draft.advancedRounds.insert(
                   roundIndex + 1,
                   TimerRound(
+                    name: round.name,
                     steps: round.steps.map((s) => s.copy()).toList(),
                     repeats: round.repeats,
                   ),
@@ -500,6 +516,7 @@ class _RoundCard extends StatelessWidget {
     required this.onReorderDragStart,
     required this.onReorderDragEnd,
     required this.onDeleteRound,
+    required this.onRenameRound,
     required this.onDuplicateRound,
     required this.onRepeatsNudge,
     required this.onRepeatsPick,
@@ -516,6 +533,7 @@ class _RoundCard extends StatelessWidget {
   final VoidCallback onReorderDragStart;
   final VoidCallback onReorderDragEnd;
   final VoidCallback onDeleteRound;
+  final VoidCallback onRenameRound;
   final VoidCallback onDuplicateRound;
   final ValueChanged<int> onRepeatsNudge;
   final VoidCallback onRepeatsPick;
@@ -528,6 +546,7 @@ class _RoundCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = TimeItColors.of(context);
+    final title = round.displayName(roundNumber);
     return TimeItCard(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.fromLTRB(8, 10, 8, 12),
@@ -544,9 +563,32 @@ class _RoundCard extends StatelessWidget {
                   ),
                 ),
                 Expanded(
-                  child: Text(
-                    'Round $roundNumber',
-                    style: AppTheme.header.copyWith(fontSize: 18),
+                  child: InkWell(
+                    onTap: onRenameRound,
+                    borderRadius: TimeItRadius.control,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 6,
+                        horizontal: 4,
+                      ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              title,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppTheme.header.copyWith(fontSize: 18),
+                            ),
+                          ),
+                          Icon(
+                            Icons.edit_outlined,
+                            size: 18,
+                            color: colors.mute,
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
                 TimeItIconButton(
@@ -744,7 +786,93 @@ class _RoundsStepper extends StatelessWidget {
   }
 }
 
-/// Short wheel sheet for picking 1–99 — no soft keyboard required.
+/// Rename sheet for an advanced round — owns the text controller lifecycle.
+class _RoundNameSheet extends StatefulWidget {
+  const _RoundNameSheet({
+    required this.initialName,
+    required this.placeholder,
+  });
+
+  final String initialName;
+  final String placeholder;
+
+  @override
+  State<_RoundNameSheet> createState() => _RoundNameSheetState();
+}
+
+class _RoundNameSheetState extends State<_RoundNameSheet> {
+  late final TextEditingController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(text: widget.initialName);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _save() => Navigator.of(context).pop(_controller.text);
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = TimeItColors.of(context);
+    final inset = MediaQuery.viewInsetsOf(context).bottom;
+
+    return SafeArea(
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(16, 0, 16, 16 + inset),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              'Round name',
+              style: AppTheme.header.copyWith(fontSize: 20),
+            ),
+            const SizedBox(height: 12),
+            TimeItTextField(
+              controller: _controller,
+              label: 'Name',
+              hintText: widget.placeholder,
+              autofocus: true,
+              textInputAction: TextInputAction.done,
+              onSubmitted: (_) => _save(),
+            ),
+            const SizedBox(height: 16),
+            Text(
+              'Leave blank to use “${widget.placeholder}”.',
+              style: TimeItTypography.subtitle.copyWith(color: colors.mute),
+            ),
+            const SizedBox(height: 16),
+            Row(
+              children: [
+                Expanded(
+                  child: TimeItButton(
+                    label: 'Cancel',
+                    variant: TimeItButtonVariant.outlined,
+                    onPressed: () => Navigator.of(context).pop(),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: TimeItButton(
+                    label: 'Save',
+                    onPressed: _save,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class _RoundsWheelSheet extends StatefulWidget {
   const _RoundsWheelSheet({required this.initial});
 

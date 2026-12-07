@@ -163,6 +163,18 @@ class SettingsScreen extends StatelessWidget {
               _SectionLabel('Timers'),
               const SizedBox(height: TimeItSpace.gapTight),
               TimeItListRow(
+                title: 'Keep screen on',
+                subtitle:
+                    'While a workout is running or paused, don’t let the phone sleep',
+                trailing: TimeItSwitch(
+                  value: settings.keepScreenOnDuringWorkout,
+                  onChanged: settings.setKeepScreenOnDuringWorkout,
+                ),
+                onTap: () => settings.setKeepScreenOnDuringWorkout(
+                  !settings.keepScreenOnDuringWorkout,
+                ),
+              ),
+              TimeItListRow(
                 title: 'Skip last rest',
                 subtitle:
                     'End the workout after the last work — omit a trailing rest',

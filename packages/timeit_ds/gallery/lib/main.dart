@@ -250,6 +250,7 @@ class _HomeListPage extends StatelessWidget {
             TimeItBottomSheet.show(
               context: context,
               child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   TimeItSheetOption(
                     title: 'Simple timer',

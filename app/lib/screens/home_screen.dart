@@ -133,6 +133,7 @@ class HomeScreen extends StatelessWidget {
                       final kind = await TimeItBottomSheet.show<TimerKind>(
                         context: context,
                         child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             TimeItSheetOption(
                               title: 'Simple timer',

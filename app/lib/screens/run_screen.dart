@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:timeit_ds/timeit_ds.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../models/interval_step.dart';
 import '../models/workout_timer.dart';
@@ -36,19 +37,26 @@ class _RunScreenState extends State<RunScreen> {
     super.initState();
     engine = TimerEngine(settings: widget.settings);
     engine.addListener(_onEngineChanged);
+    widget.settings.addListener(_onSettingsChanged);
     engine.load(
       widget.timer.expand(skipLastRest: widget.settings.skipLastRest),
     );
+    unawaited(_syncWakelock());
   }
 
   @override
   void dispose() {
+    widget.settings.removeListener(_onSettingsChanged);
     engine.removeListener(_onEngineChanged);
+    unawaited(WakelockPlus.disable());
     engine.dispose();
     super.dispose();
   }
 
+  void _onSettingsChanged() => unawaited(_syncWakelock());
+
   void _onEngineChanged() {
+    unawaited(_syncWakelock());
     final status = engine.status;
     final index = engine.index;
     if (status == _announcedStatus && index == _announcedIndex) return;
@@ -73,6 +81,22 @@ class _RunScreenState extends State<RunScreen> {
         SemanticsService.sendAnnouncement(view, message, TextDirection.ltr),
       );
     } catch (_) {}
+  }
+
+  /// Keep the screen awake while a workout is running or paused (Settings).
+  Future<void> _syncWakelock() async {
+    final hold = widget.settings.keepScreenOnDuringWorkout &&
+        (engine.status == EngineStatus.running ||
+            engine.status == EngineStatus.paused);
+    try {
+      if (hold) {
+        await WakelockPlus.enable();
+      } else {
+        await WakelockPlus.disable();
+      }
+    } catch (_) {
+      // Platform wakelock failures must never break the run screen.
+    }
   }
 
   Color _bg(BuildContext context) {

@@ -265,6 +265,7 @@ class _BottomSheetSpecimen extends StatelessWidget {
               context: context,
               title: 'New timer',
               child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   TimeItSheetOption(
                     title: 'Simple timer',

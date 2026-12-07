@@ -22,28 +22,32 @@ class TimeItSheetOption extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = TimeItColorComponent.of(Theme.of(context).brightness);
 
-    return TimeItCard(
-      onTap: onTap,
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            title,
-            style: TimeItTypography.sheetTitle.copyWith(
-              color: colors.sheetOptionTitle,
-            ),
-          ),
-          if (subtitle != null) ...[
-            const SizedBox(height: TimeItSpace.s1 + 2),
+    // Always fill the sheet row — parent Columns often default to center/hug.
+    return SizedBox(
+      width: double.infinity,
+      child: TimeItCard(
+        onTap: onTap,
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
             Text(
-              subtitle!,
-              style: TimeItTypography.subtitle.copyWith(
-                color: colors.sheetOptionSubtitle,
+              title,
+              style: TimeItTypography.sheetTitle.copyWith(
+                color: colors.sheetOptionTitle,
               ),
             ),
+            if (subtitle != null) ...[
+              const SizedBox(height: TimeItSpace.s1 + 2),
+              Text(
+                subtitle!,
+                style: TimeItTypography.subtitle.copyWith(
+                  color: colors.sheetOptionSubtitle,
+                ),
+              ),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }
