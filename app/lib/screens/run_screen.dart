@@ -192,7 +192,7 @@ class _TimerPane extends StatelessWidget {
           children: [
             TimeItIconButton(
               onPressed: onClose,
-              icon: Icons.close,
+              icon: TimeItIcons.close,
               color: onBg,
             ),
             Expanded(

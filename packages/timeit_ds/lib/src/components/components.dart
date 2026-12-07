@@ -22,6 +22,7 @@ export 'segmented.dart';
 export 'sheet_option.dart';
 export 'slider.dart';
 export 'snackbar.dart';
+export 'stepper.dart';
 export 'switch.dart';
 export 'text_field.dart';
 export 'text_link.dart';

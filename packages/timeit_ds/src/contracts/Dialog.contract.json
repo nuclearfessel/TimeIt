@@ -11,7 +11,7 @@
   "props": [],
   "behaviors": [],
   "docs": {
-    "summary": "Flutter AlertDialog / showDialog — coded as TimeItDialog.",
+    "summary": "Flutter AlertDialog / showDialog — coded as TimeItDialog. Barrier uses `dialog/color/scrim` → semantic `color/scrim` (same token as sheets).",
     "whenToUse": [
       "Delete timer and other irreversible confirms."
     ],
@@ -26,11 +26,13 @@
     "do": [
       "Title + body + Cancel / confirm as compact text buttons (shipped Home pattern).",
       "Keep one clear confirm verb.",
-      "Use dialog size/color tokens."
+      "Use dialog size/color tokens.",
+      "Use tokenized scrim (`dialog/color/scrim`) between dialog and screen."
     ],
     "dont": [
       "Stack multiple dialogs.",
-      "Use for multi-option create menus."
+      "Use for multi-option create menus.",
+      "Hardcode barrierColor — use `dialog/color/scrim` / `TimeItColorComponent.dialogScrim`."
     ],
     "related": [
       "BottomSheet",

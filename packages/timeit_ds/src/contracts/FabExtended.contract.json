@@ -6,7 +6,7 @@
   "figma": {
     "source": "figma",
     "fileKey": "Od2k1UKepsn9MCVPH6nyiu",
-    "nodeId": "8:522"
+    "nodeId": "27:311"
   },
   "props": [],
   "behaviors": [
@@ -29,7 +29,8 @@
     ],
     "do": [
       "Use TimeItSize.fabPaddingX and fabGap.",
-      "Keep darker accent fill and white onAccent label/icon for AA."
+      "Keep darker accent fill and white onAccent label/icon for AA.",
+      "Height 56 / padX 22 / gap 10 — matches Flutter FloatingActionButton.extended."
     ],
     "dont": [
       "Show on empty Home (empty state owns create).",

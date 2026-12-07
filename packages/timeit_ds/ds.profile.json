@@ -28,7 +28,12 @@
     "titlePrefix": null
   },
   "tokens": {
-    "format": "other"
+    "format": "other",
+    "figmaOnly": [
+      "color/stage-canvas",
+      "color/stage-section"
+    ],
+    "figmaOnlyNote": "Published Semantic colors for Product file chrome. Stay in DTCG dump for Monitor; never add to Dart. Figma descriptions use [figma-only]."
   },
   "lanes": {
     "contracts": true,

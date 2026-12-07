@@ -83,6 +83,7 @@ class TimeItColors extends ThemeExtension<TimeItColors> {
         hoverOnAccent: TimeItColorSemantic.light.hoverOnAccent,
         pressOnSurface: TimeItColorSemantic.light.pressOnSurface,
         hoverOnSurface: TimeItColorSemantic.light.hoverOnSurface,
+        scrim: TimeItColorSemantic.light.scrim,
       );
 
   @override
@@ -172,6 +173,7 @@ class AppTheme {
         surface: colors.surface,
         onSurface: colors.fg,
         outline: colors.line,
+        scrim: semantic.scrim,
       ),
       extensions: [colors],
     );
@@ -201,9 +203,10 @@ class AppTheme {
         elevation: 0,
         centerTitle: false,
         titleTextStyle: TimeItTypography.header.copyWith(color: colors.fg),
-        iconTheme: IconThemeData(color: colors.fg),
-        actionsIconTheme: IconThemeData(color: colors.fg),
+        iconTheme: IconThemeData(color: colors.fg, weight: 300),
+        actionsIconTheme: IconThemeData(color: colors.fg, weight: 300),
       ),
+      iconTheme: IconThemeData(color: colors.fg, weight: 300),
       cardTheme: CardThemeData(
         color: colors.surface,
         elevation: 0,
@@ -279,6 +282,7 @@ class AppTheme {
       ),
       bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: colors.surface,
+        modalBarrierColor: semantic.scrim,
       ),
       listTileTheme: ListTileThemeData(
         iconColor: colors.fg,

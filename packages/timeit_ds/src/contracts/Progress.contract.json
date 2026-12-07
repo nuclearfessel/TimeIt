@@ -2,7 +2,7 @@
   "name": "Progress",
   "opsStatus": "accepted",
   "taxonomy": "atom",
-  "summary": "Linear bar and circular spinner for in-progress work — accent indicator on line track.",
+  "summary": "Linear bar and circular spinner — accent on line track; run phase bar uses onChrome.",
   "figma": {
     "source": "figma",
     "fileKey": "Od2k1UKepsn9MCVPH6nyiu",
@@ -11,20 +11,29 @@
   "props": [
     {
       "name": "type",
-      "values": ["linear", "circular"],
+      "values": ["linear", "circular", "On chrome"],
       "bindings": {
         "figma": { "pairWith": "Type" }
+      }
+    },
+    {
+      "name": "onChrome",
+      "values": ["false", "true"],
+      "bindings": {
+        "figma": { "pairWith": "Type", "note": "Type=On chrome ↔ onChrome: true linear" }
       }
     }
   ],
   "behaviors": [],
   "docs": {
-    "summary": "Flutter LinearProgressIndicator / CircularProgressIndicator — coded as TimeItProgress.",
+    "summary": "Flutter TimeItProgress — linear (4px) / circular (36px, 3px stroke) / onChrome run bar (8px white on translucent).",
     "whenToUse": [
-      "Loading saves, waits, and indeterminate work."
+      "Home loading — circular indeterminate.",
+      "Determinate waits — linear or circular with value.",
+      "Run phase progress — linear onChrome."
     ],
     "whenNotToUse": [
-      "Timer countdown — use Timer Digits / Phase Band.",
+      "Timer countdown readout — use Timer Digits / Phase Band.",
       "User-editable ranges — use Slider."
     ],
     "a11y": [
@@ -32,16 +41,19 @@
       "Indeterminate mode announces busy state."
     ],
     "do": [
-      "Indicator = accent; track = line.",
-      "Use TimeItSize.progressLinearHeight / progressCircularSize."
+      "Default: indicator = accent; track = line.",
+      "Match TimeItSize.progressLinearHeight (4) / progressCircularSize (36) / progressRunHeight (8).",
+      "Stroke width TimeItBorder.progress (3) on circular."
     ],
     "dont": [
       "Use as a decorative accent without meaning.",
-      "Restyle away from progress component colors."
+      "Restyle away from progress component colors.",
+      "Use default linear on the run phase band — use onChrome."
     ],
     "related": [
       "Slider",
-      "TimerDigits"
+      "TimerDigits",
+      "PhaseBand"
     ]
   },
   "storybook": {

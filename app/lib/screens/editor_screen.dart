@@ -361,7 +361,7 @@ class _EditorScreenState extends State<EditorScreen> {
           ),
         ),
       const SizedBox(height: 16),
-      _RoundsStepper(
+      TimeItStepper(
         label: 'Rounds',
         value: draft.rounds,
         onNudge: _setRounds,
@@ -488,7 +488,7 @@ class _EditorScreenState extends State<EditorScreen> {
         alignment: Alignment.centerLeft,
         child: TimeItButton(
           label: 'Add round',
-          icon: const Icon(Icons.add, weight: 700),
+          icon: const Icon(TimeItIcons.add, weight: 300),
           onPressed: () {
             setState(() {
               draft.advancedRounds.add(
@@ -559,7 +559,7 @@ class _RoundCard extends StatelessWidget {
                   index: roundIndex,
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 4),
-                    child: Icon(Icons.drag_handle, color: colors.mute),
+                    child: Icon(TimeItIcons.dragHandle, color: colors.mute),
                   ),
                 ),
                 Expanded(
@@ -582,7 +582,7 @@ class _RoundCard extends StatelessWidget {
                             ),
                           ),
                           Icon(
-                            Icons.edit_outlined,
+                            TimeItIcons.edit,
                             size: 18,
                             color: colors.mute,
                           ),
@@ -594,19 +594,21 @@ class _RoundCard extends StatelessWidget {
                 TimeItIconButton(
                   tooltip: 'Duplicate round',
                   onPressed: onDuplicateRound,
-                  icon: Icons.copy_outlined,
+                  icon: TimeItIcons.copy,
                   iconSize: 20,
                 ),
                 TimeItIconButton(
                   tooltip: 'Delete round',
                   onPressed: onDeleteRound,
-                  icon: Icons.delete_outline,
+                  icon: TimeItIcons.delete,
                 ),
               ],
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(8, 0, 4, 8),
-              child: _InlineTimesStepper(
+              child: TimeItStepper(
+                layout: TimeItStepperLayout.inline,
+                label: 'Times',
                 value: round.repeats,
                 onNudge: onRepeatsNudge,
                 onPick: onRepeatsPick,
@@ -654,132 +656,6 @@ class _RoundCard extends StatelessWidget {
                   ),
                 ),
               ),
-          ],
-      ),
-    );
-  }
-}
-
-/// Width of two digits at the same type size as phase seconds.
-double _roundsTwoDigitWidth(Color color) {
-  final painter = TextPainter(
-    text: TextSpan(
-      text: '00',
-      style: AppTheme.header.copyWith(fontSize: 16, color: color),
-    ),
-    textDirection: TextDirection.ltr,
-    maxLines: 1,
-  )..layout();
-  return painter.width;
-}
-
-/// Compact rounds control: − / + for nudges; tap the value for a scroll wheel.
-class _RoundsStepper extends StatelessWidget {
-  const _RoundsStepper({
-    required this.label,
-    required this.value,
-    required this.onNudge,
-    required this.onPick,
-  });
-
-  final String label;
-  final int value;
-  final ValueChanged<int> onNudge;
-  final VoidCallback onPick;
-
-  Widget _stepper({
-    required TimeItColors colors,
-    required IconData icon,
-    required String tooltip,
-    required bool enabled,
-    required VoidCallback onPressed,
-  }) {
-    return TimeItIconButton(
-      onPressed: enabled ? onPressed : null,
-      tooltip: tooltip,
-      compact: true,
-      iconSize: 22,
-      icon: icon,
-      color: colors.fg,
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = TimeItColors.of(context);
-    final fieldFill = Color.lerp(colors.bg, colors.surface, 0.22)!;
-
-    return TimeItCard(
-      margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
-      child: Row(
-          children: [
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                label,
-                style: TextStyle(
-                  fontWeight: FontWeight.w500,
-                  color: colors.fg,
-                ),
-              ),
-            ),
-            DecoratedBox(
-              decoration: BoxDecoration(
-                color: fieldFill,
-                borderRadius: AppTheme.corners,
-                border: Border.all(color: colors.line),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  _stepper(
-                    colors: colors,
-                    icon: Icons.remove,
-                    tooltip: 'Decrease',
-                    enabled: value > 1,
-                    onPressed: () => onNudge(value - 1),
-                  ),
-                  Material(
-                    color: Colors.transparent,
-                    child: InkWell(
-                      onTap: onPick,
-                      borderRadius: AppTheme.corners,
-                      overlayColor: AppTheme.pressOverlay(
-                        pressed: colors.accent.withValues(alpha: 0.20),
-                        hovered: colors.accent.withValues(alpha: 0.10),
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 8,
-                        ),
-                        // Match phase-seconds type size (16); fixed 2-digit
-                        // width so 9 → 10 does not resize the stepper.
-                        child: SizedBox(
-                          width: _roundsTwoDigitWidth(colors.fg),
-                          child: Text(
-                            '$value',
-                            textAlign: TextAlign.center,
-                            style: AppTheme.header.copyWith(
-                              fontSize: 16,
-                              color: colors.fg,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                  _stepper(
-                    colors: colors,
-                    icon: Icons.add,
-                    tooltip: 'Increase',
-                    enabled: value < 99,
-                    onPressed: () => onNudge(value + 1),
-                  ),
-                ],
-              ),
-            ),
           ],
       ),
     );
@@ -1061,84 +937,6 @@ class _PhaseTextChip extends StatelessWidget {
 }
 
 /// Compact times control for a round card (no outer Card).
-class _InlineTimesStepper extends StatelessWidget {
-  const _InlineTimesStepper({
-    required this.value,
-    required this.onNudge,
-    required this.onPick,
-  });
-
-  final int value;
-  final ValueChanged<int> onNudge;
-  final VoidCallback onPick;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = TimeItColors.of(context);
-    final fieldFill = Color.lerp(colors.bg, colors.surface, 0.22)!;
-    return Row(
-      children: [
-        Expanded(
-          child: Text(
-            'Times',
-            style: TextStyle(
-              fontWeight: FontWeight.w500,
-              color: colors.fg,
-              fontSize: 14,
-            ),
-          ),
-        ),
-        DecoratedBox(
-          decoration: BoxDecoration(
-            color: fieldFill,
-            borderRadius: AppTheme.corners,
-            border: Border.all(color: colors.line),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TimeItIconButton(
-                onPressed: value > 1 ? () => onNudge(value - 1) : null,
-                tooltip: 'Decrease',
-                compact: true,
-                iconSize: 20,
-                icon: Icons.remove,
-                color: colors.fg,
-              ),
-              Material(
-                color: Colors.transparent,
-                child: InkWell(
-                  onTap: onPick,
-                  borderRadius: AppTheme.corners,
-                  child: SizedBox(
-                    width: _roundsTwoDigitWidth(colors.fg),
-                    child: Text(
-                      '$value',
-                      textAlign: TextAlign.center,
-                      style: AppTheme.header.copyWith(
-                        fontSize: 16,
-                        color: colors.fg,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              TimeItIconButton(
-                onPressed: value < 99 ? () => onNudge(value + 1) : null,
-                tooltip: 'Increase',
-                compact: true,
-                iconSize: 20,
-                icon: Icons.add,
-                color: colors.fg,
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-}
-
 class _SheetPhaseOption extends StatelessWidget {
   const _SheetPhaseOption({required this.type, required this.onTap});
 

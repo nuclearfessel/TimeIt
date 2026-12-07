@@ -33,8 +33,10 @@ class TimeItDialog extends StatelessWidget {
     required String confirmLabel,
     String cancelLabel = 'Cancel',
   }) {
+    final colors = TimeItColorComponent.of(Theme.of(context).brightness);
     return showDialog<bool>(
       context: context,
+      barrierColor: colors.dialogScrim,
       builder: (context) => TimeItDialog(
         title: title,
         body: body,

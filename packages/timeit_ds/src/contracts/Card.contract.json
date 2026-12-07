@@ -14,7 +14,7 @@
     "focus-visible"
   ],
   "docs": {
-    "summary": "Flutter TimeItCard — lib/src/components/card.dart. Elevation 0; grouped uses surfaceElevated.",
+    "summary": "Flutter TimeItCard — lib/src/components/card.dart. Elevation 0; grouped uses surfaceElevated. Figma: Surface `1:149`, Grouped `1:152`.",
     "whenToUse": [
       "Timer list rows, settings groups, editor stacks."
     ],
@@ -25,14 +25,16 @@
       "If onTap is set, ensure a clear name for the ink well."
     ],
     "do": [
-      "Keep elevation 0 for flat TimeIt chrome."
+      "Keep elevation 0 for flat TimeIt chrome.",
+      "Pad 16 / radius 8 / line border — match TimeItSize.card*."
     ],
     "dont": [
       "Add Material elevation shadows for default cards."
     ],
     "related": [
       "TextField",
-      "PhaseChip"
+      "PhaseChip",
+      "SheetOption"
     ]
   },
   "storybook": {

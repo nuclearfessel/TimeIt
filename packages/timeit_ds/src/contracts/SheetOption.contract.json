@@ -15,23 +15,25 @@
     "disabled"
   ],
   "docs": {
-    "summary": "Flutter new-timer / sheet ListTile rows — coded as TimeItSheetOption.",
+    "summary": "Flutter TimeItSheetOption — title Semibold 16 + optional subtitle Medium 13 on TimeItCard. Figma `14:243` aligned 2026-12-06.",
     "whenToUse": [
       "Choices inside Bottom Sheet menus (Simple / Advanced, tone picks)."
     ],
     "whenNotToUse": [
       "Settings prefs outside a sheet — use List Row.",
-      "Blocking confirms — use Dialog."
+      "Blocking confirms — use Dialog.",
+      "Phase pick rows with a color dot — app `_SheetPhaseOption` (not this atom)."
     ],
     "a11y": [
-      "One clear label as the accessible name.",
+      "Title is the accessible name; include subtitle in the name when present.",
       "Keep row height comfortable for touch."
     ],
     "do": [
-      "Use sheet-option title/subtitle colors.",
-      "Honor TimeItSize.sheetOptionPaddingY."
+      "Use TimeItTypography.sheetTitle + subtitle colors from TimeItColorComponent.",
+      "Pad fromLTRB(16,14,16,14); full-width row."
     ],
     "dont": [
+      "Drop the subtitle when the choice needs a short explainer.",
       "Nest controls inside the row.",
       "Use outside a Bottom Sheet."
     ],

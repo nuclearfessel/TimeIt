@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>TimeIt — Material Symbols</title>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f0f12;
+      --card: #1a1a1f;
+      --fg: #f4f4f5;
+      --mute: #9a9aa3;
+      --accent: #e85d26;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(1200px 600px at 20% -10%, #2a1810 0%, var(--bg) 55%);
+      color: var(--fg);
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      padding: 32px 28px 48px;
+    }
+    h1 { margin: 0 0 6px; font-size: 22px; font-weight: 600; }
+    p { margin: 0 0 28px; color: var(--mute); font-size: 14px; }
+    .count { color: var(--accent); font-weight: 600; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 12px;
+      max-width: 920px;
+    }
+    .cell {
+      background: var(--card);
+      border: 1px solid #2a2a32;
+      border-radius: 12px;
+      padding: 20px 12px 16px;
+      text-align: center;
+    }
+    .material-symbols-outlined {
+      font-size: 36px;
+      color: var(--fg);
+      font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 24;
+    }
+    .name { margin-top: 12px; font-size: 12px; color: var(--mute); word-break: break-all; }
+  </style>
+</head>
+<body>
+  <h1>TimeIt app icons</h1>
+  <p><span class="count">Material Symbols Outlined</span> · weight 300 · shipping set</p>
+  <div class="grid">
+    <div class="cell"><span class="material-symbols-outlined">add</span><div class="name">add</div></div>
+    <div class="cell"><span class="material-symbols-outlined">remove</span><div class="name">remove</div></div>
+    <div class="cell"><span class="material-symbols-outlined">close</span><div class="name">close</div></div>
+    <div class="cell"><span class="material-symbols-outlined">settings</span><div class="name">settings</div></div>
+    <div class="cell"><span class="material-symbols-outlined">edit</span><div class="name">edit</div></div>
+    <div class="cell"><span class="material-symbols-outlined">delete</span><div class="name">delete</div></div>
+    <div class="cell"><span class="material-symbols-outlined">content_copy</span><div class="name">copy</div></div>
+    <div class="cell"><span class="material-symbols-outlined">drag_handle</span><div class="name">dragHandle</div></div>
+    <div class="cell"><span class="material-symbols-outlined">light_mode</span><div class="name">lightMode</div></div>
+    <div class="cell"><span class="material-symbols-outlined">dark_mode</span><div class="name">darkMode</div></div>
+    <div class="cell"><span class="material-symbols-outlined">menu_book</span><div class="name">guide</div></div>
+    <div class="cell"><span class="material-symbols-outlined">expand_more</span><div class="name">expandMore</div></div>
+  </div>
+</body>
+</html>

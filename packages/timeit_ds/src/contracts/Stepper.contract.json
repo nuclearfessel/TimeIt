@@ -1,0 +1,57 @@
+{
+  "name": "Stepper",
+  "opsStatus": "accepted",
+  "taxonomy": "molecule",
+  "summary": "Integer − / + field with tappable value — editor Rounds (card) and Times (inline).",
+  "figma": {
+    "source": "figma",
+    "fileKey": "Od2k1UKepsn9MCVPH6nyiu",
+    "nodeId": "25:185"
+  },
+  "props": [
+    {
+      "name": "layout",
+      "values": ["card", "inline"],
+      "bindings": {
+        "figma": { "pairWith": "Layout" }
+      }
+    }
+  ],
+  "behaviors": [
+    "hover",
+    "focus-visible",
+    "disabled"
+  ],
+  "docs": {
+    "summary": "Flutter TimeItStepper — lib/src/components/stepper.dart. Matches editor _RoundsStepper / _InlineTimesStepper.",
+    "whenToUse": [
+      "Simple editor Rounds count (card layout).",
+      "Advanced round Times repeats (inline layout)."
+    ],
+    "whenNotToUse": [
+      "Ranged prefs with a continuous track — use Slider.",
+      "Binary On/Off — use Switch."
+    ],
+    "a11y": [
+      "Icon buttons expose Decrease / Increase tooltips.",
+      "Value tap opens the wheel / picker at the call site."
+    ],
+    "do": [
+      "Keep value width locked to two Hepta digits (TimeItTypography.meta).",
+      "Field fill = lerp(bg, surface, 0.22) with line border.",
+      "Clamp 1–99 unless call site overrides min/max."
+    ],
+    "dont": [
+      "Flatten label and ± into one chrome bar without the nested field.",
+      "Use raw Material Symbols text for − / + — use Icon Button / Foundations icons."
+    ],
+    "related": [
+      "IconButton",
+      "Card",
+      "BottomSheet"
+    ]
+  },
+  "storybook": {
+    "title": "Components/Stepper"
+  }
+}

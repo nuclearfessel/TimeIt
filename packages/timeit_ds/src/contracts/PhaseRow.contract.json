@@ -2,7 +2,7 @@
   "name": "PhaseRow",
   "opsStatus": "accepted",
   "taxonomy": "molecule",
-  "summary": "Editor phase list row — color swatch, name, duration, and quiet reorder affordance.",
+  "summary": "Editor phase list row — drag handle, phase dot, name, Hepta duration, optional delete.",
   "figma": {
     "source": "figma",
     "fileKey": "Od2k1UKepsn9MCVPH6nyiu",
@@ -28,11 +28,14 @@
       "Reorder handle has an explicit drag action name."
     ],
     "do": [
-      "Swatch matches phase color.",
-      "Duration secondary via phase-row meta color.",
+      "Phase dot matches phase color.",
+      "Duration Hepta meta via formatSeconds (10s / 1m / 1m 20s).",
+      "Drag handle quiet on the left.",
       "Use TimeItSize.phaseRow* tokens."
     ],
     "dont": [
+      "Stack duration under the phase name.",
+      "Put the drag affordance on the right.",
       "Invent extra badges in the row.",
       "Use for sheet menu options — use Sheet Option."
     ],

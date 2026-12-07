@@ -30,6 +30,7 @@ class TimeItColorSemantic {
     required this.hoverOnAccent,
     required this.pressOnSurface,
     required this.hoverOnSurface,
+    required this.scrim,
   });
 
   final Color bg;
@@ -54,6 +55,9 @@ class TimeItColorSemantic {
   final Color hoverOnAccent;
   final Color pressOnSurface;
   final Color hoverOnSurface;
+  /// Modal barrier between bottom sheet/dialog and the screen below.
+  /// Semantic `color/scrim` → primitive `color/overlay/scrim` (same Light/Dark).
+  final Color scrim;
 
   /// White for large type / switch thumb / rest chip labels on phase fills.
   /// Semantic `color/on-chrome` → primitive white.
@@ -84,6 +88,7 @@ class TimeItColorSemantic {
     hoverOnAccent: timeitHex('#FFFFFF24'),
     pressOnSurface: timeitHex('#AF4D0033'),
     hoverOnSurface: timeitHex('#AF4D001A'),
+    scrim: timeitHex('#0000008A'),
   );
 
   static final dark = TimeItColorSemantic(
@@ -107,6 +112,7 @@ class TimeItColorSemantic {
     hoverOnAccent: timeitHex('#FFFFFF24'),
     pressOnSurface: timeitHex('#AF4D0033'),
     hoverOnSurface: timeitHex('#AF4D001A'),
+    scrim: timeitHex('#0000008A'),
   );
 
   static TimeItColorSemantic of(Brightness brightness) =>

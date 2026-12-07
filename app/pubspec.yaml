@@ -19,6 +19,7 @@ dependencies:
   timeit_ds:
     path: ../packages/timeit_ds
   wakelock_plus: ^1.8.2
+  material_symbols_icons: ^4.2960.0
 
 dev_dependencies:
   flutter_test:

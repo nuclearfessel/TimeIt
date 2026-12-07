@@ -56,7 +56,7 @@ class HomeScreen extends StatelessWidget {
                     ),
                   );
                 },
-                icon: Icons.settings_outlined,
+                icon: TimeItIcons.settings,
               ),
             ],
           ),
@@ -220,12 +220,12 @@ class _TimerCard extends StatelessWidget {
           TimeItIconButton(
             tooltip: 'Edit',
             onPressed: onEdit,
-            icon: Icons.edit_outlined,
+            icon: TimeItIcons.edit,
           ),
           TimeItIconButton(
             tooltip: 'Delete',
             onPressed: onDelete,
-            icon: Icons.delete_outline,
+            icon: TimeItIcons.delete,
           ),
         ],
       ),

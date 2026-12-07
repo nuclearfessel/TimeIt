@@ -2,7 +2,7 @@
   "name": "EmptyState",
   "opsStatus": "accepted",
   "taxonomy": "organism",
-  "summary": "Centered empty Home — Hepta title, short body, and one Filled create CTA.",
+  "summary": "Centered empty Home — brand mark, Hepta title, body, dual create CTAs (not FAB).",
   "figma": {
     "source": "figma",
     "fileKey": "Od2k1UKepsn9MCVPH6nyiu",
@@ -11,7 +11,7 @@
   "props": [],
   "behaviors": [],
   "docs": {
-    "summary": "Flutter Home empty state — coded as TimeItEmptyState (logo, headline, body, filled + outlined CTAs).",
+    "summary": "Flutter TimeItEmptyState — brand mark 112 (72 landscape), Hepta headline, mute body, dual CTAs. Figma mark `23:25` sized 112 with brand PNG (2026-12-06).",
     "whenToUse": [
       "When the timer list has zero items."
     ],
@@ -25,11 +25,12 @@
     ],
     "do": [
       "Match shipped Home copy and dual CTAs (Create timer / Create advanced timer).",
-      "Use empty title/body colors; respond to landscape density."
+      "Use TimeItBrand.markColor at TimeItSize.emptyMark*; landscape density tokens."
     ],
     "dont": [
       "Show FAB Extended at the same time.",
-      "Replace the dual create actions with a single ambiguous CTA."
+      "Replace the dual create actions with a single ambiguous CTA.",
+      "Ship an undersized placeholder mark — library mark is 112 with brand PNG."
     ],
     "related": [
       "Button",
