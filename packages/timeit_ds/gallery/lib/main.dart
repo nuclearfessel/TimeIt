@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:timeit_ds/timeit_ds.dart';
 
 import 'components_catalog.dart';
+import 'gallery_appearance.dart';
 
 void main() => runApp(const TimeItDsGalleryApp());
 
@@ -11,12 +12,20 @@ class TimeItDsGalleryApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'TimeIt DS Gallery',
-      debugShowCheckedModeBanner: false,
-      theme: TimeItTheme.light(),
-      darkTheme: TimeItTheme.dark(),
-      home: const GalleryHome(),
+    return ValueListenableBuilder<ThemeMode>(
+      valueListenable: galleryAppearance,
+      builder: (context, mode, _) {
+        return MaterialApp(
+          title: 'TimeIt DS Gallery',
+          debugShowCheckedModeBanner: false,
+          theme: TimeItTheme.light(),
+          darkTheme: TimeItTheme.dark(),
+          themeMode: mode,
+          // Instant swap — see app main.dart (ThemeData.lerp brightness flip).
+          themeAnimationDuration: Duration.zero,
+          home: const GalleryHome(),
+        );
+      },
     );
   }
 }

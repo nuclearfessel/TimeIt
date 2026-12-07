@@ -568,6 +568,9 @@ class _JumpSelectState extends State<_JumpSelect> {
 }
 
 /// Matches docs `.back-to-top` (fixed bottom-right).
+///
+/// Ink fill + white label + work border in **both** themes — same as the site.
+/// Do not use theme `fg` for the fill (in Dark that is light text color).
 class _BackToTopButton extends StatelessWidget {
   const _BackToTopButton({required this.onPressed});
 
@@ -575,29 +578,32 @@ class _BackToTopButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = TimeItColors.of(context);
-    final dark = Theme.of(context).brightness == Brightness.dark;
-    final bg = dark ? colors.fg : const Color(0xFF161618);
-    final border = PhaseColors.work;
+    final semantic = TimeItColorSemantic.of(Theme.of(context).brightness);
+    // Docs `--ink` / Foundations light fg — stable dark chrome, not theme fg.
+    final ink = TimeItColorSemantic.light.fg;
+    final label = TimeItColorSemantic.onChrome;
+    final border = semantic.phaseWork;
 
     return Material(
-      color: bg,
+      color: ink,
       elevation: 8,
       shadowColor: Colors.black.withValues(alpha: 0.28),
       shape: RoundedRectangleBorder(
-        borderRadius: AppTheme.corners,
+        borderRadius: TimeItRadius.control,
         side: BorderSide(color: border, width: 2),
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onPressed,
-        child: const Padding(
-          padding: EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+        splashColor: semantic.pressOnAccent,
+        highlightColor: semantic.hoverOnAccent,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
           child: Text(
             'Back to top',
-            style: TextStyle(
-              color: Colors.white,
-              fontWeight: FontWeight.w700,
+            style: TimeItTypography.button.copyWith(
+              color: label,
+              fontWeight: TimeItTypography.weightBold,
               fontSize: 14,
               letterSpacing: 0.3,
             ),

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:timeit_ds/timeit_ds.dart';
 
+import 'gallery_appearance.dart';
+
 class _ComponentEntry {
   const _ComponentEntry({
     required this.title,
@@ -92,7 +94,7 @@ final _componentEntries = <_ComponentEntry>[
   ),
   _ComponentEntry(
     title: 'Segmented',
-    subtitle: 'Light / Dark — selection slides',
+    subtitle: 'Light / Dark — smooth slide (drives gallery theme)',
     builder: (_) => const _SegmentedSpecimen(),
   ),
   _ComponentEntry(
@@ -682,50 +684,47 @@ class _ProgressSpecimen extends StatelessWidget {
   }
 }
 
-enum _AppearanceDemo { light, dark }
-
-class _SegmentedSpecimen extends StatefulWidget {
+class _SegmentedSpecimen extends StatelessWidget {
   const _SegmentedSpecimen();
-
-  @override
-  State<_SegmentedSpecimen> createState() => _SegmentedSpecimenState();
-}
-
-class _SegmentedSpecimenState extends State<_SegmentedSpecimen> {
-  var _appearance = _AppearanceDemo.light;
 
   @override
   Widget build(BuildContext context) {
     final mute = TimeItColorSemantic.of(Theme.of(context).brightness).mute;
-    return _specimenScaffold(
-      title: 'Segmented',
-      children: [
-        Text(
-          'Tap a segment — the accent fill slides.',
-          style: TimeItTypography.subtitle.copyWith(color: mute),
-        ),
-        const SizedBox(height: TimeItSpace.insetSm),
-        TimeItSegmented<_AppearanceDemo>(
-          segments: const [
-            ButtonSegment(
-              value: _AppearanceDemo.light,
-              label: Text('Light'),
-              icon: Icon(Icons.light_mode_outlined),
+    return ValueListenableBuilder<ThemeMode>(
+      valueListenable: galleryAppearance,
+      builder: (context, mode, _) {
+        return _specimenScaffold(
+          title: 'Segmented',
+          children: [
+            Text(
+              'Same motion as Settings: accent slides and labels track the pill. '
+              'Theme updates with the selection (no mid-slide brightness flip).',
+              style: TimeItTypography.subtitle.copyWith(color: mute),
             ),
-            ButtonSegment(
-              value: _AppearanceDemo.dark,
-              label: Text('Dark'),
-              icon: Icon(Icons.dark_mode_outlined),
+            const SizedBox(height: TimeItSpace.insetSm),
+            TimeItSegmented<ThemeMode>(
+              segments: const [
+                ButtonSegment(
+                  value: ThemeMode.light,
+                  label: Text('Light'),
+                  icon: Icon(Icons.light_mode_outlined),
+                ),
+                ButtonSegment(
+                  value: ThemeMode.dark,
+                  label: Text('Dark'),
+                  icon: Icon(Icons.dark_mode_outlined),
+                ),
+              ],
+              selected: {mode},
+              onSelectionChanged: (next) {
+                if (next.isNotEmpty) {
+                  galleryAppearance.value = next.first;
+                }
+              },
             ),
           ],
-          selected: {_appearance},
-          onSelectionChanged: (next) {
-            if (next.isNotEmpty) {
-              setState(() => _appearance = next.first);
-            }
-          },
-        ),
-      ],
+        );
+      },
     );
   }
 }
