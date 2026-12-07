@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../tokens/color_component.dart';
 import '../tokens/color_semantic.dart';
+import '../tokens/icons.dart';
 import '../tokens/typography.dart';
 import 'icon_button.dart';
 import 'phase.dart';
@@ -46,12 +47,12 @@ class TimeItPhaseRow extends StatelessWidget {
             index: dragIndex,
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
-              child: Icon(Icons.drag_handle, color: colors.mute),
+              child: Icon(TimeItIcons.dragHandle, color: colors.mute),
             ),
           )
         : Padding(
             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
-            child: Icon(Icons.drag_handle, color: colors.mute),
+            child: Icon(TimeItIcons.dragHandle, color: colors.mute),
           );
 
     return Material(
@@ -71,6 +72,9 @@ class TimeItPhaseRow extends StatelessWidget {
                     child: Padding(
                       padding: const EdgeInsets.symmetric(vertical: 10),
                       child: Row(
+                        // App editor SoT: dot + label start-aligned, vertically centered.
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           Container(
                             width: 10,
@@ -105,7 +109,7 @@ class TimeItPhaseRow extends StatelessWidget {
                 if (onDelete != null)
                   TimeItIconButton(
                     onPressed: onDelete,
-                    icon: Icons.close,
+                    icon: TimeItIcons.close,
                     compact: true,
                   ),
               ],

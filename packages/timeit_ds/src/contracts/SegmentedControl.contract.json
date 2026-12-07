@@ -2,11 +2,11 @@
   "name": "SegmentedControl",
   "opsStatus": "accepted",
   "taxonomy": "molecule",
-  "summary": "Two-or-more option segmented control; selected segment uses accent.",
+  "summary": "Exclusive choice control — surface track with sliding accent pill; Settings Appearance is the shipping reference.",
   "figma": {
     "source": "figma",
     "fileKey": "Od2k1UKepsn9MCVPH6nyiu",
-    "nodeId": "1:193"
+    "nodeId": "27:406"
   },
   "props": [],
   "behaviors": [
@@ -14,7 +14,7 @@
     "focus-visible"
   ],
   "docs": {
-    "summary": "Flutter TimeItSegmented — lib/src/components/segmented.dart.",
+    "summary": "Flutter TimeItSegmented — lib/src/components/segmented.dart. Height 40; pill is full-segment-width accent under equal Expanded segments; icons 18 + gap 8 + Jakarta Medium 13. Figma set `27:406` has Selected=Light|Dark only (which Appearance option is active). Track/border/icons/labels restyle via Foundations semantic Light/Dark modes on the screen Device — not a Theme axis. Flutter reads surface/line/fg from TimeItColorSemantic.of(brightness).",
     "whenToUse": [
       "Appearance Light/Dark and similar exclusive choices."
     ],
@@ -25,10 +25,14 @@
       "Segment labels must be unique and readable."
     ],
     "do": [
-      "Selected = accent + onAccent; unselected = surface + fg."
+      "Track = surface + line + radius 8 + clip; selected = accent pill + onAccent; unselected = fg over track.",
+      "Match Settings: light_mode/dark_mode icons with Light/Dark labels.",
+      "In Figma: Selected= which Appearance option is active; set Device Light/Dark mode for chrome."
     ],
     "dont": [
-      "Style with Soft elevation."
+      "Style with Soft elevation.",
+      "Draw each segment as its own bordered/padded button inside the track.",
+      "Add Theme=Light/Dark axes — that duplicates Appearance Device modes."
     ],
     "related": [
       "Button"

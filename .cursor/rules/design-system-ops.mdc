@@ -14,16 +14,17 @@ For design-system work under `packages/timeit_ds/` or the kit under `design-syst
 4. AI authors contracts; Check! refuses; Monitor only displays. Do not restyle product UI to another system.
 4c. **Hard rule — Figma must not break (owner, 2026-12-06):** Never gut-and-rebuild Product user flow screens (`kIMFDhPsFzdv7NhEn4FTWT`) to “use library components.” Do not clear Device frames, wipe image fills, or assemble crude stand-ins that no longer match the app. Library adoption is surgical only (nested swap that keeps look/layout) or leave alone / ask. Visual fidelity to the shipping app beats structural purity.
 4b. **Foundations token dumps stay current:** On every **Check!** (and after any Foundations publish), with Desktop Bridge on Foundations: `figma_export_tokens` (`strategy: replace`) → `packages/timeit_ds/lib/src/tokens/figma/foundations.tokens.json`, then `npm run sync:tokens` from `packages/timeit_ds` to mirror into `src/tokens/foundations.tokens.json` (Monitor discovery path). See `packages/timeit_ds/lib/src/tokens/SOURCE.md`.
+4d. **Figma-only tokens:** `color/stage-canvas` / `color/stage-section` (`[figma-only]` in Figma; `tokens.figmaOnly` in `ds.profile.json`) stay in the DTCG dump for Monitor parity but must **not** be added to Dart. Missing Dart for those names is not drift.
 5. Product-wide rules in root `AGENTS.md` still apply (iOS/Android only, no Pomodoro, fonts, confirm outward actions).
 6. Ambiguous **New!** / **Go!**: ask. App ship = `.cursor/rules/workflow-triggers.mdc`. DS ship = DSO `ship-commands.md` for `packages/timeit_ds` / the kit — never ship a Monitor board.
 
 ## Figma Components library layout (owner rule)
 
-**Things can be too vertical** — do not default to a single tall column. Prefer width / multi-column packing.
+**Showcase ↔ Documentation must mirror.** Whatever row×column packing the component (showcase) section uses on a page, that page’s Documentation section uses the **same** packing. Do not put Docs in a 2-column grid when the showcase is 1 column (or the reverse).
 
 When adding or arranging anything in Components `Od2k1UKepsn9MCVPH6nyiu`:
 
-1. **Avoid tall vertical stacks.** Pack showcase cards and README cards into **rows / multi-column grids** (default **2 columns** for Documentation, ~32px gaps, 40px section inset). Never leave Documentation as one vertical pile. Only use a full-width row when the content needs it (e.g. button state strips, wide phase band).
+1. **Mirror packing.** Choose the showcase grid for the page first (1-column, 2-column, etc.), then pack README cards identically. Prefer multi-column when the showcase is multi-column; use 1-column when the showcase is 1-column (e.g. **Cards** = one column on both sides). Gaps ~32px, section inset ~40px. Hold packing with auto-layout Pack frames inside each section (sections themselves cannot auto-layout).
 2. **Showcase frames** (cards that hold component content) and README frames use **16px corner radius** and clip content.
 3. **Tokens live only in Foundations.** Components must not own local variable collections or duplicate local text/paint styles — bind to the published Foundations library.
 4. **Every new component** gets: (a) a showcase frame inside the page’s component section, (b) a full **component description**, (c) a matching **README · …** card (When to use / Do / Don’t / Properties / Code map) in that page’s Documentation section — same pattern as existing Buttons/Inputs docs.

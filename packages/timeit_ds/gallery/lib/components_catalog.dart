@@ -24,7 +24,7 @@ final _componentEntries = <_ComponentEntry>[
   ),
   _ComponentEntry(
     title: 'Bottom Sheet',
-    subtitle: 'Handle + optional title + body',
+    subtitle: 'New timer choices + round rename',
     builder: (_) => const _BottomSheetSpecimen(),
   ),
   _ComponentEntry(
@@ -69,7 +69,7 @@ final _componentEntries = <_ComponentEntry>[
   ),
   _ComponentEntry(
     title: 'List Row',
-    subtitle: 'Settings title + subtitle + trailing',
+    subtitle: 'Settings toggles (Sound + Timers)',
     builder: (_) => const _ListRowSpecimen(),
   ),
   _ComponentEntry(
@@ -89,7 +89,7 @@ final _componentEntries = <_ComponentEntry>[
   ),
   _ComponentEntry(
     title: 'Progress',
-    subtitle: 'Linear and circular',
+    subtitle: 'Linear, circular, run on-chrome bar',
     builder: (_) => const _ProgressSpecimen(),
   ),
   _ComponentEntry(
@@ -111,6 +111,11 @@ final _componentEntries = <_ComponentEntry>[
     title: 'Snackbar',
     subtitle: 'Transient bottom message',
     builder: (_) => const _SnackbarSpecimen(),
+  ),
+  _ComponentEntry(
+    title: 'Stepper',
+    subtitle: 'Rounds (card) + Times (inline)',
+    builder: (_) => const _StepperSpecimen(),
   ),
   _ComponentEntry(
     title: 'Switch',
@@ -183,7 +188,7 @@ class ComponentsCatalogPage extends StatelessWidget {
                   ),
                 ),
                 Icon(
-                  Icons.chevron_right,
+                  TimeItIcons.chevronRight,
                   size: TimeItSize.icon,
                   color: colors.mute,
                 ),
@@ -239,7 +244,7 @@ class _AppBarSpecimen extends StatelessWidget {
           TimeItIconButton(
             tooltip: 'Settings',
             onPressed: () {},
-            icon: Icons.settings_outlined,
+            icon: TimeItIcons.settings,
           ),
         ],
       ),
@@ -255,11 +260,13 @@ class _BottomSheetSpecimen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final mute = TimeItColorSemantic.of(Theme.of(context).brightness).mute;
     return _specimenScaffold(
       title: 'Bottom Sheet',
       children: [
+        _sectionLabel('New timer', mute),
         TimeItButton(
-          label: 'Show sheet',
+          label: 'Show new-timer sheet',
           onPressed: () {
             TimeItBottomSheet.show(
               context: context,
@@ -280,6 +287,70 @@ class _BottomSheetSpecimen extends StatelessWidget {
                   ),
                 ],
               ),
+            );
+          },
+        ),
+        _sectionLabel('Round rename', mute),
+        TimeItButton(
+          label: 'Show rename sheet',
+          variant: TimeItButtonVariant.outlined,
+          onPressed: () {
+            showModalBottomSheet<void>(
+              context: context,
+              isScrollControlled: true,
+              showDragHandle: true,
+              builder: (sheetContext) {
+                final colors =
+                    TimeItColorSemantic.of(Theme.of(sheetContext).brightness);
+                final inset = MediaQuery.viewInsetsOf(sheetContext).bottom;
+                return SafeArea(
+                  child: Padding(
+                    padding: EdgeInsets.fromLTRB(16, 0, 16, 16 + inset),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(
+                          'Round name',
+                          style: TimeItTypography.header.copyWith(fontSize: 20),
+                        ),
+                        const SizedBox(height: 12),
+                        const TimeItTextField(
+                          label: 'Name',
+                          hintText: 'Round 1',
+                          autofocus: true,
+                        ),
+                        const SizedBox(height: 16),
+                        Text(
+                          'Leave blank to use “Round 1”.',
+                          style: TimeItTypography.subtitle
+                              .copyWith(color: colors.mute),
+                        ),
+                        const SizedBox(height: 16),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: TimeItButton(
+                                label: 'Cancel',
+                                variant: TimeItButtonVariant.outlined,
+                                onPressed: () =>
+                                    Navigator.pop(sheetContext),
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: TimeItButton(
+                                label: 'Save',
+                                onPressed: () => Navigator.pop(sheetContext),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              },
             );
           },
         ),
@@ -507,7 +578,7 @@ class _IconButtonSpecimen extends StatelessWidget {
           TimeItIconButton(
             tooltip: 'Settings',
             onPressed: () {},
-            icon: Icons.settings_outlined,
+            icon: TimeItIcons.settings,
           ),
         ],
       ),
@@ -515,7 +586,7 @@ class _IconButtonSpecimen extends StatelessWidget {
         child: TimeItIconButton(
           tooltip: 'More',
           onPressed: () {},
-          icon: Icons.more_horiz,
+          icon: TimeItIcons.moreHoriz,
         ),
       ),
     );
@@ -530,21 +601,46 @@ class _ListRowSpecimen extends StatefulWidget {
 }
 
 class _ListRowSpecimenState extends State<_ListRowSpecimen> {
-  bool _on = true;
+  bool _sounds = true;
+  bool _keepScreenOn = false;
+  bool _skipLastRest = true;
 
   @override
   Widget build(BuildContext context) {
+    final mute = TimeItColorSemantic.of(Theme.of(context).brightness).mute;
     return _specimenScaffold(
       title: 'List Row',
       children: [
+        _sectionLabel('Sound', mute),
         TimeItListRow(
           title: 'Alert sounds',
           subtitle: 'Start beeps, end beeps, confirm, and workout complete',
           trailing: TimeItSwitch(
-            value: _on,
-            onChanged: (v) => setState(() => _on = v),
+            value: _sounds,
+            onChanged: (v) => setState(() => _sounds = v),
           ),
-          onTap: () => setState(() => _on = !_on),
+          onTap: () => setState(() => _sounds = !_sounds),
+        ),
+        _sectionLabel('Timers', mute),
+        TimeItListRow(
+          title: 'Keep screen on',
+          subtitle:
+              'While a workout is running or paused, don’t let the phone sleep',
+          trailing: TimeItSwitch(
+            value: _keepScreenOn,
+            onChanged: (v) => setState(() => _keepScreenOn = v),
+          ),
+          onTap: () => setState(() => _keepScreenOn = !_keepScreenOn),
+        ),
+        TimeItListRow(
+          title: 'Skip last rest',
+          subtitle:
+              'End the workout after the last work — omit a trailing rest',
+          trailing: TimeItSwitch(
+            value: _skipLastRest,
+            onChanged: (v) => setState(() => _skipLastRest = v),
+          ),
+          onTap: () => setState(() => _skipLastRest = !_skipLastRest),
         ),
       ],
     );
@@ -618,8 +714,8 @@ class _PhaseRowSpecimen extends StatelessWidget {
             children: [
               TimeItPhaseRow(
                 phase: TimeItPhase.standby,
-                durationLabel: '0:10',
-                showDragHandle: false,
+                durationLabel: '10s',
+                dragIndex: 0,
                 showDividerBelow: true,
                 onPhaseTap: () {},
                 onDurationTap: () {},
@@ -627,8 +723,8 @@ class _PhaseRowSpecimen extends StatelessWidget {
               ),
               TimeItPhaseRow(
                 phase: TimeItPhase.work,
-                durationLabel: '0:40',
-                showDragHandle: false,
+                durationLabel: '40s',
+                dragIndex: 1,
                 showDividerBelow: true,
                 onPhaseTap: () {},
                 onDurationTap: () {},
@@ -636,8 +732,8 @@ class _PhaseRowSpecimen extends StatelessWidget {
               ),
               TimeItPhaseRow(
                 phase: TimeItPhase.rest,
-                durationLabel: '0:20',
-                showDragHandle: false,
+                durationLabel: '20s',
+                dragIndex: 2,
                 onPhaseTap: () {},
                 onDurationTap: () {},
                 onDelete: () {},
@@ -656,21 +752,32 @@ class _ProgressSpecimen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final mute = TimeItColorSemantic.of(Theme.of(context).brightness).mute;
+    final work = TimeItColorSemantic.of(Theme.of(context).brightness).phaseWork;
     return _specimenScaffold(
       title: 'Progress',
       children: [
-        _sectionLabel('Linear', mute),
+        _sectionLabel('Linear (determinate)', mute),
         const TimeItProgress(
           type: TimeItProgressType.linear,
           value: 0.35,
         ),
-        _sectionLabel('Circular', mute),
+        const SizedBox(height: TimeItSpace.gapDefault),
+        _sectionLabel('Circular (indeterminate — Home loading)', mute),
         const Center(
           child: TimeItProgress(type: TimeItProgressType.circular),
         ),
-        _sectionLabel('On chrome (run bar)', mute),
+        const SizedBox(height: TimeItSpace.gapDefault),
+        _sectionLabel('Circular (determinate)', mute),
+        const Center(
+          child: TimeItProgress(
+            type: TimeItProgressType.circular,
+            value: 0.35,
+          ),
+        ),
+        const SizedBox(height: TimeItSpace.gapDefault),
+        _sectionLabel('On chrome (run phase bar)', mute),
         ColoredBox(
-          color: TimeItColorSemantic.of(Theme.of(context).brightness).phaseWork,
+          color: work,
           child: const Padding(
             padding: EdgeInsets.all(TimeItSpace.insetMd),
             child: TimeItProgress(
@@ -708,12 +815,12 @@ class _SegmentedSpecimen extends StatelessWidget {
                 ButtonSegment(
                   value: ThemeMode.light,
                   label: Text('Light'),
-                  icon: Icon(Icons.light_mode_outlined),
+                  icon: Icon(TimeItIcons.lightMode),
                 ),
                 ButtonSegment(
                   value: ThemeMode.dark,
                   label: Text('Dark'),
-                  icon: Icon(Icons.dark_mode_outlined),
+                  icon: Icon(TimeItIcons.darkMode),
                 ),
               ],
               selected: {mode},
@@ -798,6 +905,46 @@ class _SnackbarSpecimen extends StatelessWidget {
               message: 'Add at least one phase.',
             );
           },
+        ),
+      ],
+    );
+  }
+}
+
+class _StepperSpecimen extends StatefulWidget {
+  const _StepperSpecimen();
+
+  @override
+  State<_StepperSpecimen> createState() => _StepperSpecimenState();
+}
+
+class _StepperSpecimenState extends State<_StepperSpecimen> {
+  int _rounds = 8;
+  int _times = 3;
+
+  @override
+  Widget build(BuildContext context) {
+    final mute = TimeItColorSemantic.of(Theme.of(context).brightness).mute;
+    return _specimenScaffold(
+      title: 'Stepper',
+      children: [
+        _sectionLabel('Card — Simple editor Rounds', mute),
+        TimeItStepper(
+          label: 'Rounds',
+          value: _rounds,
+          onNudge: (v) => setState(() => _rounds = v),
+          onPick: () {},
+        ),
+        const SizedBox(height: TimeItSpace.gapDefault),
+        _sectionLabel('Inline — Advanced round Times', mute),
+        TimeItCard(
+          child: TimeItStepper(
+            layout: TimeItStepperLayout.inline,
+            label: 'Times',
+            value: _times,
+            onNudge: (v) => setState(() => _times = v),
+            onPick: () {},
+          ),
         ),
       ],
     );

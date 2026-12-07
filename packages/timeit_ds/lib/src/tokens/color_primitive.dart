@@ -36,4 +36,7 @@ abstract final class TimeItColorPrimitive {
   static final hoverOnAccent = timeitHex('#FFFFFF24');
   static final pressOnSurface = timeitHex('#AF4D0033');
   static final hoverOnSurface = timeitHex('#AF4D001A');
+  /// Modal barrier behind sheets/dialogs — black @ 54% (`Colors.black54`).
+  /// Figma `color/overlay/scrim`.
+  static final scrim = timeitHex('#0000008A');
 }

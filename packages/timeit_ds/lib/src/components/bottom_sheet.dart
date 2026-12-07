@@ -28,6 +28,7 @@ class TimeItBottomSheet extends StatelessWidget {
     return showModalBottomSheet<T>(
       context: context,
       backgroundColor: colors.sheetBackground,
+      barrierColor: colors.sheetScrim,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
           top: Radius.circular(TimeItSize.sheetRadius),

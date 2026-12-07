@@ -11,7 +11,7 @@
   "props": [],
   "behaviors": [],
   "docs": {
-    "summary": "Flutter showModalBottomSheet patterns — coded as TimeItBottomSheet content.",
+    "summary": "Flutter TimeItBottomSheet — pad fromLTRB(8,12,8,20), handle 36×4, optional Hepta title. Barrier uses `sheet/color/scrim` → semantic `color/scrim` (black @ 54%). Figma `14:261` aligned 2026-12-06.",
     "whenToUse": [
       "Create flows and short choice lists (new timer, wheel-picker host)."
     ],
@@ -26,11 +26,14 @@
     "do": [
       "Top corners only (sheet radius 16).",
       "Handle + title + Sheet Option rows.",
-      "Use sheet size/color tokens."
+      "Match Home new-timer padding — not a generic 16 inset.",
+      "Use tokenized scrim (`sheet/color/scrim`) between sheet and screen — not a raw black overlay."
     ],
     "dont": [
+      "Use a generic 16 inset — pad is fromLTRB(8,12,8,20).",
       "Put primary CTAs above the handle.",
-      "Use as a full-screen route replacement without a dismiss path."
+      "Use as a full-screen route replacement without a dismiss path.",
+      "Hardcode barrierColor — use `sheet/color/scrim` / `TimeItColorComponent.sheetScrim`."
     ],
     "related": [
       "SheetOption",

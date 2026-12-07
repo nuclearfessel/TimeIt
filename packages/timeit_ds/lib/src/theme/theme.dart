@@ -66,6 +66,7 @@ abstract final class TimeItTheme {
         surface: colors.surface,
         onSurface: colors.fg,
         outline: colors.line,
+        scrim: colors.scrim,
       ),
       textTheme: theme,
       primaryTextTheme: textTheme(colors.onAccent),
@@ -77,8 +78,21 @@ abstract final class TimeItTheme {
         centerTitle: false,
         titleTextStyle: TimeItTypography.header.copyWith(color: colors.fg),
         toolbarTextStyle: TimeItTypography.body.copyWith(color: colors.fg),
-        iconTheme: IconThemeData(color: colors.fg, size: TimeItSize.icon),
-        actionsIconTheme: IconThemeData(color: colors.fg, size: TimeItSize.icon),
+        iconTheme: IconThemeData(
+          color: colors.fg,
+          size: TimeItSize.icon,
+          weight: 300,
+        ),
+        actionsIconTheme: IconThemeData(
+          color: colors.fg,
+          size: TimeItSize.icon,
+          weight: 300,
+        ),
+      ),
+      iconTheme: IconThemeData(
+        color: colors.fg,
+        size: TimeItSize.icon,
+        weight: 300,
       ),
       cardTheme: CardThemeData(
         color: colors.surface,
@@ -213,6 +227,7 @@ abstract final class TimeItTheme {
       ),
       bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: colors.surface,
+        modalBarrierColor: colors.scrim,
         elevation: 0,
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(
@@ -295,7 +310,6 @@ abstract final class TimeItTheme {
         trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
         trackOutlineWidth: const WidgetStatePropertyAll(TimeItBorder.widthNone),
       ),
-      iconTheme: IconThemeData(color: colors.fg, size: TimeItSize.icon),
       visualDensity: VisualDensity.standard,
       materialTapTargetSize: MaterialTapTargetSize.padded,
       // Keep Material page transitions; spacing tokens live on widgets.

@@ -49,6 +49,7 @@ class TimeItColorComponent {
     required this.dropdownBorder,
     required this.dropdownLabel,
     required this.sheetBackground,
+    required this.sheetScrim,
     required this.sheetHandle,
     required this.sheetTitle,
     required this.sheetMuted,
@@ -57,6 +58,7 @@ class TimeItColorComponent {
     required this.sheetOptionTitle,
     required this.sheetOptionSubtitle,
     required this.dialogBackground,
+    required this.dialogScrim,
     required this.dialogTitle,
     required this.dialogBody,
     required this.snackbarBackground,
@@ -111,6 +113,8 @@ class TimeItColorComponent {
   final Color dropdownBorder;
   final Color dropdownLabel;
   final Color sheetBackground;
+  /// Modal barrier behind the sheet — `sheet/color/scrim`.
+  final Color sheetScrim;
   final Color sheetHandle;
   final Color sheetTitle;
   final Color sheetMuted;
@@ -119,6 +123,8 @@ class TimeItColorComponent {
   final Color sheetOptionTitle;
   final Color sheetOptionSubtitle;
   final Color dialogBackground;
+  /// Modal barrier behind the dialog — `dialog/color/scrim`.
+  final Color dialogScrim;
   final Color dialogTitle;
   final Color dialogBody;
   final Color snackbarBackground;
@@ -175,6 +181,7 @@ class TimeItColorComponent {
       dropdownBorder: s.line,
       dropdownLabel: s.fg,
       sheetBackground: s.surface,
+      sheetScrim: s.scrim,
       sheetHandle: s.line,
       sheetTitle: s.fg,
       sheetMuted: s.mute,
@@ -183,6 +190,7 @@ class TimeItColorComponent {
       sheetOptionTitle: s.fg,
       sheetOptionSubtitle: s.mute,
       dialogBackground: s.surface,
+      dialogScrim: s.scrim,
       dialogTitle: s.fg,
       dialogBody: s.mute,
       snackbarBackground: s.surface,

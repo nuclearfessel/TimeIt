@@ -66,12 +66,12 @@ final _entries = <_Entry>[
   ),
   _Entry(
     title: 'Settings rows',
-    subtitle: 'List row, slider, dropdown (as Settings)',
+    subtitle: 'Sound + Timers (Keep screen on, Skip last rest)',
     builder: (_) => const _SettingsPage(),
   ),
   _Entry(
-    title: 'Editor — phase stack',
-    subtitle: 'Reorderable phase rows',
+    title: 'Editor — Advanced round',
+    subtitle: 'Phase stack + tap name to rename (sheet)',
     builder: (_) => const _EditorPhasesPage(),
   ),
   _Entry(
@@ -178,7 +178,7 @@ class _GalleryLinkCard extends StatelessWidget {
             ),
           ),
           Icon(
-            Icons.chevron_right,
+            TimeItIcons.chevronRight,
             size: TimeItSize.icon,
             color: colors.mute,
           ),
@@ -202,7 +202,7 @@ class _HomeEmptyPage extends StatelessWidget {
           TimeItIconButton(
             tooltip: 'Settings',
             onPressed: () {},
-            icon: Icons.settings_outlined,
+            icon: TimeItIcons.settings,
           ),
         ],
       ),
@@ -235,7 +235,7 @@ class _HomeListPage extends StatelessWidget {
           TimeItIconButton(
             tooltip: 'Settings',
             onPressed: () {},
-            icon: Icons.settings_outlined,
+            icon: TimeItIcons.settings,
           ),
         ],
       ),
@@ -335,12 +335,12 @@ class _TimerListCard extends StatelessWidget {
           TimeItIconButton(
             tooltip: 'Edit',
             onPressed: () {},
-            icon: Icons.edit_outlined,
+            icon: TimeItIcons.edit,
           ),
           TimeItIconButton(
             tooltip: 'Delete',
             onPressed: () {},
-            icon: Icons.delete_outline,
+            icon: TimeItIcons.delete,
           ),
         ],
       ),
@@ -427,7 +427,7 @@ class _RunTimerPane extends StatelessWidget {
           children: [
             TimeItIconButton(
               onPressed: () => Navigator.pop(context),
-              icon: Icons.close,
+              icon: TimeItIcons.close,
               color: onBg,
             ),
             Expanded(
@@ -634,6 +634,8 @@ class _SettingsPage extends StatefulWidget {
 class _SettingsPageState extends State<_SettingsPage> {
   bool _sounds = true;
   bool _vibrate = false;
+  bool _keepScreenOn = false;
+  bool _skipLastRest = true;
   double _startBeeps = 3;
   double _endBeeps = 1;
   String _startTone = 'Beep';
@@ -717,6 +719,32 @@ class _SettingsPageState extends State<_SettingsPage> {
           ),
           const SizedBox(height: TimeItSpace.s7),
           Text(
+            'Timers',
+            style: TimeItTypography.title,
+          ),
+          const SizedBox(height: TimeItSpace.gapTight),
+          TimeItListRow(
+            title: 'Keep screen on',
+            subtitle:
+                'While a workout is running or paused, don’t let the phone sleep',
+            trailing: TimeItSwitch(
+              value: _keepScreenOn,
+              onChanged: (v) => setState(() => _keepScreenOn = v),
+            ),
+            onTap: () => setState(() => _keepScreenOn = !_keepScreenOn),
+          ),
+          TimeItListRow(
+            title: 'Skip last rest',
+            subtitle:
+                'End the workout after the last work — omit a trailing rest',
+            trailing: TimeItSwitch(
+              value: _skipLastRest,
+              onChanged: (v) => setState(() => _skipLastRest = v),
+            ),
+            onTap: () => setState(() => _skipLastRest = !_skipLastRest),
+          ),
+          const SizedBox(height: TimeItSpace.s7),
+          Text(
             'Loading',
             style: TimeItTypography.title,
           ),
@@ -748,54 +776,206 @@ class _EditorPhasesPage extends StatefulWidget {
 }
 
 class _EditorPhasesPageState extends State<_EditorPhasesPage> {
+  /// Empty name → display “Round 1” (same fallback as the app).
+  String _roundName = '';
   final _rows = <(TimeItPhase, String)>[
-    (TimeItPhase.standby, '0:10'),
-    (TimeItPhase.work, '0:45'),
-    (TimeItPhase.rest, '0:15'),
+    (TimeItPhase.standby, '10s'),
+    (TimeItPhase.work, '45s'),
+    (TimeItPhase.rest, '15s'),
   ];
+
+  String get _roundTitle {
+    final trimmed = _roundName.trim();
+    return trimmed.isEmpty ? 'Round 1' : trimmed;
+  }
+
+  Future<void> _renameRound() async {
+    final next = await showModalBottomSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (_) => _GalleryRoundNameSheet(
+        initialName: _roundName,
+        placeholder: 'Round 1',
+      ),
+    );
+    if (next == null || !mounted) return;
+    setState(() => _roundName = next.trim());
+  }
 
   @override
   Widget build(BuildContext context) {
+    final colors = TimeItColorSemantic.of(Theme.of(context).brightness);
+
     return Scaffold(
       appBar: const TimeItAppBar(title: 'Edit timer'),
       body: ListView(
         padding: const EdgeInsets.all(TimeItSpace.insetScreen),
         children: [
           Text(
-            'Phases',
-            style: TimeItTypography.title,
+            'Advanced round — tap the name to rename',
+            style: TimeItTypography.subtitle.copyWith(color: colors.mute),
           ),
           const SizedBox(height: TimeItSpace.gapDefault),
           TimeItCard(
-            padding: EdgeInsets.zero,
-            child: ReorderableListView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              // Row already has a left drag handle; desktop default adds a second on the right.
-              buildDefaultDragHandles: false,
-              itemCount: _rows.length,
-              onReorderItem: (oldIndex, newIndex) {
-                setState(() {
-                  final item = _rows.removeAt(oldIndex);
-                  _rows.insert(newIndex, item);
-                });
-              },
-              itemBuilder: (context, index) {
-                final row = _rows[index];
-                return TimeItPhaseRow(
-                  key: ValueKey('phase-$index-${row.$1.name}'),
-                  phase: row.$1,
-                  durationLabel: row.$2,
-                  dragIndex: index,
-                  showDividerBelow: index < _rows.length - 1,
-                  onPhaseTap: () {},
-                  onDurationTap: () {},
-                  onDelete: () => setState(() => _rows.removeAt(index)),
-                );
-              },
+            padding: const EdgeInsets.fromLTRB(8, 10, 8, 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                InkWell(
+                  onTap: _renameRound,
+                  borderRadius: TimeItRadius.control,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      vertical: 6,
+                      horizontal: 4,
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            _roundTitle,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TimeItTypography.header.copyWith(
+                              fontSize: 18,
+                            ),
+                          ),
+                        ),
+                        Icon(
+                          TimeItIcons.edit,
+                          size: 18,
+                          color: colors.mute,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: TimeItSpace.gapDefault),
+                Text(
+                  'Phases',
+                  style: TimeItTypography.title,
+                ),
+                const SizedBox(height: TimeItSpace.gapTight),
+                TimeItCard(
+                  padding: EdgeInsets.zero,
+                  child: ReorderableListView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    buildDefaultDragHandles: false,
+                    itemCount: _rows.length,
+                    onReorderItem: (oldIndex, newIndex) {
+                      setState(() {
+                        final item = _rows.removeAt(oldIndex);
+                        _rows.insert(newIndex, item);
+                      });
+                    },
+                    itemBuilder: (context, index) {
+                      final row = _rows[index];
+                      return TimeItPhaseRow(
+                        key: ValueKey('phase-$index-${row.$1.name}'),
+                        phase: row.$1,
+                        durationLabel: row.$2,
+                        dragIndex: index,
+                        showDividerBelow: index < _rows.length - 1,
+                        onPhaseTap: () {},
+                        onDurationTap: () {},
+                        onDelete: () => setState(() => _rows.removeAt(index)),
+                      );
+                    },
+                  ),
+                ),
+              ],
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Mirrors the app’s advanced round rename sheet (field + Save).
+class _GalleryRoundNameSheet extends StatefulWidget {
+  const _GalleryRoundNameSheet({
+    required this.initialName,
+    required this.placeholder,
+  });
+
+  final String initialName;
+  final String placeholder;
+
+  @override
+  State<_GalleryRoundNameSheet> createState() => _GalleryRoundNameSheetState();
+}
+
+class _GalleryRoundNameSheetState extends State<_GalleryRoundNameSheet> {
+  late final TextEditingController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(text: widget.initialName);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _save() => Navigator.of(context).pop(_controller.text);
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = TimeItColorSemantic.of(Theme.of(context).brightness);
+    final inset = MediaQuery.viewInsetsOf(context).bottom;
+
+    return SafeArea(
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(16, 0, 16, 16 + inset),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              'Round name',
+              style: TimeItTypography.header.copyWith(fontSize: 20),
+            ),
+            const SizedBox(height: 12),
+            TimeItTextField(
+              controller: _controller,
+              label: 'Name',
+              hintText: widget.placeholder,
+              autofocus: true,
+              textInputAction: TextInputAction.done,
+              onSubmitted: (_) => _save(),
+            ),
+            const SizedBox(height: 16),
+            Text(
+              'Leave blank to use “${widget.placeholder}”.',
+              style: TimeItTypography.subtitle.copyWith(color: colors.mute),
+            ),
+            const SizedBox(height: 16),
+            Row(
+              children: [
+                Expanded(
+                  child: TimeItButton(
+                    label: 'Cancel',
+                    variant: TimeItButtonVariant.outlined,
+                    onPressed: () => Navigator.of(context).pop(),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: TimeItButton(
+                    label: 'Save',
+                    onPressed: _save,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

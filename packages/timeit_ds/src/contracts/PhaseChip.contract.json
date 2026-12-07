@@ -6,7 +6,14 @@
   "figma": {
     "source": "figma",
     "fileKey": "Od2k1UKepsn9MCVPH6nyiu",
-    "nodeId": "1:172"
+    "nodeId": "1:172",
+    "related": [
+      {
+        "role": "inactive",
+        "nodeId": "27:427",
+        "name": "Phase Chip / Inactive"
+      }
+    ]
   },
   "props": [],
   "behaviors": [
@@ -15,7 +22,7 @@
     "disabled"
   ],
   "docs": {
-    "summary": "Flutter TimeItPhaseChip — lib/src/components/phase_chip.dart. Inactive master: 1:146.",
+    "summary": "Flutter TimeItPhaseChip — lib/src/components/phase_chip.dart. Active set `1:172`; Inactive set `27:427` (phase-colored border).",
     "whenToUse": [
       "Add-phase controls and phase filters."
     ],
@@ -26,10 +33,12 @@
       "Label is phase name by default."
     ],
     "do": [
-      "Use phase semantic colors from Foundations."
+      "Use phase semantic colors from Foundations.",
+      "Active: Semibold 14 on phase fill; Inactive: surface + phase-colored border (not neutral line)."
     ],
     "dont": [
-      "Invent a fourth phase without updating Foundations."
+      "Invent a fourth phase without updating Foundations.",
+      "Use a neutral gray stroke on Inactive — border must be phase-colored."
     ],
     "related": [
       "PhaseBand",

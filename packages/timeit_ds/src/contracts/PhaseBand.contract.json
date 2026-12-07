@@ -14,7 +14,7 @@
     "focus-visible"
   ],
   "docs": {
-    "summary": "Flutter TimeItPhaseBand — lib/src/components/phase_band.dart.",
+    "summary": "Flutter TimeItPhaseBand — minHeight 120, phase label + digits at fontSize 40. Figma set digits aligned to 40 (2026-12-06).",
     "whenToUse": [
       "Run screen phase background / phase preview blocks."
     ],
@@ -25,10 +25,12 @@
       "On-phase text stays white for contrast on phase fills."
     ],
     "do": [
-      "Honor TimeItSize.phaseBandMinHeight."
+      "Honor TimeItSize.phaseBandMinHeight.",
+      "Digits follow TimeItTypography.digitsSm @ 40 — not 48."
     ],
     "dont": [
-      "Use Soft elevation on the run band."
+      "Use Soft elevation on the run band.",
+      "Scale specimen digits to marketing sizes in the library master."
     ],
     "related": [
       "TimerDigits",

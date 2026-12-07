@@ -9,6 +9,7 @@ export 'color_component.dart';
 export 'color_primitive.dart';
 export 'color_semantic.dart';
 export 'effects.dart';
+export 'icons.dart';
 export 'radius.dart';
 export 'size_component.dart';
 export 'space.dart';

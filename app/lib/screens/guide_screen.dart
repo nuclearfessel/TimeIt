@@ -543,7 +543,7 @@ class _JumpSelectState extends State<_JumpSelect> {
                     ),
                   ),
                 ),
-                icon: Icon(Icons.expand_more, color: colors.mute),
+                icon: Icon(TimeItIcons.expandMore, color: colors.mute),
                 dropdownColor: colors.surface,
                 items: [
                   for (final s in _sections)

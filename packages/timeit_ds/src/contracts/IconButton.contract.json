@@ -6,7 +6,7 @@
   "figma": {
     "source": "figma",
     "fileKey": "Od2k1UKepsn9MCVPH6nyiu",
-    "nodeId": "3:56"
+    "nodeId": "27:296"
   },
   "props": [],
   "behaviors": [
@@ -34,7 +34,8 @@
     ],
     "related": [
       "Button",
-      "AppBar"
+      "AppBar",
+      "Stepper"
     ]
   },
   "storybook": {

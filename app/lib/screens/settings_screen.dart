@@ -48,12 +48,12 @@ class SettingsScreen extends StatelessWidget {
                   ButtonSegment(
                     value: AppAppearance.light,
                     label: Text('Light'),
-                    icon: Icon(Icons.light_mode_outlined),
+                    icon: Icon(TimeItIcons.lightMode),
                   ),
                   ButtonSegment(
                     value: AppAppearance.dark,
                     label: Text('Dark'),
-                    icon: Icon(Icons.dark_mode_outlined),
+                    icon: Icon(TimeItIcons.darkMode),
                   ),
                 ],
                 selected: {settings.appearance},
@@ -259,7 +259,7 @@ class _AboutCard extends StatelessWidget {
               label: 'User guide',
               variant: TimeItButtonVariant.text,
               compact: true,
-              icon: const Icon(Icons.menu_book_outlined, size: 20),
+              icon: const Icon(TimeItIcons.guide, size: 20),
               onPressed: () => _openGuide(context),
             ),
           ),

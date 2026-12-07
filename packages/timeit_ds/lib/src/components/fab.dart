@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../tokens/color_semantic.dart';
+import '../tokens/icons.dart';
 import '../tokens/radius.dart';
 import '../tokens/size_component.dart';
 import '../tokens/typography.dart';
@@ -13,7 +14,7 @@ class TimeItFabExtended extends StatelessWidget {
     super.key,
     required this.label,
     required this.onPressed,
-    this.icon = Icons.add,
+    this.icon = TimeItIcons.add,
   });
 
   final String label;
@@ -36,7 +37,7 @@ class TimeItFabExtended extends StatelessWidget {
         horizontal: TimeItSize.fabPaddingX,
       ),
       extendedIconLabelSpacing: TimeItSize.fabGap,
-      icon: Icon(icon, weight: 700),
+      icon: Icon(icon, weight: 300),
       label: Text(
         label,
         style: TimeItTypography.button.copyWith(
