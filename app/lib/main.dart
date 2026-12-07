@@ -47,6 +47,9 @@ class TimeItApp extends StatelessWidget {
           darkTheme: AppTheme.dark(),
           // Explicit Light/Dark only — never ThemeMode.system.
           themeMode: settings.appearance.themeMode,
+          // Instant swap — ThemeData.lerp flips brightness mid-tween and makes
+          // Dark→Light on the Appearance control look broken.
+          themeAnimationDuration: Duration.zero,
           home: HomeScreen(store: timers, settings: settings),
         );
       },
