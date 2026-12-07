@@ -117,5 +117,4 @@ Full detail: `.cursor/rules/workflow-triggers.mdc`.
 - Skip with owner scope: `docs only` / `no release builds` / `no TestFlight`.
 
 ## Suggested next steps
-- Local DS package + app screen adoption is on `feature-update-fixes` (uncommitted until owner **`Go!`**). Figma Product user flow left as restored — do not gut-rebuild for library wiring.
-- Optional: device smoke of adopted screens; then **`Go!`** to ship.
+_(none — v1.1.6 shipped; TestFlight Actions kicked off 2026-12-06)_
