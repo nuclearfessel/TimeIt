@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:timeit_ds/timeit_ds.dart';
 
+import 'components_catalog.dart';
+
 void main() => runApp(const TimeItDsGalleryApp());
 
 class TimeItDsGalleryApp extends StatelessWidget {
@@ -81,53 +83,97 @@ class GalleryHome extends StatelessWidget {
       appBar: TimeItAppBar(
         titleWidget: TimeItBrand.appBarTitle(name: 'DS Gallery'),
       ),
-      body: ListView.separated(
+      body: ListView(
         padding: const EdgeInsets.fromLTRB(
           TimeItSpace.insetScreen,
           TimeItSpace.gapDefault,
           TimeItSpace.insetScreen,
           TimeItSpace.gapSection,
         ),
-        itemCount: _entries.length,
-        separatorBuilder: (_, _) =>
-            const SizedBox(height: TimeItSpace.s2 + 2),
-        itemBuilder: (context, i) {
-          final e = _entries[i];
-          return TimeItCard(
+        children: [
+          _sectionHeading('Components', colors.mute),
+          const SizedBox(height: TimeItSpace.gapTight),
+          _GalleryLinkCard(
+            title: 'Components',
+            subtitle: 'Individual component specimens',
+            colors: colors,
             onTap: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: e.builder),
+              MaterialPageRoute(
+                builder: (_) => const ComponentsCatalogPage(),
+              ),
             ),
-            padding: const EdgeInsets.fromLTRB(
-              TimeItSize.cardPadding,
-              TimeItSize.sheetOptionPaddingY,
-              TimeItSpace.gapDefault,
-              TimeItSize.sheetOptionPaddingY,
+          ),
+          const SizedBox(height: TimeItSpace.gapSection),
+          _sectionHeading('Screens', colors.mute),
+          const SizedBox(height: TimeItSpace.gapTight),
+          for (var i = 0; i < _entries.length; i++) ...[
+            if (i > 0) const SizedBox(height: TimeItSpace.s2 + 2),
+            _GalleryLinkCard(
+              title: _entries[i].title,
+              subtitle: _entries[i].subtitle,
+              colors: colors,
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: _entries[i].builder),
+              ),
             ),
-            child: Row(
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+Widget _sectionHeading(String label, Color mute) {
+  return Text(
+    label,
+    style: TimeItTypography.subtitle.copyWith(color: mute),
+  );
+}
+
+class _GalleryLinkCard extends StatelessWidget {
+  const _GalleryLinkCard({
+    required this.title,
+    required this.subtitle,
+    required this.colors,
+    required this.onTap,
+  });
+
+  final String title;
+  final String subtitle;
+  final TimeItColorSemantic colors;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return TimeItCard(
+      onTap: onTap,
+      padding: const EdgeInsets.fromLTRB(
+        TimeItSize.cardPadding,
+        TimeItSize.sheetOptionPaddingY,
+        TimeItSpace.gapDefault,
+        TimeItSize.sheetOptionPaddingY,
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(e.title, style: TimeItTypography.title),
-                      const SizedBox(height: TimeItSpace.gapTight),
-                      Text(
-                        e.subtitle,
-                        style: TimeItTypography.subtitle
-                            .copyWith(color: colors.mute),
-                      ),
-                    ],
-                  ),
-                ),
-                Icon(
-                  Icons.chevron_right,
-                  size: TimeItSize.icon,
-                  color: colors.mute,
+                Text(title, style: TimeItTypography.title),
+                const SizedBox(height: TimeItSpace.gapTight),
+                Text(
+                  subtitle,
+                  style: TimeItTypography.subtitle.copyWith(color: colors.mute),
                 ),
               ],
             ),
-          );
-        },
+          ),
+          Icon(
+            Icons.chevron_right,
+            size: TimeItSize.icon,
+            color: colors.mute,
+          ),
+        ],
       ),
     );
   }
