@@ -201,7 +201,7 @@ class SettingsScreen extends StatelessWidget {
 class _AboutCard extends StatelessWidget {
   const _AboutCard();
 
-  static const _versionLabel = 'v1.1.7';
+  static const _versionLabel = 'v1.1.8';
 
   void _openGuide(BuildContext context) {
     Navigator.of(context).push(

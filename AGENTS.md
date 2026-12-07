@@ -117,4 +117,4 @@ Full detail: `.cursor/rules/workflow-triggers.mdc`.
 - Skip with owner scope: `docs only` / `no release builds` / `no TestFlight`.
 
 ## Suggested next steps
-_(none — v1.1.7 shipped)_
+_(none — v1.1.8 shipped)_
