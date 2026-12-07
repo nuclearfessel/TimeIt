@@ -63,18 +63,12 @@ class TimeItTextField extends StatelessWidget {
       keyboardType: keyboardType,
       textInputAction: textInputAction,
       inputFormatters: inputFormatters,
-      style: style ??
-          TextStyle(
-            fontFamily: TimeItTypography.familyBody,
-            fontWeight: TimeItTypography.weightMedium,
-            fontSize: TimeItTypography.sizeMd,
-            color: colors.fg,
-          ),
+      style: style ?? TimeItTypography.body.copyWith(color: colors.fg),
       cursorColor: colors.accent,
       decoration: InputDecoration(
         labelText: label,
         hintText: hintText,
-        hintStyle: TextStyle(color: colors.mute),
+        hintStyle: TimeItTypography.body.copyWith(color: colors.mute),
         filled: fillColor != null,
         fillColor: fillColor,
         contentPadding: EdgeInsets.symmetric(

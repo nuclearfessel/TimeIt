@@ -52,8 +52,7 @@ class TimeItPhaseChip extends StatelessWidget {
       child: Text(
         text,
         softWrap: false,
-        style: TextStyle(
-          fontFamily: TimeItTypography.familyBody,
+        style: TimeItTypography.body.copyWith(
           fontWeight: TimeItTypography.weightSemibold,
           fontSize: 14,
           height: 1.2,

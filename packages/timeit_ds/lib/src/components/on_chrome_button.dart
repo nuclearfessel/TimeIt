@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../tokens/border.dart';
+import '../tokens/color_semantic.dart';
 import '../tokens/radius.dart';
+import '../tokens/size_component.dart';
 import '../tokens/typography.dart';
 
 enum TimeItOnChromeButtonVariant { filled, outlined }
@@ -8,8 +11,9 @@ enum TimeItOnChromeButtonVariant { filled, outlined }
 /// Run-screen controls drawn on a phase-colored (or complete) field.
 ///
 /// Visual contract is the shipped run chrome: primary is inverted fill
-/// ([onChrome] background, black label, Hepta); secondary is outline + label
+/// ([onChrome] background, ink label, Hepta); secondary is outline + label
 /// in [onChrome]. Not the default semantic [TimeItButton].
+/// Figma: Button / On Chrome.
 class TimeItOnChromeButton extends StatelessWidget {
   const TimeItOnChromeButton({
     super.key,
@@ -17,7 +21,7 @@ class TimeItOnChromeButton extends StatelessWidget {
     required this.onChrome,
     required this.onPressed,
     this.variant = TimeItOnChromeButtonVariant.filled,
-    this.height = 56,
+    this.height = TimeItSize.onChromeHeight,
     this.expanded = false,
   });
 
@@ -31,6 +35,7 @@ class TimeItOnChromeButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final enabled = onPressed != null;
+    final ink = TimeItColorSemantic.onChromeInk;
     final shape = RoundedRectangleBorder(borderRadius: TimeItRadius.control);
 
     final Widget button = switch (variant) {
@@ -38,24 +43,20 @@ class TimeItOnChromeButton extends StatelessWidget {
           onPressed: onPressed,
           style: FilledButton.styleFrom(
             backgroundColor: onChrome,
-            foregroundColor: Colors.black,
+            foregroundColor: ink,
             disabledBackgroundColor: onChrome.withValues(alpha: 0.4),
-            disabledForegroundColor: Colors.black.withValues(alpha: 0.7),
+            disabledForegroundColor: ink.withValues(alpha: 0.7),
             minimumSize: Size(0, height),
             shape: shape,
-            textStyle: TextStyle(
-              fontFamily: TimeItTypography.familyDisplay,
-              fontSize: height >= 64 ? 20 : 18,
-              fontWeight: TimeItTypography.weightSemibold,
-            ),
+            textStyle: TimeItTypography.onChromePrimary(height: height),
           ).copyWith(
             overlayColor: WidgetStateProperty.resolveWith((states) {
               if (states.contains(WidgetState.pressed)) {
-                return Colors.black.withValues(alpha: 0.18);
+                return ink.withValues(alpha: 0.18);
               }
               if (states.contains(WidgetState.hovered) ||
                   states.contains(WidgetState.focused)) {
-                return Colors.black.withValues(alpha: 0.08);
+                return ink.withValues(alpha: 0.08);
               }
               return null;
             }),
@@ -75,18 +76,14 @@ class TimeItOnChromeButton extends StatelessWidget {
                 decoration: BoxDecoration(
                   borderRadius: TimeItRadius.control,
                   border: Border.all(
-                    // Same as shipped run chrome: outline sits at 0.55 alpha.
                     color: onChrome.withValues(alpha: 0.55),
+                    width: TimeItBorder.onChrome,
                   ),
                 ),
                 child: Center(
                   child: Text(
                     label,
-                    style: TextStyle(
-                      fontFamily: TimeItTypography.familyBody,
-                      fontSize: 16,
-                      fontWeight: TimeItTypography.weightBold,
-                      letterSpacing: 0.2,
+                    style: TimeItTypography.onChromeSecondary.copyWith(
                       color: onChrome.withValues(alpha: enabled ? 1 : 0.4),
                     ),
                   ),

@@ -1,0 +1,43 @@
+{
+  "name": "Snackbar",
+  "opsStatus": "accepted",
+  "taxonomy": "molecule",
+  "summary": "Short transient confirmation with optional single action.",
+  "figma": {
+    "source": "figma",
+    "fileKey": "Od2k1UKepsn9MCVPH6nyiu",
+    "nodeId": "14:308"
+  },
+  "props": [],
+  "behaviors": [],
+  "docs": {
+    "summary": "Flutter SnackBar — coded as TimeItSnackbar helpers / theme.",
+    "whenToUse": [
+      "After deletes or saves that can undo."
+    ],
+    "whenNotToUse": [
+      "Errors that need a Dialog.",
+      "Multi-step choice menus — use Bottom Sheet."
+    ],
+    "a11y": [
+      "Message is announced as a live region / SnackBar.",
+      "Optional action has an explicit verb."
+    ],
+    "do": [
+      "One line message.",
+      "Optional single action.",
+      "Use snackbar size/color tokens."
+    ],
+    "dont": [
+      "Stack multiple snackbars.",
+      "Put long paragraphs in the message."
+    ],
+    "related": [
+      "Dialog",
+      "BottomSheet"
+    ]
+  },
+  "storybook": {
+    "title": "Components/Snackbar"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "name": "PhaseRow",
+  "opsStatus": "accepted",
+  "taxonomy": "molecule",
+  "summary": "Editor phase list row — color swatch, name, duration, and quiet reorder affordance.",
+  "figma": {
+    "source": "figma",
+    "fileKey": "Od2k1UKepsn9MCVPH6nyiu",
+    "nodeId": "14:373"
+  },
+  "props": [],
+  "behaviors": [
+    "hover",
+    "focus-visible",
+    "disabled"
+  ],
+  "docs": {
+    "summary": "Flutter editor phase list row — coded as TimeItPhaseRow.",
+    "whenToUse": [
+      "Advanced / simple editor phase stacks."
+    ],
+    "whenNotToUse": [
+      "Settings prefs — use List Row.",
+      "Run-screen phase chrome — use Phase Band / Phase Chip."
+    ],
+    "a11y": [
+      "Phase name + duration as the accessible label.",
+      "Reorder handle has an explicit drag action name."
+    ],
+    "do": [
+      "Swatch matches phase color.",
+      "Duration secondary via phase-row meta color.",
+      "Use TimeItSize.phaseRow* tokens."
+    ],
+    "dont": [
+      "Invent extra badges in the row.",
+      "Use for sheet menu options — use Sheet Option."
+    ],
+    "related": [
+      "PhaseChip",
+      "PhaseBand",
+      "ListRow"
+    ]
+  },
+  "storybook": {
+    "title": "Components/PhaseRow"
+  }
+}

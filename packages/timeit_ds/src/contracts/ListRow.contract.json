@@ -1,0 +1,49 @@
+{
+  "name": "ListRow",
+  "opsStatus": "accepted",
+  "taxonomy": "molecule",
+  "summary": "Settings preference row — title, mute subtitle, and trailing control slot.",
+  "figma": {
+    "source": "figma",
+    "fileKey": "Od2k1UKepsn9MCVPH6nyiu",
+    "nodeId": "14:145"
+  },
+  "props": [],
+  "behaviors": [
+    "hover",
+    "focus-visible",
+    "disabled"
+  ],
+  "docs": {
+    "summary": "Flutter Settings ListTile / _PrefSwitch pattern — coded as TimeItListRow.",
+    "whenToUse": [
+      "Settings binary prefs and title/subtitle + trailing control pairings."
+    ],
+    "whenNotToUse": [
+      "Editor phase stacks — use Phase Row.",
+      "Sheet menu choices — use Sheet Option."
+    ],
+    "a11y": [
+      "Title is the accessible name; subtitle is hint.",
+      "Trailing control keeps its own semantics (Switch, etc.)."
+    ],
+    "do": [
+      "Title = fg, subtitle = mute via list-row component colors.",
+      "Pair with Switch for binary prefs.",
+      "Honor TimeItSize.listRowMinHeight."
+    ],
+    "dont": [
+      "Nest interactive controls in the title column.",
+      "Use for free-text entry — use Text Field."
+    ],
+    "related": [
+      "Switch",
+      "Slider",
+      "Dropdown",
+      "PhaseRow"
+    ]
+  },
+  "storybook": {
+    "title": "Components/ListRow"
+  }
+}

@@ -36,6 +36,37 @@ class TimeItColorComponent {
     required this.iconButtonBorder,
     required this.iconButtonIcon,
     required this.iconButtonLabel,
+    required this.onChromeFill,
+    required this.onChromeLabel,
+    required this.onChromeOutline,
+    required this.onChromeOutlinedLabel,
+    required this.listRowTitle,
+    required this.listRowSubtitle,
+    required this.sliderActive,
+    required this.sliderInactive,
+    required this.sliderThumb,
+    required this.dropdownBackground,
+    required this.dropdownBorder,
+    required this.dropdownLabel,
+    required this.sheetBackground,
+    required this.sheetHandle,
+    required this.sheetTitle,
+    required this.sheetMuted,
+    required this.sheetWheelSelected,
+    required this.sheetWheelUnselected,
+    required this.sheetOptionTitle,
+    required this.sheetOptionSubtitle,
+    required this.dialogBackground,
+    required this.dialogTitle,
+    required this.dialogBody,
+    required this.snackbarBackground,
+    required this.snackbarLabel,
+    required this.progressTrack,
+    required this.progressIndicator,
+    required this.emptyTitle,
+    required this.emptyBody,
+    required this.phaseRowLabel,
+    required this.phaseRowMeta,
   });
 
   final Color buttonBackground;
@@ -67,6 +98,37 @@ class TimeItColorComponent {
   final Color iconButtonBorder;
   final Color iconButtonIcon;
   final Color iconButtonLabel;
+  final Color onChromeFill;
+  final Color onChromeLabel;
+  final Color onChromeOutline;
+  final Color onChromeOutlinedLabel;
+  final Color listRowTitle;
+  final Color listRowSubtitle;
+  final Color sliderActive;
+  final Color sliderInactive;
+  final Color sliderThumb;
+  final Color dropdownBackground;
+  final Color dropdownBorder;
+  final Color dropdownLabel;
+  final Color sheetBackground;
+  final Color sheetHandle;
+  final Color sheetTitle;
+  final Color sheetMuted;
+  final Color sheetWheelSelected;
+  final Color sheetWheelUnselected;
+  final Color sheetOptionTitle;
+  final Color sheetOptionSubtitle;
+  final Color dialogBackground;
+  final Color dialogTitle;
+  final Color dialogBody;
+  final Color snackbarBackground;
+  final Color snackbarLabel;
+  final Color progressTrack;
+  final Color progressIndicator;
+  final Color emptyTitle;
+  final Color emptyBody;
+  final Color phaseRowLabel;
+  final Color phaseRowMeta;
 
   factory TimeItColorComponent.fromSemantic(TimeItColorSemantic s) {
     return TimeItColorComponent(
@@ -100,6 +162,37 @@ class TimeItColorComponent {
       iconButtonBorder: timeitHex('#FFFFFF00'),
       iconButtonIcon: s.fg,
       iconButtonLabel: s.fg,
+      onChromeFill: TimeItColorSemantic.onChrome,
+      onChromeLabel: TimeItColorSemantic.onChromeInk,
+      onChromeOutline: TimeItColorSemantic.onChrome,
+      onChromeOutlinedLabel: TimeItColorSemantic.onChrome,
+      listRowTitle: s.fg,
+      listRowSubtitle: s.mute,
+      sliderActive: s.accent,
+      sliderInactive: s.line,
+      sliderThumb: s.accent,
+      dropdownBackground: s.surface,
+      dropdownBorder: s.line,
+      dropdownLabel: s.fg,
+      sheetBackground: s.surface,
+      sheetHandle: s.line,
+      sheetTitle: s.fg,
+      sheetMuted: s.mute,
+      sheetWheelSelected: s.fg,
+      sheetWheelUnselected: s.mute,
+      sheetOptionTitle: s.fg,
+      sheetOptionSubtitle: s.mute,
+      dialogBackground: s.surface,
+      dialogTitle: s.fg,
+      dialogBody: s.mute,
+      snackbarBackground: s.surface,
+      snackbarLabel: s.fg,
+      progressTrack: s.line,
+      progressIndicator: s.accent,
+      emptyTitle: s.fg,
+      emptyBody: s.mute,
+      phaseRowLabel: s.fg,
+      phaseRowMeta: s.fg,
     );
   }
 

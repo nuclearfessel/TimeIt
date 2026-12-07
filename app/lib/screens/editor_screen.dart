@@ -122,8 +122,9 @@ class _EditorScreenState extends State<EditorScreen> {
     if (draft.kind == TimerKind.simple) {
       draft.syncSimpleScalarsFromSteps();
       if (draft.simpleSteps.where((s) => s.seconds > 0).isEmpty) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Add at least one phase.')),
+        TimeItSnackbar.show(
+          context: context,
+          message: 'Add at least one phase.',
         );
         return;
       }
@@ -132,10 +133,9 @@ class _EditorScreenState extends State<EditorScreen> {
       final hasPhase = draft.advancedRounds
           .any((round) => round.activeSteps().isNotEmpty);
       if (!hasPhase) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Add at least one phase in a round.'),
-          ),
+        TimeItSnackbar.show(
+          context: context,
+          message: 'Add at least one phase in a round.',
         );
         return;
       }
@@ -278,6 +278,7 @@ class _EditorScreenState extends State<EditorScreen> {
           child: ReorderableListView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
+            buildDefaultDragHandles: false,
             proxyDecorator: _stackProxyDecorator,
             itemCount: draft.simpleSteps.length,
             onReorderStart: (_) => _beginDragAutoScroll(),
@@ -291,14 +292,15 @@ class _EditorScreenState extends State<EditorScreen> {
             },
             itemBuilder: (context, index) {
               final step = draft.simpleSteps[index];
-              return _StepTile(
+              return TimeItPhaseRow(
                 key: ValueKey(
                   'simple-step-$index-${step.type.name}-${step.seconds}',
                 ),
-                index: index,
-                step: step,
+                phase: step.type.asDs,
+                durationLabel: formatSeconds(step.seconds),
+                dragIndex: index,
                 showDividerBelow: index < draft.simpleSteps.length - 1,
-                onType: () async {
+                onPhaseTap: () async {
                   final next = await _pickPhase(context);
                   if (next != null) {
                     setState(() {
@@ -307,7 +309,7 @@ class _EditorScreenState extends State<EditorScreen> {
                     });
                   }
                 },
-                onDuration: () async {
+                onDurationTap: () async {
                   final v = await _pickSeconds(step.type.label, step.seconds);
                   if (v != null) {
                     setState(() {
@@ -369,6 +371,7 @@ class _EditorScreenState extends State<EditorScreen> {
       ReorderableListView.builder(
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
+        buildDefaultDragHandles: false,
         proxyDecorator: _roundProxyDecorator,
         itemCount: draft.advancedRounds.length,
         onReorderStart: (_) => _beginDragAutoScroll(),
@@ -572,6 +575,7 @@ class _RoundCard extends StatelessWidget {
                 child: ReorderableListView.builder(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
+                  buildDefaultDragHandles: false,
                   proxyDecorator: _stackProxyDecorator,
                   itemCount: round.steps.length,
                   onReorderStart: (_) => onReorderDragStart(),
@@ -579,13 +583,14 @@ class _RoundCard extends StatelessWidget {
                   onReorderItem: onReorderPhases,
                   itemBuilder: (context, index) {
                     final step = round.steps[index];
-                    return _StepTile(
+                    return TimeItPhaseRow(
                       key: ValueKey('${round.id}-step-$index-${step.type.name}'),
-                      index: index,
-                      step: step,
+                      phase: step.type.asDs,
+                      durationLabel: formatSeconds(step.seconds),
+                      dragIndex: index,
                       showDividerBelow: index < round.steps.length - 1,
-                      onType: () => onPhaseType(index),
-                      onDuration: () => onPhaseDuration(index),
+                      onPhaseTap: () => onPhaseType(index),
+                      onDurationTap: () => onPhaseDuration(index),
                       onDelete: () => onDeletePhase(index),
                     );
                   },
@@ -1111,104 +1116,6 @@ class _PhaseStackCard extends StatelessWidget {
   Widget build(BuildContext context) {
     // Same chrome as before: surface + line border, no extra padding.
     return TimeItCard(padding: EdgeInsets.zero, child: child);
-  }
-}
-
-class _StepTile extends StatelessWidget {
-  const _StepTile({
-    super.key,
-    required this.index,
-    required this.step,
-    required this.showDividerBelow,
-    required this.onType,
-    required this.onDuration,
-    required this.onDelete,
-  });
-
-  final int index;
-  final IntervalStep step;
-  final bool showDividerBelow;
-  final VoidCallback onType;
-  final VoidCallback onDuration;
-  final VoidCallback onDelete;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = TimeItColors.of(context);
-    return Material(
-      color: colors.surface,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(4, 0, 4, 0),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                ReorderableDragStartListener(
-                  index: index,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 6,
-                      vertical: 10,
-                    ),
-                    child: Icon(Icons.drag_handle, color: colors.mute),
-                  ),
-                ),
-                Expanded(
-                  child: InkWell(
-                    onTap: onType,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 10),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          Container(
-                            width: 10,
-                            height: 10,
-                            decoration: BoxDecoration(
-                              color: PhaseColors.of(step.type),
-                              shape: BoxShape.circle,
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          Text(
-                            step.type.label,
-                            style: const TextStyle(
-                              fontWeight: FontWeight.w500,
-                              height: 1.1,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-                // Duration uses header numerals (16) — not Button type style.
-                TextButton(
-                  onPressed: onDuration,
-                  child: Text(
-                    formatSeconds(step.seconds),
-                    style: AppTheme.header.copyWith(fontSize: 16),
-                  ),
-                ),
-                TimeItIconButton(
-                  onPressed: onDelete,
-                  icon: Icons.close,
-                  compact: true,
-                ),
-              ],
-            ),
-          ),
-          if (showDividerBelow)
-            Divider(
-              height: 1,
-              thickness: 1,
-              color: colors.line,
-            ),
-        ],
-      ),
-    );
   }
 }
 

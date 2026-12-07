@@ -1,0 +1,44 @@
+{
+  "name": "Dialog",
+  "opsStatus": "accepted",
+  "taxonomy": "organism",
+  "summary": "Centered modal for confirms that need an explicit Cancel / confirm choice.",
+  "figma": {
+    "source": "figma",
+    "fileKey": "Od2k1UKepsn9MCVPH6nyiu",
+    "nodeId": "14:284"
+  },
+  "props": [],
+  "behaviors": [],
+  "docs": {
+    "summary": "Flutter AlertDialog / showDialog — coded as TimeItDialog.",
+    "whenToUse": [
+      "Delete timer and other irreversible confirms."
+    ],
+    "whenNotToUse": [
+      "Short menus — use Bottom Sheet.",
+      "Transient feedback — use Snackbar."
+    ],
+    "a11y": [
+      "Title + body announced as the dialog.",
+      "Actions are distinct buttons with clear labels."
+    ],
+    "do": [
+      "Title + body + Cancel / confirm as compact text buttons (shipped Home pattern).",
+      "Keep one clear confirm verb.",
+      "Use dialog size/color tokens."
+    ],
+    "dont": [
+      "Stack multiple dialogs.",
+      "Use for multi-option create menus."
+    ],
+    "related": [
+      "BottomSheet",
+      "Button",
+      "Snackbar"
+    ]
+  },
+  "storybook": {
+    "title": "Components/Dialog"
+  }
+}

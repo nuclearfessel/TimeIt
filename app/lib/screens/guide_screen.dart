@@ -73,8 +73,9 @@ class _GuideScreenState extends State<GuideScreen> {
   Future<void> _openUrl(Uri uri) async {
     final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
     if (!ok && mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not open link.')),
+      TimeItSnackbar.show(
+        context: context,
+        message: 'Could not open link.',
       );
     }
   }

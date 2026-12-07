@@ -1,0 +1,55 @@
+{
+  "name": "OnChromeButton",
+  "opsStatus": "accepted",
+  "taxonomy": "atom",
+  "summary": "Run-screen controls on phase-colored chrome — filled (white/ink) or outlined (white stroke/label).",
+  "figma": {
+    "source": "figma",
+    "fileKey": "Od2k1UKepsn9MCVPH6nyiu",
+    "nodeId": "14:215"
+  },
+  "props": [
+    {
+      "name": "variant",
+      "values": ["filled", "outlined"],
+      "bindings": {
+        "figma": { "pairWith": "Variant" }
+      }
+    }
+  ],
+  "behaviors": [
+    "hover",
+    "focus-visible",
+    "disabled"
+  ],
+  "docs": {
+    "summary": "Flutter TimeItOnChromeButton — lib/src/components/on_chrome_button.dart. Figma Button / On Chrome.",
+    "whenToUse": [
+      "Pause, Skip, End, and peer run actions on the phase band."
+    ],
+    "whenNotToUse": [
+      "Settings, editor, or Home chrome — use Button.",
+      "Icon-only toolbar actions — use Icon Button."
+    ],
+    "a11y": [
+      "Label from child text.",
+      "Disabled when onPressed is null."
+    ],
+    "do": [
+      "Keep filled fill / outlined stroke on-chrome (white).",
+      "Use Hepta for the label.",
+      "Match Button padding and 8px radius via TimeItSize."
+    ],
+    "dont": [
+      "Swap in accent fill here.",
+      "Use for primary form CTAs off the run screen."
+    ],
+    "related": [
+      "Button",
+      "PhaseBand"
+    ]
+  },
+  "storybook": {
+    "title": "Components/OnChromeButton"
+  }
+}

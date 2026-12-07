@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T05:33:22.600Z",
+  "generatedAt": "2026-12-06T23:37:43.870Z",
   "note": "Flutter has no Storybook — storybook/docs gaps overridden to Agree (N/A). Code surfaces are lib/src/components/*.dart (TimeIt*). Live Monitor audit should use Flutter dart detection + disabled storybookLinks/docs lanes.",
   "split": "AI authors contracts; Check! refuses; Monitor only displays",
   "lanes": {
@@ -95,6 +95,83 @@
     {
       "area": "Components",
       "name": "TimerDigits",
+      "checkId": "storybook-title",
+      "status": "Agree",
+      "detail": "N/A — Flutter (no Storybook)"
+    },
+    {
+      "area": "Components",
+      "name": "BottomSheet",
+      "checkId": "storybook-title",
+      "status": "Agree",
+      "detail": "N/A — Flutter (no Storybook)"
+    },
+    {
+      "area": "Components",
+      "name": "Dialog",
+      "checkId": "storybook-title",
+      "status": "Agree",
+      "detail": "N/A — Flutter (no Storybook)"
+    },
+    {
+      "area": "Components",
+      "name": "Dropdown",
+      "checkId": "storybook-title",
+      "status": "Agree",
+      "detail": "N/A — Flutter (no Storybook)"
+    },
+    {
+      "area": "Components",
+      "name": "EmptyState",
+      "checkId": "storybook-title",
+      "status": "Agree",
+      "detail": "N/A — Flutter (no Storybook)"
+    },
+    {
+      "area": "Components",
+      "name": "ListRow",
+      "checkId": "storybook-title",
+      "status": "Agree",
+      "detail": "N/A — Flutter (no Storybook)"
+    },
+    {
+      "area": "Components",
+      "name": "OnChromeButton",
+      "checkId": "storybook-title",
+      "status": "Agree",
+      "detail": "N/A — Flutter (no Storybook)"
+    },
+    {
+      "area": "Components",
+      "name": "PhaseRow",
+      "checkId": "storybook-title",
+      "status": "Agree",
+      "detail": "N/A — Flutter (no Storybook)"
+    },
+    {
+      "area": "Components",
+      "name": "Progress",
+      "checkId": "storybook-title",
+      "status": "Agree",
+      "detail": "N/A — Flutter (no Storybook)"
+    },
+    {
+      "area": "Components",
+      "name": "SheetOption",
+      "checkId": "storybook-title",
+      "status": "Agree",
+      "detail": "N/A — Flutter (no Storybook)"
+    },
+    {
+      "area": "Components",
+      "name": "Slider",
+      "checkId": "storybook-title",
+      "status": "Agree",
+      "detail": "N/A — Flutter (no Storybook)"
+    },
+    {
+      "area": "Components",
+      "name": "Snackbar",
       "checkId": "storybook-title",
       "status": "Agree",
       "detail": "N/A — Flutter (no Storybook)"

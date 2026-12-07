@@ -10,8 +10,11 @@ abstract final class TimeItRadius {
   static const double xl = 18;
   static const double full = 999;
 
+  /// Semantic `radius/control` → primitive md.
+  static const double controlToken = md;
+
   /// Default control radius (md) — matches shipped app corner.
-  static BorderRadius get control => BorderRadius.circular(md);
+  static BorderRadius get control => BorderRadius.circular(controlToken);
 
   static BorderRadius circular(double r) => BorderRadius.circular(r);
 }

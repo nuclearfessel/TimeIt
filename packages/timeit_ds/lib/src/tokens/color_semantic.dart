@@ -56,7 +56,12 @@ class TimeItColorSemantic {
   final Color hoverOnSurface;
 
   /// White for large type / switch thumb / rest chip labels on phase fills.
+  /// Semantic `color/on-chrome` → primitive white.
   static final onChrome = timeitHex('#FFFFFF');
+
+  /// Ink on on-chrome fills (filled On Chrome label).
+  /// Semantic `color/on-chrome-ink` → primitive black.
+  static final onChromeInk = timeitHex('#000000');
 
   static final light = TimeItColorSemantic(
     bg: timeitHex('#F7F6F3'),

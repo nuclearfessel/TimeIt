@@ -40,12 +40,7 @@ class TimeItAppBar extends StatelessWidget implements PreferredSizeWidget {
       foregroundColor: colors.fg,
       elevation: 0,
       scrolledUnderElevation: 0,
-      titleTextStyle: TextStyle(
-        fontFamily: TimeItTypography.familyDisplay,
-        fontWeight: TimeItTypography.weightSemibold,
-        fontSize: TimeItTypography.sizeXl,
-        color: colors.fg,
-      ),
+      titleTextStyle: TimeItTypography.header.copyWith(color: colors.fg),
       iconTheme: IconThemeData(color: colors.fg),
       actionsIconTheme: IconThemeData(color: colors.fg),
     );

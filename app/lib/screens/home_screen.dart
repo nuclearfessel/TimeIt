@@ -39,25 +39,13 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = TimeItColors.of(context);
     return AnimatedBuilder(
       animation: Listenable.merge([store, settings]),
       builder: (context, _) {
         final timers = store.timers;
         return Scaffold(
           appBar: TimeItAppBar(
-            titleWidget: Row(
-              children: [
-                Image.asset(
-                  'assets/brand/timeit-mark-color.png',
-                  height: 28,
-                  width: 28,
-                  filterQuality: FilterQuality.high,
-                ),
-                const SizedBox(width: 10),
-                const Text('TimeIt'),
-              ],
-            ),
+            titleWidget: TimeItBrand.appBarTitle(),
             actions: [
               TimeItIconButton(
                 tooltip: 'Settings',
@@ -73,11 +61,18 @@ class HomeScreen extends StatelessWidget {
             ],
           ),
           body: !store.loaded
-              ? const Center(child: CircularProgressIndicator())
+              ? const Center(
+                  child: TimeItProgress(type: TimeItProgressType.circular),
+                )
               : timers.isEmpty
-                  ? _EmptyState(
-                      onSimple: () => _create(context, TimerKind.simple),
-                      onAdvanced: () => _create(context, TimerKind.advanced),
+                  ? TimeItEmptyState(
+                      title: 'Your next routine starts here.',
+                      body:
+                          'Create a timer. Simple work/rest rounds, or advanced rounds each with their own phase stack.',
+                      primaryLabel: 'Create timer',
+                      onPrimary: () => _create(context, TimerKind.simple),
+                      secondaryLabel: 'Create advanced timer',
+                      onSecondary: () => _create(context, TimerKind.advanced),
                     )
                   : ListView.separated(
                       padding: const EdgeInsets.fromLTRB(16, 8, 16, 100),
@@ -117,35 +112,17 @@ class HomeScreen extends StatelessWidget {
                               await store.delete(timer.id);
                               return;
                             }
-                            final ok = await showDialog<bool>(
+                            final ok = await TimeItDialog.show(
                               context: context,
-                              builder: (ctx) => AlertDialog(
-                                title: const Text('Delete timer?'),
-                                content: Text('Remove “${timer.name}”?'),
-                                actions: [
-                                  TimeItButton(
-                                    label: 'Cancel',
-                                    variant: TimeItButtonVariant.text,
-                                    compact: true,
-                                    onPressed: () =>
-                                        Navigator.pop(ctx, false),
-                                  ),
-                                  TimeItButton(
-                                    label: 'Delete',
-                                    variant: TimeItButtonVariant.text,
-                                    compact: true,
-                                    onPressed: () => Navigator.pop(ctx, true),
-                                  ),
-                                ],
-                              ),
+                              title: 'Delete timer?',
+                              body: 'Remove “${timer.name}”?',
+                              confirmLabel: 'Delete',
                             );
                             if (ok == true) await store.delete(timer.id);
                           },
                         );
                       },
                     ),
-          // Default Material endFloat margin is 16; pad so the button sits
-          // 32 from the right and 28 from the bottom (incl. safe inset).
           floatingActionButton: timers.isEmpty
               ? null
               : Padding(
@@ -153,48 +130,31 @@ class HomeScreen extends StatelessWidget {
                   child: TimeItFabExtended(
                     label: 'New timer',
                     onPressed: () async {
-                      final kind = await showModalBottomSheet<TimerKind>(
+                      final kind = await TimeItBottomSheet.show<TimerKind>(
                         context: context,
-                        backgroundColor: colors.surface,
-                        builder: (ctx) {
-                          return SafeArea(
-                            child: Padding(
-                              padding: const EdgeInsets.fromLTRB(8, 12, 8, 20),
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: [
-                                  Center(
-                                    child: Container(
-                                      width: 36,
-                                      height: 4,
-                                      decoration: BoxDecoration(
-                                        color: colors.line,
-                                        borderRadius: AppTheme.corners,
-                                      ),
-                                    ),
-                                  ),
-                                  const SizedBox(height: 16),
-                                  _NewTimerSheetOption(
-                                    title: 'Simple timer',
-                                    subtitle:
-                                        'Standby, work, rest phases and rounds',
-                                    onTap: () =>
-                                        Navigator.pop(ctx, TimerKind.simple),
-                                  ),
-                                  const SizedBox(height: 8),
-                                  _NewTimerSheetOption(
-                                    title: 'Advanced timer',
-                                    subtitle:
-                                        'Rounds with their own phase stacks',
-                                    onTap: () =>
-                                        Navigator.pop(ctx, TimerKind.advanced),
-                                  ),
-                                ],
+                        child: Column(
+                          children: [
+                            TimeItSheetOption(
+                              title: 'Simple timer',
+                              subtitle:
+                                  'Standby, work, rest phases and rounds',
+                              onTap: () => Navigator.pop(
+                                context,
+                                TimerKind.simple,
                               ),
                             ),
-                          );
-                        },
+                            const SizedBox(height: TimeItSpace.gapDefault),
+                            TimeItSheetOption(
+                              title: 'Advanced timer',
+                              subtitle:
+                                  'Rounds with their own phase stacks',
+                              onTap: () => Navigator.pop(
+                                context,
+                                TimerKind.advanced,
+                              ),
+                            ),
+                          ],
+                        ),
                       );
                       if (kind != null && context.mounted) {
                         await _create(context, kind);
@@ -204,115 +164,6 @@ class HomeScreen extends StatelessWidget {
                 ),
         );
       },
-    );
-  }
-}
-
-class _EmptyState extends StatelessWidget {
-  const _EmptyState({required this.onSimple, required this.onAdvanced});
-
-  final VoidCallback onSimple;
-  final VoidCallback onAdvanced;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = TimeItColors.of(context);
-    final landscape =
-        MediaQuery.orientationOf(context) == Orientation.landscape;
-    final logoSize = landscape ? 72.0 : 112.0;
-    final headlineSize = landscape ? 22.0 : 26.0;
-
-    final ctas = landscape
-        ? Row(
-            children: [
-              Expanded(
-                child: TimeItButton(
-                  label: 'Create timer',
-                  onPressed: onSimple,
-                  expanded: true,
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: TimeItButton(
-                  label: 'Create advanced timer',
-                  onPressed: onAdvanced,
-                  variant: TimeItButtonVariant.outlined,
-                  expanded: true,
-                ),
-              ),
-            ],
-          )
-        : Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              TimeItButton(
-                label: 'Create timer',
-                onPressed: onSimple,
-                expanded: true,
-              ),
-              const SizedBox(height: 12),
-              TimeItButton(
-                label: 'Create advanced timer',
-                onPressed: onAdvanced,
-                variant: TimeItButtonVariant.outlined,
-                expanded: true,
-              ),
-            ],
-          );
-
-    final hPad = landscape ? 36.0 : 28.0;
-    final vPad = landscape ? 12.0 : 28.0;
-
-    final content = ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 520),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Image.asset(
-            'assets/brand/timeit-mark-color.png',
-            height: logoSize,
-            width: logoSize,
-            filterQuality: FilterQuality.high,
-          ),
-          SizedBox(height: landscape ? 12 : 18),
-          Text(
-            'Your next routine starts here.',
-            style: AppTheme.header.copyWith(fontSize: headlineSize),
-            textAlign: TextAlign.center,
-          ),
-          SizedBox(height: landscape ? 6 : 10),
-          Text(
-            'Create a timer. Simple work/rest rounds, or advanced rounds each with their own phase stack.',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: colors.mute,
-              height: 1.4,
-              fontWeight: FontWeight.w500,
-              fontSize: landscape ? 13.5 : 14,
-            ),
-          ),
-          SizedBox(height: landscape ? 18 : 28),
-          ctas,
-        ],
-      ),
-    );
-
-    // SliverFillRemaining fills the body viewport and centers; if the block
-    // is taller than the screen it still scrolls instead of clipping.
-    return CustomScrollView(
-      physics: const AlwaysScrollableScrollPhysics(
-        parent: ClampingScrollPhysics(),
-      ),
-      slivers: [
-        SliverFillRemaining(
-          hasScrollBody: false,
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: hPad, vertical: vPad),
-            child: Center(child: content),
-          ),
-        ),
-      ],
     );
   }
 }
@@ -353,15 +204,13 @@ class _TimerCard extends StatelessWidget {
               children: [
                 Text(
                   timer.name,
-                  style: AppTheme.header.copyWith(fontSize: 18),
+                  style: TimeItTypography.title,
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: TimeItSpace.gapTight),
                 Text(
                   '$kindLabel · $summary',
-                  style: TextStyle(
+                  style: TimeItTypography.subtitle.copyWith(
                     color: colors.mute,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w500,
                   ),
                 ),
               ],
@@ -376,50 +225,6 @@ class _TimerCard extends StatelessWidget {
             tooltip: 'Delete',
             onPressed: onDelete,
             icon: Icons.delete_outline,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _NewTimerSheetOption extends StatelessWidget {
-  const _NewTimerSheetOption({
-    required this.title,
-    required this.subtitle,
-    required this.onTap,
-  });
-
-  final String title;
-  final String subtitle;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = TimeItColors.of(context);
-    return TimeItCard(
-      onTap: onTap,
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            title,
-            style: const TextStyle(
-              fontWeight: FontWeight.w600,
-              fontSize: 16,
-              height: 1.2,
-            ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            subtitle,
-            style: TextStyle(
-              color: colors.mute,
-              fontWeight: FontWeight.w500,
-              fontSize: 13,
-              height: 1.35,
-            ),
           ),
         ],
       ),

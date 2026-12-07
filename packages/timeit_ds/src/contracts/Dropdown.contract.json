@@ -1,0 +1,47 @@
+{
+  "name": "Dropdown",
+  "opsStatus": "accepted",
+  "taxonomy": "molecule",
+  "summary": "Single-select menu field with title, subtitle, and bordered value row.",
+  "figma": {
+    "source": "figma",
+    "fileKey": "Od2k1UKepsn9MCVPH6nyiu",
+    "nodeId": "14:190"
+  },
+  "props": [],
+  "behaviors": [
+    "hover",
+    "focus-visible",
+    "disabled"
+  ],
+  "docs": {
+    "summary": "Flutter _ToneDropdown pattern — coded as TimeItDropdown.",
+    "whenToUse": [
+      "Settings alert tone pickers and similar single-select lists."
+    ],
+    "whenNotToUse": [
+      "Binary prefs — use Switch.",
+      "Free text — use Text Field."
+    ],
+    "a11y": [
+      "Title labels the control; value announces the selection.",
+      "Disabled when onChanged is null."
+    ],
+    "do": [
+      "Match field radius and dropdown border tokens.",
+      "Keep title/subtitle pairing with the field."
+    ],
+    "dont": [
+      "Use for multi-select.",
+      "Restyle the field away from Foundations dropdown colors."
+    ],
+    "related": [
+      "ListRow",
+      "TextField",
+      "SheetOption"
+    ]
+  },
+  "storybook": {
+    "title": "Components/Dropdown"
+  }
+}

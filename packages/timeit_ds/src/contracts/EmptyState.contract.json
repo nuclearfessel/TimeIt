@@ -1,0 +1,42 @@
+{
+  "name": "EmptyState",
+  "opsStatus": "accepted",
+  "taxonomy": "organism",
+  "summary": "Centered empty Home — Hepta title, short body, and one Filled create CTA.",
+  "figma": {
+    "source": "figma",
+    "fileKey": "Od2k1UKepsn9MCVPH6nyiu",
+    "nodeId": "14:352"
+  },
+  "props": [],
+  "behaviors": [],
+  "docs": {
+    "summary": "Flutter Home empty state — coded as TimeItEmptyState (logo, headline, body, filled + outlined CTAs).",
+    "whenToUse": [
+      "When the timer list has zero items."
+    ],
+    "whenNotToUse": [
+      "Non-empty Home — use FAB Extended for create.",
+      "Error recovery that needs Dialog."
+    ],
+    "a11y": [
+      "Headline is the primary heading.",
+      "Primary and secondary CTAs are labeled Buttons."
+    ],
+    "do": [
+      "Match shipped Home copy and dual CTAs (Create timer / Create advanced timer).",
+      "Use empty title/body colors; respond to landscape density."
+    ],
+    "dont": [
+      "Show FAB Extended at the same time.",
+      "Replace the dual create actions with a single ambiguous CTA."
+    ],
+    "related": [
+      "Button",
+      "FabExtended"
+    ]
+  },
+  "storybook": {
+    "title": "Components/EmptyState"
+  }
+}

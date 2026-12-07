@@ -31,4 +31,50 @@ abstract final class TimeItSize {
 
   static const double linkPaddingX = 4;
   static const double linkPaddingY = 8;
+
+  // On Chrome / list / slider / progress
+  static const double onChromeHeight = 56; // portrait primary
+  static const double onChromeHeightWide = 64; // landscape / horizontal strip
+  static const double onChromeSecondaryHeight = 48; // portrait Reset/Skip
+  static const double onChromeGap = 8;
+  static const double onChromeGapWide = 10;
+  static const double listRowMinHeight = 56;
+  static const double sliderTrackHeight = 4; // space/control/track → space/1
+  static const double progressLinearHeight = 4;
+  static const double progressRunHeight = 8; // run-screen phase progress
+  static const double progressCircularSize = 36;
+  static const double appBarMark = 28;
+
+  // Sheet
+  static const double sheetPaddingX = 16; // inset/screen
+  static const double sheetPaddingY = 16; // inset/md
+  static const double sheetRadius = 16;
+  static const double sheetGap = 8; // gap/default
+  static const double sheetWheelHeight = 160;
+  static const double sheetWheelItem = 40; // space/control/wheel-item → space/9
+  static const double sheetHandleWidth = 36;
+  static const double sheetHandleHeight = 4; // space/control/handle → space/1
+  static const double sheetOptionPaddingY = 14;
+
+  // Dialog / snackbar / empty / phase row
+  static const double dialogPadding = 24; // inset/lg
+  static const double dialogRadius = 8; // radius/control → md
+  static const double snackbarRadius = 8;
+  static const double snackbarPaddingX = 16; // inset/md
+  static const double snackbarPaddingY = 14;
+  static const double emptyGap = 16; // inset/md
+  /// Brand mark on empty state — portrait / landscape (matches shipped Home).
+  static const double emptyMark = 112;
+  static const double emptyMarkLandscape = 72;
+  static const double emptyPadX = 28;
+  static const double emptyPadXLandscape = 36;
+  static const double emptyPadY = 28;
+  static const double emptyPadYLandscape = 12;
+  static const double emptyHeadline = 26;
+  static const double emptyHeadlineLandscape = 22;
+  static const double emptyBody = 14;
+  static const double emptyBodyLandscape = 13.5;
+  static const double phaseRowPaddingX = 12; // inset/sm
+  static const double phaseRowPaddingY = 10;
+  static const double phaseRowDot = 12; // inset/sm
 }
