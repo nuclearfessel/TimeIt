@@ -28,6 +28,20 @@ TimeItPhaseChip(phase: TimeItPhase.work, onPressed: () {});
 
 Contracts are **`opsStatus: accepted`** and paired to Figma node IDs. The Flutter app depends on this package via path.
 
+## Review gallery
+
+Small Flutter app to review components on device/emulator before accepting contracts:
+
+```bash
+cd packages/timeit_ds/gallery
+flutter run -d windows
+# or: flutter run -d chrome
+```
+
+(Gallery supports Windows/web for local review. Product TimeIt stays iOS/Android only.)
+
+Home lists accepted component screens. Open each and compare to Figma Components.
+
 ## Foundations
 
 See `lib/src/tokens/` and `lib/src/tokens/SOURCE.md`.

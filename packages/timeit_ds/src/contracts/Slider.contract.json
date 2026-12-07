@@ -1,0 +1,47 @@
+{
+  "name": "Slider",
+  "opsStatus": "accepted",
+  "taxonomy": "molecule",
+  "summary": "Integer preference with title, subtitle, Hepta value, and accent track/thumb.",
+  "figma": {
+    "source": "figma",
+    "fileKey": "Od2k1UKepsn9MCVPH6nyiu",
+    "nodeId": "14:166"
+  },
+  "props": [],
+  "behaviors": [
+    "hover",
+    "focus-visible",
+    "disabled"
+  ],
+  "docs": {
+    "summary": "Flutter _BeepCountSlider pattern — coded as TimeItSlider.",
+    "whenToUse": [
+      "Settings beep counts and other ranged integer prefs."
+    ],
+    "whenNotToUse": [
+      "Binary On/Off — use Switch.",
+      "Discrete tone picks — use Dropdown."
+    ],
+    "a11y": [
+      "Expose min/max/value via Slider semantics.",
+      "Visible Hepta value mirrors the current integer."
+    ],
+    "do": [
+      "Active track + thumb = accent; inactive = line.",
+      "Use TimeItSize.sliderTrackHeight."
+    ],
+    "dont": [
+      "Use for progress that is not user-editable — use Progress.",
+      "Hide the numeric value when the count matters."
+    ],
+    "related": [
+      "ListRow",
+      "Switch",
+      "Progress"
+    ]
+  },
+  "storybook": {
+    "title": "Components/Slider"
+  }
+}

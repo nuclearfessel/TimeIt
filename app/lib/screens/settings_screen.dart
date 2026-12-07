@@ -32,25 +32,17 @@ class SettingsScreen extends StatelessWidget {
             ),
             children: [
               _SectionLabel('Appearance'),
-              const SizedBox(height: 8),
+              const SizedBox(height: TimeItSpace.gapDefault),
               Text(
                 'Theme',
-                style: TextStyle(
-                  fontWeight: FontWeight.w600,
-                  color: colors.fg,
-                ),
+                style: TimeItTypography.sheetTitle.copyWith(color: colors.fg),
               ),
-              const SizedBox(height: 4),
+              const SizedBox(height: TimeItSpace.gapTight),
               Text(
                 'Light and Dark are set here. TimeIt does not follow the system theme.',
-                style: TextStyle(
-                  color: colors.mute,
-                  fontSize: 13,
-                  height: 1.35,
-                  fontWeight: FontWeight.w500,
-                ),
+                style: TimeItTypography.subtitle.copyWith(color: colors.mute),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: TimeItSpace.insetSm),
               TimeItSegmented<AppAppearance>(
                 segments: const [
                   ButtonSegment(
@@ -71,32 +63,42 @@ class SettingsScreen extends StatelessWidget {
                   }
                 },
               ),
-              const SizedBox(height: 28),
+              const SizedBox(height: TimeItSpace.s7 + 4),
               _SectionLabel('Sound'),
-              const SizedBox(height: 4),
-              _PrefSwitch(
+              const SizedBox(height: TimeItSpace.gapTight),
+              TimeItListRow(
                 title: 'Lower music during workout',
                 subtitle:
                     'Other audio, especially music, stays quieter the whole time a workout is running',
-                value: settings.lowerMusicDuringWorkout,
-                onChanged: settings.setLowerMusicDuringWorkout,
+                trailing: TimeItSwitch(
+                  value: settings.lowerMusicDuringWorkout,
+                  onChanged: settings.setLowerMusicDuringWorkout,
+                ),
+                onTap: () => settings.setLowerMusicDuringWorkout(
+                  !settings.lowerMusicDuringWorkout,
+                ),
               ),
-              _PrefSwitch(
+              TimeItListRow(
                 title: 'Alert sounds',
                 subtitle:
                     'Start beeps, end beeps, confirm, and workout complete',
-                value: settings.alertSounds,
-                onChanged: settings.setAlertSounds,
+                trailing: TimeItSwitch(
+                  value: settings.alertSounds,
+                  onChanged: settings.setAlertSounds,
+                ),
+                onTap: () => settings.setAlertSounds(!settings.alertSounds),
               ),
-              const SizedBox(height: 8),
-              _BeepCountSlider(
+              const SizedBox(height: TimeItSpace.gapDefault),
+              TimeItSlider(
                 title: 'Start beeps',
                 subtitle: 'One beep per second at the start of each phase',
-                value: settings.startBeepCount,
+                value: settings.startBeepCount.toDouble(),
+                min: 0,
+                max: SettingsStore.maxBeepCount.toDouble(),
                 enabled: settings.alertSounds,
-                onChanged: settings.setStartBeepCount,
+                onChanged: (v) => settings.setStartBeepCount(v.round()),
               ),
-              const SizedBox(height: 4),
+              const SizedBox(height: TimeItSpace.gapTight),
               _ToneDropdown(
                 title: 'Start sound',
                 subtitle: 'Short soft “do” at the start of each phase',
@@ -105,15 +107,18 @@ class SettingsScreen extends StatelessWidget {
                 previewKind: CueKind.phase,
                 onChanged: settings.setStartTone,
               ),
-              const SizedBox(height: 12),
-              _BeepCountSlider(
+              const SizedBox(height: TimeItSpace.insetSm),
+              TimeItSlider(
                 title: 'End beeps',
-                subtitle: 'How many short “do”s leading into the end of each phase',
-                value: settings.endBeepCount,
+                subtitle:
+                    'How many short “do”s leading into the end of each phase',
+                value: settings.endBeepCount.toDouble(),
+                min: 0,
+                max: SettingsStore.maxBeepCount.toDouble(),
                 enabled: settings.alertSounds,
-                onChanged: settings.setEndBeepCount,
+                onChanged: (v) => settings.setEndBeepCount(v.round()),
               ),
-              const SizedBox(height: 4),
+              const SizedBox(height: TimeItSpace.gapTight),
               _ToneDropdown(
                 title: 'End sound',
                 subtitle: 'Short soft “do” for the end-of-phase train',
@@ -122,7 +127,7 @@ class SettingsScreen extends StatelessWidget {
                 previewKind: CueKind.countdown,
                 onChanged: settings.setEndTone,
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: TimeItSpace.insetSm),
               _ToneDropdown(
                 title: 'Confirm sound',
                 subtitle:
@@ -132,46 +137,58 @@ class SettingsScreen extends StatelessWidget {
                 previewKind: CueKind.confirm,
                 onChanged: settings.setConfirmTone,
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: TimeItSpace.insetSm),
               _ToneDropdown(
                 title: 'Finish sound',
-                subtitle: 'Final cue after the last phase confirm (all rounds done)',
+                subtitle:
+                    'Final cue after the last phase confirm (all rounds done)',
                 value: settings.finishTone,
                 enabled: settings.alertSounds,
                 previewKind: CueKind.complete,
                 onChanged: settings.setFinishTone,
               ),
-              const SizedBox(height: 8),
-              _PrefSwitch(
+              const SizedBox(height: TimeItSpace.gapDefault),
+              TimeItListRow(
                 title: 'Vibrate on alert',
                 subtitle:
                     'Haptic pulse with start beeps, end beeps, confirm, and complete',
-                value: settings.vibrateOnAlert,
-                onChanged: settings.setVibrateOnAlert,
+                trailing: TimeItSwitch(
+                  value: settings.vibrateOnAlert,
+                  onChanged: settings.setVibrateOnAlert,
+                ),
+                onTap: () =>
+                    settings.setVibrateOnAlert(!settings.vibrateOnAlert),
               ),
-              const SizedBox(height: 28),
+              const SizedBox(height: TimeItSpace.s7 + 4),
               _SectionLabel('Timers'),
-              const SizedBox(height: 4),
-              _PrefSwitch(
+              const SizedBox(height: TimeItSpace.gapTight),
+              TimeItListRow(
                 title: 'Skip last rest',
                 subtitle:
                     'End the workout after the last work — omit a trailing rest',
-                value: settings.skipLastRest,
-                onChanged: settings.setSkipLastRest,
+                trailing: TimeItSwitch(
+                  value: settings.skipLastRest,
+                  onChanged: settings.setSkipLastRest,
+                ),
+                onTap: () => settings.setSkipLastRest(!settings.skipLastRest),
               ),
-              _PrefSwitch(
+              TimeItListRow(
                 title: 'Delete without confirmation',
                 subtitle:
                     'Remove a timer immediately — skip the Delete timer? dialog',
-                value: settings.deleteWithoutConfirmation,
-                onChanged: settings.setDeleteWithoutConfirmation,
+                trailing: TimeItSwitch(
+                  value: settings.deleteWithoutConfirmation,
+                  onChanged: settings.setDeleteWithoutConfirmation,
+                ),
+                onTap: () => settings.setDeleteWithoutConfirmation(
+                  !settings.deleteWithoutConfirmation,
+                ),
               ),
-              const SizedBox(height: 28),
+              const SizedBox(height: TimeItSpace.s7 + 4),
               _SectionLabel('About'),
-              const SizedBox(height: 8),
+              const SizedBox(height: TimeItSpace.gapDefault),
               const _AboutCard(),
-              // Keep the card clear of the scroll edge / home indicator.
-              const SizedBox(height: 24),
+              const SizedBox(height: TimeItSpace.s7),
             ],
           ),
         );
@@ -213,26 +230,17 @@ class _AboutCard extends StatelessWidget {
               filterQuality: FilterQuality.high,
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: TimeItSpace.insetSm),
           Text(
             'Workout interval timer · $_versionLabel',
-            style: TextStyle(
-              color: colors.mute,
-              fontWeight: FontWeight.w500,
-              fontSize: 13,
-            ),
+            style: TimeItTypography.subtitle.copyWith(color: colors.mute),
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: TimeItSpace.gapTight),
           Text(
             'Simple and advanced rounds — create and delete your own timers.',
-            style: TextStyle(
-              color: colors.mute,
-              fontWeight: FontWeight.w500,
-              fontSize: 13,
-              height: 1.35,
-            ),
+            style: TimeItTypography.subtitle.copyWith(color: colors.mute),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: TimeItSpace.gapDefault),
           Align(
             alignment: Alignment.centerLeft,
             child: TimeItButton(
@@ -249,39 +257,6 @@ class _AboutCard extends StatelessWidget {
   }
 }
 
-class _PrefSwitch extends StatelessWidget {
-  const _PrefSwitch({
-    required this.title,
-    required this.subtitle,
-    required this.value,
-    required this.onChanged,
-  });
-
-  final String title;
-  final String subtitle;
-  final bool value;
-  final ValueChanged<bool> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = TimeItColors.of(context);
-    return ListTile(
-      contentPadding: EdgeInsets.zero,
-      title: Text(title),
-      subtitle: Text(
-        subtitle,
-        style: TextStyle(
-          color: colors.mute,
-          fontSize: 13,
-          fontWeight: FontWeight.w500,
-        ),
-      ),
-      trailing: TimeItSwitch(value: value, onChanged: onChanged),
-      onTap: () => onChanged(!value),
-    );
-  }
-}
-
 class _SectionLabel extends StatelessWidget {
   const _SectionLabel(this.text);
 
@@ -291,87 +266,14 @@ class _SectionLabel extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       text,
-      style: AppTheme.header.copyWith(
-        fontSize: 18,
+      style: TimeItTypography.section.copyWith(
         color: TimeItColors.of(context).fg,
       ),
     );
   }
 }
 
-class _BeepCountSlider extends StatelessWidget {
-  const _BeepCountSlider({
-    required this.title,
-    required this.subtitle,
-    required this.value,
-    required this.onChanged,
-    this.enabled = true,
-  });
-
-  final String title;
-  final String subtitle;
-  final int value;
-  final ValueChanged<int> onChanged;
-  final bool enabled;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = TimeItColors.of(context);
-    final titleColor = enabled ? colors.fg : colors.mute;
-    return Opacity(
-      opacity: enabled ? 1 : 0.45,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: TextStyle(
-                        fontWeight: FontWeight.w500,
-                        color: titleColor,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      subtitle,
-                      style: TextStyle(
-                        color: colors.mute,
-                        fontSize: 13,
-                        fontWeight: FontWeight.w500,
-                        height: 1.35,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Text(
-                '$value',
-                style: AppTheme.header.copyWith(
-                  fontSize: 20,
-                  color: titleColor,
-                ),
-              ),
-            ],
-          ),
-          Slider(
-            value: value.toDouble(),
-            min: 0,
-            max: SettingsStore.maxBeepCount.toDouble(),
-            divisions: SettingsStore.maxBeepCount,
-            label: '$value',
-            onChanged: enabled ? (v) => onChanged(v.round()) : null,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
+/// Tone picker on [TimeItDropdown] — keeps Settings preview-play behavior.
 class _ToneDropdown extends StatefulWidget {
   const _ToneDropdown({
     required this.title,
@@ -387,7 +289,6 @@ class _ToneDropdown extends StatefulWidget {
   final AlertTone value;
   final ValueChanged<AlertTone> onChanged;
   final bool enabled;
-  /// Preview uses this cue’s volume + short vs emphasis take.
   final CueKind previewKind;
 
   @override
@@ -405,61 +306,26 @@ class _ToneDropdownState extends State<_ToneDropdown> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = TimeItColors.of(context);
-    final titleColor = widget.enabled ? colors.fg : colors.mute;
-    return Opacity(
-      opacity: widget.enabled ? 1 : 0.45,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            widget.title,
-            style: TextStyle(
-              fontWeight: FontWeight.w500,
-              color: titleColor,
-            ),
-          ),
-          const SizedBox(height: 2),
-          Text(
-            widget.subtitle,
-            style: TextStyle(
-              color: colors.mute,
-              fontSize: 13,
-              fontWeight: FontWeight.w500,
-              height: 1.35,
-            ),
-          ),
-          const SizedBox(height: 8),
-          DropdownMenu<AlertTone>(
-            key: ValueKey('${widget.title}-${widget.value.name}'),
-            initialSelection: widget.value,
-            enabled: widget.enabled,
-            expandedInsets: EdgeInsets.zero,
-            inputDecorationTheme: InputDecorationTheme(
-              border: OutlineInputBorder(borderRadius: AppTheme.corners),
-              contentPadding:
-                  const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-            ),
-            dropdownMenuEntries: [
-              for (final tone in AlertTone.values)
-                DropdownMenuEntry(value: tone, label: tone.label),
-            ],
-            onSelected: widget.enabled
-                ? (next) {
-                    if (next == null) return;
-                    widget.onChanged(next);
-                    unawaited(
-                      _preview.playTone(
-                        next,
-                        volume: CueAudio.volumeFor(widget.previewKind),
-                        emphasis: CueAudio.emphasisFor(widget.previewKind),
-                      ),
-                    );
-                  }
-                : null,
-          ),
-        ],
-      ),
+    return TimeItDropdown<AlertTone>(
+      title: widget.title,
+      subtitle: widget.subtitle,
+      value: widget.value,
+      items: AlertTone.values,
+      itemLabel: (tone) => tone.label,
+      enabled: widget.enabled,
+      onChanged: (next) {
+        widget.onChanged(next);
+        final kind = widget.previewKind;
+        final volume = switch (kind) {
+          CueKind.phase || CueKind.countdown => 0.55,
+          CueKind.confirm || CueKind.complete => 1.0,
+        };
+        final emphasis =
+            kind == CueKind.confirm || kind == CueKind.complete;
+        unawaited(
+          _preview.playTone(next, volume: volume, emphasis: emphasis),
+        );
+      },
     );
   }
 }

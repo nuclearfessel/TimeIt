@@ -42,10 +42,7 @@ class TimeItPhaseBand extends StatelessWidget {
             children: [
               Text(
                 (label ?? phase.label).toUpperCase(),
-                style: TextStyle(
-                  fontFamily: TimeItTypography.familyBody,
-                  fontWeight: TimeItTypography.weightBold,
-                  fontSize: TimeItTypography.sizeSm,
+                style: TimeItTypography.phaseLabelTight.copyWith(
                   letterSpacing: 1.2,
                   color: onLabel,
                 ),

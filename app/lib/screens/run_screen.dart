@@ -228,14 +228,10 @@ class _TimerPane extends StatelessWidget {
                         if (showProgress)
                           SizedBox(
                             width: constraints.maxWidth - 16,
-                            child: ClipRRect(
-                              borderRadius: AppTheme.corners,
-                              child: LinearProgressIndicator(
-                                value: progress,
-                                minHeight: 8,
-                                backgroundColor: onBg.withValues(alpha: 0.2),
-                                color: onBg,
-                              ),
+                            child: TimeItProgress(
+                              type: TimeItProgressType.linear,
+                              value: progress,
+                              onChrome: true,
                             ),
                           ),
                         SizedBox(height: gap),

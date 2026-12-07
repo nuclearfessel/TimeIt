@@ -41,13 +41,7 @@ class TimeItSegmented<T> extends StatelessWidget {
         shape: WidgetStatePropertyAll(
           RoundedRectangleBorder(borderRadius: TimeItRadius.control),
         ),
-        textStyle: WidgetStatePropertyAll(
-          TextStyle(
-            fontFamily: TimeItTypography.familyBody,
-            fontWeight: TimeItTypography.weightMedium,
-            fontSize: TimeItTypography.sizeSm,
-          ),
-        ),
+        textStyle: const WidgetStatePropertyAll(TimeItTypography.subtitle),
         overlayColor: TimeItOverlays.forSurface(colors),
       ),
     );

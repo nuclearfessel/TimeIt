@@ -14,6 +14,5 @@
       }
     ]
   },
-  "conflictResolution": "ask",
-  "notes": "Foundations-only. After export, run npm run sync:tokens to mirror into src/tokens/ for Monitor."
+  "conflictResolution": "ask"
 }

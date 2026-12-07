@@ -18,4 +18,10 @@ abstract final class TimeItBorder {
   static const double card = width1;
   static const double field = width1;
   static const double iconButton = width0;
+  static const double sheet = widthNone;
+  static const double dialog = widthNone;
+  static const double snackbar = widthNone;
+  static const double dropdown = widthDefault;
+  static const double onChrome = widthDefault;
+  static const double progress = 3;
 }

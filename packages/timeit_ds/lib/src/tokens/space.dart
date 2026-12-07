@@ -23,4 +23,10 @@ abstract final class TimeItSpace {
   static const double insetMd = s4;
   static const double insetLg = s7;
   static const double insetScreen = s4;
+
+  // Semantic control
+  static const double controlTrack = s1;
+  static const double controlHandle = s1;
+  static const double controlSwitchHeight = s8;
+  static const double controlWheelItem = s9;
 }

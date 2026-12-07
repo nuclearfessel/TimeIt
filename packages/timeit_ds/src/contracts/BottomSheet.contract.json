@@ -1,0 +1,44 @@
+{
+  "name": "BottomSheet",
+  "opsStatus": "accepted",
+  "taxonomy": "organism",
+  "summary": "Modal sheet from the bottom — handle, title, and stacked Sheet Option rows.",
+  "figma": {
+    "source": "figma",
+    "fileKey": "Od2k1UKepsn9MCVPH6nyiu",
+    "nodeId": "14:261"
+  },
+  "props": [],
+  "behaviors": [],
+  "docs": {
+    "summary": "Flutter showModalBottomSheet patterns — coded as TimeItBottomSheet content.",
+    "whenToUse": [
+      "Create flows and short choice lists (new timer, wheel-picker host)."
+    ],
+    "whenNotToUse": [
+      "Blocking confirms that need Dialog.",
+      "Transient toasts — use Snackbar."
+    ],
+    "a11y": [
+      "Announce the sheet title when opened.",
+      "Options are separate focusable rows."
+    ],
+    "do": [
+      "Top corners only (sheet radius 16).",
+      "Handle + title + Sheet Option rows.",
+      "Use sheet size/color tokens."
+    ],
+    "dont": [
+      "Put primary CTAs above the handle.",
+      "Use as a full-screen route replacement without a dismiss path."
+    ],
+    "related": [
+      "SheetOption",
+      "Dialog",
+      "Snackbar"
+    ]
+  },
+  "storybook": {
+    "title": "Components/BottomSheet"
+  }
+}

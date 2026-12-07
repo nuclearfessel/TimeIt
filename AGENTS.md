@@ -41,7 +41,7 @@ The owner will continue this work in **Cursor**. Cursor reads this `AGENTS.md` a
 - README is the public app readme (no open-questions list). Keep undecided items in `AGENTS.md` only.
 
 ## Open questions for the owner
-_(none — confirm tone after start/end beep trains shipped; richer voice/custom deferred unless revisited)_
+_(none — confirm tone after start/end beep trains shipped; spoken phase names / custom sound files will never be used — closed 2026-12-05)_
 
 ## How the owner likes to work (observed)
 - Confirm before outward-facing or hard-to-undo actions: they approved each of these explicitly before it happened (downloading files, creating the repo, committing and pushing). Keep doing that — **except** for the trigger phrases below.
@@ -63,6 +63,7 @@ Full detail: `.cursor/rules/workflow-triggers.mdc`.
 - **Figma Components layout (owner):** Things can be too vertical — prefer rows / multi-column grids for showcases and Documentation (not tall single columns). Showcase + README frames use **16px** corner radius. No local token/style ownership in Components — Foundations only. New components need showcase + component description + README card. Full detail: `.cursor/rules/design-system-ops.mdc`.
 - **Command precedence:** Product **`New!` / `Go!` / `implement`** still mean TimeIt app ship/branch (`.cursor/rules/workflow-triggers.mdc`). DSO’s Check! / New! / Go! apply only when the owner is clearly operating the **design system** (`packages/timeit_ds` or the ops kit itself). If ambiguous, ask — do not run DSO ship on the app, or app TestFlight on the DS package alone.
 - **Hard rule from DSO:** ops wires profile/contracts/checks; it does not restyle product UI to another system. AI authors contracts; Check! refuses; Monitor only displays.
+- **Hard rule — Figma must not break (owner, 2026-12-06):** Any adoption / wiring / “use the Components library” work **must not** destroy or regress how screens look. **No gut-and-rebuild** of Product user flow (`kIMFDhPsFzdv7NhEn4FTWT`) Screen library masters or flow frames. Do not clear Device frames, replace screenshot/image fills with crude assemblies, or restyle comps so they no longer match the app. Prefer leave-as-is, surgical nested swaps that preserve layout and look, or ask first. If a change would look wrong next to the shipping app, do not make it.
 - **Check! won’t-fix (owner, 2026-12-05):** do **not** resurface — Focus state variants; semantic warning/success/info/danger; Foundations “no components”; Components-file “no variables” (tokens live in Foundations). Treat as closed noise, not open work.
 - **Foundations token dump (owner, 2026-12-05):** every **Check!** (and after Foundations publish) must `figma_export_tokens` → `packages/timeit_ds/lib/src/tokens/figma/foundations.tokens.json`, then `npm run sync:tokens` to mirror Monitor’s `src/tokens/foundations.tokens.json`. Details: `packages/timeit_ds/lib/src/tokens/SOURCE.md`.
 - Refresh the kit by re-copying from `nuclearfessel/design-system-ops` (this tree is not a git submodule).
@@ -116,5 +117,5 @@ Full detail: `.cursor/rules/workflow-triggers.mdc`.
 - Skip with owner scope: `docs only` / `no release builds` / `no TestFlight`.
 
 ## Suggested next steps
-1. Confirm **v1.1.5** in TestFlight / App Store Connect after Actions succeed.
-2. Optional later: spoken phase names or fully custom sound files.
+- Local DS package + app screen adoption is on `feature-update-fixes` (uncommitted until owner **`Go!`**). Figma Product user flow left as restored — do not gut-rebuild for library wiring.
+- Optional: device smoke of adopted screens; then **`Go!`** to ship.

@@ -1,0 +1,50 @@
+{
+  "name": "Progress",
+  "opsStatus": "accepted",
+  "taxonomy": "atom",
+  "summary": "Linear bar and circular spinner for in-progress work — accent indicator on line track.",
+  "figma": {
+    "source": "figma",
+    "fileKey": "Od2k1UKepsn9MCVPH6nyiu",
+    "nodeId": "14:335"
+  },
+  "props": [
+    {
+      "name": "type",
+      "values": ["linear", "circular"],
+      "bindings": {
+        "figma": { "pairWith": "Type" }
+      }
+    }
+  ],
+  "behaviors": [],
+  "docs": {
+    "summary": "Flutter LinearProgressIndicator / CircularProgressIndicator — coded as TimeItProgress.",
+    "whenToUse": [
+      "Loading saves, waits, and indeterminate work."
+    ],
+    "whenNotToUse": [
+      "Timer countdown — use Timer Digits / Phase Band.",
+      "User-editable ranges — use Slider."
+    ],
+    "a11y": [
+      "Expose determinate value when known.",
+      "Indeterminate mode announces busy state."
+    ],
+    "do": [
+      "Indicator = accent; track = line.",
+      "Use TimeItSize.progressLinearHeight / progressCircularSize."
+    ],
+    "dont": [
+      "Use as a decorative accent without meaning.",
+      "Restyle away from progress component colors."
+    ],
+    "related": [
+      "Slider",
+      "TimerDigits"
+    ]
+  },
+  "storybook": {
+    "title": "Components/Progress"
+  }
+}
