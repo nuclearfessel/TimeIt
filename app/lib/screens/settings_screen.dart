@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:timeit_ds/timeit_ds.dart';
 
 import '../models/alert_tone.dart';
@@ -210,10 +211,19 @@ class SettingsScreen extends StatelessWidget {
 }
 
 /// Brand + version + in-app user guide.
-class _AboutCard extends StatelessWidget {
+///
+/// Version comes from [PackageInfo] (Flutter marketing version in
+/// `app/pubspec.yaml`), not a hardcoded string — so About stays in sync
+/// with GitHub Releases after each bump.
+class _AboutCard extends StatefulWidget {
   const _AboutCard();
 
-  static const _versionLabel = 'v1.1.9';
+  @override
+  State<_AboutCard> createState() => _AboutCardState();
+}
+
+class _AboutCardState extends State<_AboutCard> {
+  late final Future<PackageInfo> _packageInfo = PackageInfo.fromPlatform();
 
   void _openGuide(BuildContext context) {
     Navigator.of(context).push(
@@ -243,9 +253,18 @@ class _AboutCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: TimeItSpace.insetSm),
-          Text(
-            'Workout interval timer · $_versionLabel',
-            style: TimeItTypography.subtitle.copyWith(color: colors.mute),
+          FutureBuilder<PackageInfo>(
+            future: _packageInfo,
+            builder: (context, snapshot) {
+              final version = snapshot.data?.version;
+              final label = version == null || version.isEmpty
+                  ? 'Workout interval timer'
+                  : 'Workout interval timer · v$version';
+              return Text(
+                label,
+                style: TimeItTypography.subtitle.copyWith(color: colors.mute),
+              );
+            },
           ),
           const SizedBox(height: TimeItSpace.gapTight),
           Text(

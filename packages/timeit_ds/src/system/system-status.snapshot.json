@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T23:37:43.870Z",
+  "generatedAt": "2026-12-07T08:04:15.142Z",
   "note": "Flutter has no Storybook — storybook/docs gaps overridden to Agree (N/A). Code surfaces are lib/src/components/*.dart (TimeIt*). Live Monitor audit should use Flutter dart detection + disabled storybookLinks/docs lanes.",
   "split": "AI authors contracts; Check! refuses; Monitor only displays",
   "lanes": {
