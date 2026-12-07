@@ -4,7 +4,7 @@ publish_to: 'none'
 # Versioning matches Shopped: patch runs 0..9, then minor +1 (1.0.9 → 1.1.0);
 # minor 0..9, then major +1 (9.9.9 → 10.0.0). The +build number increases by
 # one on every release. Use: python scripts/bump_release_version.py --write
-version: 1.2.0+32
+version: 1.2.0+33
 environment:
   sdk: ^3.13.3
 
@@ -20,6 +20,7 @@ dependencies:
     path: ../packages/timeit_ds
   wakelock_plus: ^1.8.2
   material_symbols_icons: ^4.2960.0
+  package_info_plus: ^10.2.2
 
 dev_dependencies:
   flutter_test:
