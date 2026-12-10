@@ -19,3 +19,9 @@ __pycache__/
 
 # scratch screenshots / scripts
 /.tmp/
+
+# Native iOS signing cache / archives (CI only)
+/ios/TimeItApp/fastlane/signing-cache/
+/ios/TimeItApp/build/
+/ios/TimeItApp/fastlane/report.xml
+/ios/TimeItApp/Gemfile.lock
