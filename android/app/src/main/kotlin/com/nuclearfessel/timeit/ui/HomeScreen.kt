@@ -47,7 +47,7 @@ import com.nuclearfessel.timeit.ds.TimeItType
 import com.nuclearfessel.timeit.tokens.TimeItComponent
 
 @Composable
-fun HomeScreen(timers: TimerRepository, settings: SettingsRepository) {
+fun HomeScreen(timers: TimerRepository, settings: SettingsRepository, onRun: (WorkoutTimer) -> Unit) {
     val list by timers.timers.collectAsState()
     val prefs by settings.state.collectAsState()
     val colors = TimeIt.colors
@@ -73,7 +73,7 @@ fun HomeScreen(timers: TimerRepository, settings: SettingsRepository) {
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     items(list, key = { it.id }) { timer ->
-                        TimerCard(timer, skipLastRest = prefs.skipLastRest)
+                        TimerCard(timer, skipLastRest = prefs.skipLastRest, onClick = { onRun(timer) })
                     }
                 }
             }
@@ -93,7 +93,7 @@ fun HomeScreen(timers: TimerRepository, settings: SettingsRepository) {
 }
 
 @Composable
-private fun TimerCard(timer: WorkoutTimer, skipLastRest: Boolean) {
+private fun TimerCard(timer: WorkoutTimer, skipLastRest: Boolean, onClick: () -> Unit) {
     val colors = TimeIt.colors
     val kindLabel = if (timer.kind == TimerKind.Simple) "Simple" else "Advanced"
     val total = formatSeconds(timer.totalSeconds(skipLastRest))
@@ -104,7 +104,7 @@ private fun TimerCard(timer: WorkoutTimer, skipLastRest: Boolean) {
     }
     TimeItCard(
         modifier = Modifier.fillMaxWidth(),
-        onClick = { /* Run screen: not built yet */ },
+        onClick = onClick,
         padding = PaddingValues(start = 8.dp, top = 14.dp, end = 8.dp, bottom = 14.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {

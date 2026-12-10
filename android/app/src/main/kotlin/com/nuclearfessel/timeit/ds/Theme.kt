@@ -39,6 +39,8 @@ class TimeItColorScheme(val dark: Boolean, private val p: TimeItPalette) {
     val pressOnSurface = Color(p.colorOverlayPressOnSurface)
     val hoverOnSurface = Color(p.colorOverlayHoverOnSurface)
     val scrim = Color(p.colorScrim)
+    val onChrome = Color(p.colorOnChrome)
+    val onChromeInk = Color(p.colorOnChromeInk)
     val palette: TimeItPalette get() = p
 }
 

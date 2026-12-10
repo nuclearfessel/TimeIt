@@ -57,6 +57,9 @@ class TimerEngine(
 
     private val currentStep: IntervalStep? get() = schedule.getOrNull(index)
 
+    /** Step at [i] in the loaded schedule (for the "Up next" strip). */
+    fun stepAt(i: Int): IntervalStep? = schedule.getOrNull(i)
+
     private fun remainingMs(): Long = when {
         status == EngineStatus.Paused || status == EngineStatus.Idle -> remainingWhenPausedMs
         status == EngineStatus.Finished -> 0

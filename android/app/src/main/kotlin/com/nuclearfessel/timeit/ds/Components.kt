@@ -70,6 +70,24 @@ fun Modifier.timeItPressable(
     )
 }
 
+/** Press feedback with a caller-chosen overlay color (run-chrome controls). */
+@Composable
+fun Modifier.overlayPressable(
+    onClick: (() -> Unit)?,
+    pressColor: Color,
+    shape: Shape = TimeItControlShape,
+): Modifier {
+    val source = remember { MutableInteractionSource() }
+    val pressed = source.collectIsPressedAsState().value
+    val m = this.clip(shape).background(if (pressed && onClick != null) pressColor else Color.Transparent)
+    return if (onClick == null) m else m.clickable(
+        interactionSource = source,
+        indication = null,
+        role = Role.Button,
+        onClick = onClick,
+    )
+}
+
 @Composable
 fun TimeItCard(
     modifier: Modifier = Modifier,
