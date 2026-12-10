@@ -28,9 +28,9 @@ class FlowWatcher<T : Any>(flow: StateFlow<T>, scope: CoroutineScope, onChange: 
 // Kotlin default arguments, companion objects and enum `entries` are awkward from
 // Swift, so the iOS app uses these small helpers instead.
 
-fun newSimpleTimer(): WorkoutTimer = WorkoutTimer.newSimple()
+fun makeSimpleTimer(): WorkoutTimer = WorkoutTimer.newSimple()
 
-fun newAdvancedTimer(): WorkoutTimer = WorkoutTimer.newAdvanced()
+fun makeAdvancedTimer(): WorkoutTimer = WorkoutTimer.newAdvanced()
 
 fun renameTimer(timer: WorkoutTimer, name: String): WorkoutTimer = timer.copy(name = name)
 

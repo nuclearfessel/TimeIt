@@ -1,4 +1,4 @@
-﻿import SwiftUI
+import SwiftUI
 import TimeItCore
 
 @main
@@ -44,7 +44,7 @@ struct RootView: View {
                         onSettings: { route = .settings },
                         onCreate: { kind in
                             let timer = kind == TimerKind.simple
-                                ? IosBridgeKt.newSimpleTimer() : IosBridgeKt.newAdvancedTimer()
+                                ? IosBridgeKt.makeSimpleTimer() : IosBridgeKt.makeAdvancedTimer()
                             editor = EditorModel(timer: timer, isNew: true)
                             route = .editor
                         },
