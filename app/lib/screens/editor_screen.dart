@@ -234,9 +234,29 @@ class _EditorScreenState extends State<EditorScreen> {
           ),
         ],
       ),
+      // Add round: same extended FAB, same placement as Home's "New timer".
+      // Hidden while the keyboard is up so it doesn't ride on top of it.
+      floatingActionButton:
+          draft.kind == TimerKind.advanced &&
+              MediaQuery.viewInsetsOf(context).bottom == 0
+          ? Padding(
+              padding: const EdgeInsets.only(right: 16, bottom: 12),
+              child: TimeItFabExtended(
+                label: 'Add round',
+                onPressed: _addRound,
+              ),
+            )
+          : null,
       body: ListView(
         controller: _pageScroll,
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
+        // Bottom = the 24px that sits above the Total line, plus the system
+        // inset, so the Total text clears the screen edge by the same gap.
+        padding: EdgeInsets.fromLTRB(
+          16,
+          8,
+          16,
+          24 + MediaQuery.paddingOf(context).bottom,
+        ),
         children: [
           TimeItTextField(
             controller: _name,
@@ -476,34 +496,27 @@ class _EditorScreenState extends State<EditorScreen> {
           ),
         ),
         const SizedBox(height: 12),
-      ] else
-        const SizedBox(height: 8),
-      Align(
-        alignment: Alignment.centerLeft,
-        child: TimeItButton(
-          label: 'Add round',
-          icon: const Icon(TimeItIcons.add, weight: 300),
-          onPressed: () {
-            setState(() {
-              draft.advancedRounds.add(
-                TimerRound(
-                  steps: [
-                    IntervalStep(
-                      type: PhaseType.work,
-                      seconds: PhaseType.work.defaultSeconds,
-                    ),
-                    IntervalStep(
-                      type: PhaseType.rest,
-                      seconds: PhaseType.rest.defaultSeconds,
-                    ),
-                  ],
-                ),
-              );
-            });
-          },
-        ),
-      ),
+      ],
     ];
+  }
+
+  void _addRound() {
+    setState(() {
+      draft.advancedRounds.add(
+        TimerRound(
+          steps: [
+            IntervalStep(
+              type: PhaseType.work,
+              seconds: PhaseType.work.defaultSeconds,
+            ),
+            IntervalStep(
+              type: PhaseType.rest,
+              seconds: PhaseType.rest.defaultSeconds,
+            ),
+          ],
+        ),
+      );
+    });
   }
 }
 
