@@ -1,0 +1,55 @@
+name: TimeIt
+options:
+  bundleIdPrefix: com.nuclearfessel
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+packages:
+  TimeItDS:
+    path: ../TimeItDS
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    MARKETING_VERSION: "1.2.3"
+    CURRENT_PROJECT_VERSION: "36"
+targets:
+  TimeIt:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+      - path: Resources
+    dependencies:
+      - package: TimeItDS
+        product: TimeItDS
+    # Builds the shared Kotlin core into shared/build/xcode-frameworks for the
+    # current configuration and SDK, then Swift imports it as `TimeItCore`.
+    preBuildScripts:
+      - name: Build shared Kotlin framework
+        basedOnDependencyAnalysis: false
+        script: |
+          cd "$SRCROOT/../.."
+          ./gradlew :shared:embedAndSignAppleFrameworkForXcode --console=plain
+    settings:
+      base:
+        # Replaced with com.nuclearfessel.timeit at cutover (the Flutter app owns it until then).
+        PRODUCT_BUNDLE_IDENTIFIER: com.nuclearfessel.timeit.native
+        PRODUCT_NAME: TimeIt
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        FRAMEWORK_SEARCH_PATHS: "$(SRCROOT)/../../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"
+        OTHER_LDFLAGS: "$(inherited) -framework TimeItCore"
+        TARGETED_DEVICE_FAMILY: "1"
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: TimeIt
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight

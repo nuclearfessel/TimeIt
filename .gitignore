@@ -10,3 +10,9 @@ local.properties
 
 # Python bytecode
 __pycache__/
+
+# XcodeGen output (ios/TimeItApp/project.yml is the source)
+/ios/TimeItApp/TimeIt.xcodeproj/
+/ios/TimeItApp/Sources/Info.plist
+/ios/TimeItDS/.build/
+

@@ -40,6 +40,19 @@ jobs:
         run: python3 tools/tokens/gen_tokens.py --check
       - run: ./gradlew :shared:jvmTest --console=plain
 
+  android-app:
+    name: Android app (debug build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - run: chmod +x gradlew
+      - run: ./gradlew :android:app:assembleDebug --console=plain
+
   ios-framework:
     name: iOS framework (Kotlin/Native)
     runs-on: macos-latest
@@ -57,3 +70,26 @@ jobs:
       - name: Build TimeItDS (SwiftUI design system)
         working-directory: ios/TimeItDS
         run: xcodebuild -scheme TimeItDS -destination 'generic/platform=iOS Simulator' build
+
+  ios-app:
+    name: iOS app (SwiftUI shell, simulator build)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - run: chmod +x gradlew
+      - run: brew install xcodegen
+      - name: Generate Xcode project
+        working-directory: ios/TimeItApp
+        run: xcodegen generate
+      # The project's pre-build script builds the Kotlin framework via Gradle.
+      - name: Build TimeIt (simulator, unsigned)
+        working-directory: ios/TimeItApp
+        run: >
+          xcodebuild -project TimeIt.xcodeproj -scheme TimeIt
+          -sdk iphonesimulator -destination 'generic/platform=iOS Simulator'
+          ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO build
