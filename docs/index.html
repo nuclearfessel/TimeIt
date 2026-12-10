@@ -107,9 +107,12 @@
     <div class="shot-row">
       <figure class="shot-figure shot-portrait">
         <div class="shot-frame">
-          <img src="assets/timeit/Screenshots/01-home.svg" alt="TimeIt home screen listing simple and advanced timers." width="1272" height="2752" />
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="assets/timeit/Screenshots/01-home-dark.svg" />
+            <img src="assets/timeit/Screenshots/01-home-light.svg" alt="TimeIt home screen listing simple and advanced timers, each with a drag handle and a More button." width="1272" height="2752" />
+          </picture>
         </div>
-        <figcaption>Home — your timers, create, edit, delete.</figcaption>
+        <figcaption>Home — your timers. Drag the handle to reorder; More opens the menu.</figcaption>
       </figure>
       <figure class="shot-figure shot-portrait">
         <div class="shot-frame">
@@ -119,7 +122,10 @@
       </figure>
       <figure class="shot-figure shot-portrait">
         <div class="shot-frame">
-          <img src="assets/timeit/Screenshots/05-editor-simple.svg" alt="Simple timer editor with grouped phases, Add phase chips, and rounds." width="1272" height="2752" />
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="assets/timeit/Screenshots/05-editor-simple-dark.svg" />
+            <img src="assets/timeit/Screenshots/05-editor-simple-light.svg" alt="Simple timer editor with grouped phases, Add phase chips, and rounds." width="1272" height="2752" />
+          </picture>
         </div>
         <figcaption>Simple editor — grouped phases, Add phase chips, and rounds −/+.</figcaption>
       </figure>
@@ -128,13 +134,28 @@
     <div class="shot-row">
       <figure class="shot-figure shot-portrait">
         <div class="shot-frame">
-          <img src="assets/timeit/Screenshots/06-editor-advanced.svg" alt="Advanced timer editor with rounds, Times per round, and Add phase chips." width="1272" height="2752" />
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="assets/timeit/Screenshots/06-editor-advanced-dark.svg" />
+            <img src="assets/timeit/Screenshots/06-editor-advanced-light.svg" alt="Advanced timer editor with rounds, Times per round, and Add phase chips." width="1272" height="2752" />
+          </picture>
         </div>
-        <figcaption>Advanced editor — each round has its own stack and Times count.</figcaption>
+        <figcaption>Advanced editor — each round has its own stack and Times count; Add round floats bottom right.</figcaption>
       </figure>
       <figure class="shot-figure shot-portrait">
         <div class="shot-frame">
-          <img src="assets/timeit/Screenshots/04-settings.svg" alt="Settings with theme, beep counts, sound tone dropdowns, and timer preferences." width="1272" height="2752" />
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="assets/timeit/Screenshots/09-home-menu-dark.svg" />
+            <img src="assets/timeit/Screenshots/09-home-menu-light.svg" alt="The timer menu open over a timer: Edit timer, Rename timer, Duplicate timer and Delete timer." width="1272" height="2752" />
+          </picture>
+        </div>
+        <figcaption>Timer menu — edit, rename, duplicate or delete, from More or a long-press.</figcaption>
+      </figure>
+      <figure class="shot-figure shot-portrait">
+        <div class="shot-frame">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="assets/timeit/Screenshots/04-settings-dark.svg" />
+            <img src="assets/timeit/Screenshots/04-settings-light.svg" alt="Settings with theme, beep counts, sound tone dropdowns, and timer preferences." width="1272" height="2752" />
+          </picture>
         </div>
         <figcaption>Settings — tones, vibrate, skip last rest, and more.</figcaption>
       </figure>
@@ -150,13 +171,15 @@
     <div class="modes">
       <div>
         <h3>Simple</h3>
-        <p>Standby, work, rest, and rounds. Set durations with min/sec wheels, nudge rounds with −/+, then save it as your own.</p>
+        <p>Standby, work, rest, and rounds. New phases start at 10 s standby, 30 s work and 30 s rest. Set durations with min/sec wheels, nudge rounds with −/+, then save it as your own.</p>
       </div>
       <div>
         <h3>Advanced</h3>
         <p>Build rounds in order. Each round has its own phase stack and a Times count (1–99) — standby, work, and rest in any mix — so later rounds can differ from earlier ones.</p>
       </div>
     </div>
+
+    <p class="lede">Your timers, your order: drag the handle on a timer to rearrange the list, and open its More menu — or long-press it — to edit, rename, duplicate or delete it. In the advanced editor, the Add round button floats at the bottom right, just like New timer on Home.</p>
 
     <figure class="brand-figure">
       <picture>

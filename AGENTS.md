@@ -94,6 +94,11 @@ Full detail: `.cursor/rules/workflow-triggers.mdc`.
 - Third-party revenue and install figures are unreliable estimates.
 - Store screenshots belong to their owners; keep the board for private reference.
 
+## Guide screenshots (owner, 2026-12-09)
+- Every screenshot that changes with the app theme ships in **both** themes: `<name>-dark` and `<name>-light` (`docs/assets/timeit/Screenshots/`, `branding/Screenshots/`, `app/assets/guide/`). Pages and README use `<picture>` with `prefers-color-scheme: dark`; the in-app guide (`_Shot(themed: true)`) follows the app theme.
+- Only the **run** screens (`02-run-portrait`, `03-run-active`, `08-run-landscape`) are theme-independent and stay single files.
+- Capture from the emulator at `wm size 1272x2888`, crop 68px top and bottom → 1272×2752, then `scripts/png_to_screenshot_svg.py` for the SVG shells. Reset `wm size` afterwards.
+
 ## Brand package
 - Desktop handoff: `C:\Users\bitte\Desktop\Apps\TimeIt` (Interlocking Lanes, corrected weave).
 - Wired into `branding/`, `docs/assets/timeit/`, Android `mipmap` / adaptive icons, iOS `AppIcon.appiconset`, and `app/assets/brand/`.
