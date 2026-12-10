@@ -1,4 +1,4 @@
-﻿import SwiftUI
+import SwiftUI
 import TimeItCore
 import TimeItDS
 
@@ -219,22 +219,22 @@ private struct BlockView: View {
     let onLink: (String) -> Void
 
     var body: some View {
-        switch block.kind {
-        case GuideKind.space:
+        switch block.kind.name {
+        case "Space":
             Spacer().frame(height: CGFloat(block.height))
-        case GuideKind.body:
+        case "Body":
             GuideBodyText(text: block.text, color: colors.fg)
                 .frame(maxWidth: .infinity, alignment: .leading)
-        case GuideKind.subhead:
+        case "Subhead":
             TimeItText(text: block.text, style: TimeItTextStyles.header, color: colors.fg, size: 17)
                 .padding(.bottom, 8)
-        case GuideKind.bullets:
+        case "Bullets":
             VStack(alignment: .leading, spacing: 0) {
                 ForEach(Array(block.items.enumerated()), id: \.offset) { _, item in
                     BulletRow { GuideBodyText(text: item, color: colors.fg) }
                 }
             }
-        case GuideKind.numbered:
+        case "Numbered":
             VStack(alignment: .leading, spacing: 0) {
                 ForEach(Array(block.items.enumerated()), id: \.offset) { i, item in
                     HStack(alignment: .top, spacing: 0) {
@@ -249,9 +249,9 @@ private struct BlockView: View {
                     .padding(.bottom, 8)
                 }
             }
-        case GuideKind.bullet:
+        case "Bullet":
             BulletRow { LeadText(lead: block.text, detail: block.detail) }
-        case GuideKind.phaseBullet:
+        case "PhaseBullet":
             HStack(alignment: .top, spacing: 10) {
                 RoundedRectangle(cornerRadius: 3)
                     .fill(block.phase.map { colors.phaseColor($0) } ?? colors.mute)
@@ -260,9 +260,9 @@ private struct BlockView: View {
                 LeadText(lead: block.text, detail: block.detail)
             }
             .padding(.bottom, 8)
-        case GuideKind.shot:
+        case "Shot":
             ShotView(block: block)
-        case GuideKind.link:
+        case "Link":
             Button(action: { onLink(block.url) }) {
                 TimeItText(text: block.text, style: TimeItTextStyles.body, color: colors.color(colors.p.colorLink), weight: 500)
                     .padding(.horizontal, 4)
@@ -271,9 +271,9 @@ private struct BlockView: View {
             }
             .buttonStyle(PressOverlayStyle(radius: timeItControlRadius, press: colors.pressOnSurface))
             .frame(maxWidth: .infinity, alignment: .leading)
-        case GuideKind.miniStrip:
+        case "MiniStrip":
             MiniStrip()
-        case GuideKind.legend:
+        case "Legend":
             PhaseLegend()
         default:
             EmptyView()
