@@ -1,0 +1,26 @@
+{
+  "_comment": "Composed text styles, mirrored from packages/timeit_ds/lib/src/tokens/typography.dart (the composed styles are not exported by Figma variables). family: display = Hepta Slab, body = Plus Jakarta Sans. lineHeight is a multiple of font size (omit for default). letterSpacing is in px. onChromePrimary is 20 when the control is >= 64 tall, else 18 (Large / Compact).",
+  "styles": {
+    "digits":              { "family": "display", "weight": 600, "size": 72, "lineHeight": 1.0, "letterSpacing": -2, "tabular": true },
+    "digitsSm":            { "family": "display", "weight": 600, "size": 48, "lineHeight": 1.0, "letterSpacing": -2, "tabular": true },
+    "header":              { "family": "display", "weight": 600, "size": 22 },
+    "title":               { "family": "display", "weight": 600, "size": 18 },
+    "section":             { "family": "display", "weight": 600, "size": 18 },
+    "meta":                { "family": "display", "weight": 600, "size": 16 },
+    "value":               { "family": "display", "weight": 600, "size": 20 },
+    "button":              { "family": "body",    "weight": 700, "size": 15, "letterSpacing": 0.1 },
+    "body":                { "family": "body",    "weight": 500, "size": 15, "lineHeight": 1.35 },
+    "subtitle":            { "family": "body",    "weight": 500, "size": 13, "lineHeight": 1.35 },
+    "sheetTitle":          { "family": "body",    "weight": 600, "size": 16, "lineHeight": 1.2 },
+    "emptyHeadline":       { "family": "display", "weight": 600, "size": 26 },
+    "emptyHeadlineLandscape": { "family": "display", "weight": 600, "size": 22 },
+    "emptyBody":           { "family": "body",    "weight": 500, "size": 14, "lineHeight": 1.4 },
+    "emptyBodyLandscape":  { "family": "body",    "weight": 500, "size": 13.5, "lineHeight": 1.4 },
+    "phaseLabel":          { "family": "body",    "weight": 700, "size": 18, "lineHeight": 1.0, "letterSpacing": 2 },
+    "phaseLabelTight":     { "family": "body",    "weight": 700, "size": 14, "lineHeight": 1.0, "letterSpacing": 2 },
+    "onChromePrimaryLarge":   { "family": "display", "weight": 600, "size": 20 },
+    "onChromePrimaryCompact": { "family": "display", "weight": 600, "size": 18 },
+    "onChromeSecondary":   { "family": "body",    "weight": 700, "size": 16, "letterSpacing": 0.2 },
+    "runMeta":             { "family": "body",    "weight": 500, "size": 14, "lineHeight": 1.3 }
+  }
+}

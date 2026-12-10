@@ -36,6 +36,8 @@ jobs:
           java-version: "17"
       - uses: gradle/actions/setup-gradle@v4
       - run: chmod +x gradlew
+      - name: Generated tokens are current
+        run: python3 tools/tokens/gen_tokens.py --check
       - run: ./gradlew :shared:jvmTest --console=plain
 
   ios-framework:
@@ -51,3 +53,7 @@ jobs:
       - run: chmod +x gradlew
       # Compiles the shared core for iOS and runs the same tests on the simulator.
       - run: ./gradlew :shared:linkDebugFrameworkIosSimulatorArm64 :shared:iosSimulatorArm64Test --console=plain
+      # The generated SwiftUI tokens must compile for iOS.
+      - name: Build TimeItDS (SwiftUI design system)
+        working-directory: ios/TimeItDS
+        run: xcodebuild -scheme TimeItDS -destination 'generic/platform=iOS Simulator' build
