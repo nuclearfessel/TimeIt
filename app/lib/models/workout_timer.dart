@@ -23,8 +23,8 @@ class WorkoutTimer {
     required this.name,
     required this.kind,
     this.standbySeconds = 10,
-    this.workSeconds = 40,
-    this.restSeconds = 20,
+    this.workSeconds = 30,
+    this.restSeconds = 30,
     this.rounds = 8,
     List<IntervalStep>? simpleSteps,
     List<TimerRound>? advancedRounds,
@@ -39,11 +39,7 @@ class WorkoutTimer {
         advancedRounds = advancedRounds ??
             [
               TimerRound(
-                steps: [
-                  IntervalStep(type: PhaseType.standby, seconds: 10),
-                  IntervalStep(type: PhaseType.work, seconds: 45),
-                  IntervalStep(type: PhaseType.rest, seconds: 15),
-                ],
+                steps: _defaultStack(),
               ),
             ],
         updatedAt = updatedAt ?? DateTime.now();
@@ -75,6 +71,23 @@ class WorkoutTimer {
         (sum, round) => sum + round.activeSteps().length,
       );
 
+  /// Standby, work and rest at their default durations (10 / 30 / 30).
+  static List<IntervalStep> _defaultStack({bool standby = true}) => [
+        if (standby)
+          IntervalStep(
+            type: PhaseType.standby,
+            seconds: PhaseType.standby.defaultSeconds,
+          ),
+        IntervalStep(
+          type: PhaseType.work,
+          seconds: PhaseType.work.defaultSeconds,
+        ),
+        IntervalStep(
+          type: PhaseType.rest,
+          seconds: PhaseType.rest.defaultSeconds,
+        ),
+      ];
+
   static List<IntervalStep> _defaultSimpleSteps({
     required int standbySeconds,
     required int workSeconds,
@@ -83,7 +96,10 @@ class WorkoutTimer {
     return [
       if (standbySeconds > 0)
         IntervalStep(type: PhaseType.standby, seconds: standbySeconds),
-      IntervalStep(type: PhaseType.work, seconds: workSeconds < 1 ? 40 : workSeconds),
+      IntervalStep(
+        type: PhaseType.work,
+        seconds: workSeconds < 1 ? PhaseType.work.defaultSeconds : workSeconds,
+      ),
       if (restSeconds > 0)
         IntervalStep(type: PhaseType.rest, seconds: restSeconds),
     ];
@@ -168,6 +184,20 @@ class WorkoutTimer {
     );
   }
 
+  /// Independent copy with a new id and a "copy" name suffix.
+  WorkoutTimer duplicate() {
+    return WorkoutTimer(
+      name: '$name copy',
+      kind: kind,
+      standbySeconds: standbySeconds,
+      workSeconds: workSeconds,
+      restSeconds: restSeconds,
+      rounds: rounds,
+      simpleSteps: simpleSteps.map((s) => s.copy()).toList(),
+      advancedRounds: advancedRounds.map((r) => r.copy()).toList(),
+    );
+  }
+
   Map<String, dynamic> toJson() => {
         'id': id,
         'name': name,
@@ -230,15 +260,11 @@ class WorkoutTimer {
     return WorkoutTimer(
       name: 'Simple timer',
       kind: TimerKind.simple,
-      standbySeconds: 10,
-      workSeconds: 40,
-      restSeconds: 20,
+      standbySeconds: PhaseType.standby.defaultSeconds,
+      workSeconds: PhaseType.work.defaultSeconds,
+      restSeconds: PhaseType.rest.defaultSeconds,
       rounds: 8,
-      simpleSteps: [
-        IntervalStep(type: PhaseType.standby, seconds: 10),
-        IntervalStep(type: PhaseType.work, seconds: 40),
-        IntervalStep(type: PhaseType.rest, seconds: 20),
-      ],
+      simpleSteps: _defaultStack(),
     );
   }
 
@@ -247,25 +273,9 @@ class WorkoutTimer {
       name: 'Advanced timer',
       kind: TimerKind.advanced,
       advancedRounds: [
-        TimerRound(
-          steps: [
-            IntervalStep(type: PhaseType.standby, seconds: 10),
-            IntervalStep(type: PhaseType.work, seconds: 45),
-            IntervalStep(type: PhaseType.rest, seconds: 15),
-          ],
-        ),
-        TimerRound(
-          steps: [
-            IntervalStep(type: PhaseType.work, seconds: 30),
-            IntervalStep(type: PhaseType.rest, seconds: 10),
-          ],
-        ),
-        TimerRound(
-          steps: [
-            IntervalStep(type: PhaseType.work, seconds: 20),
-            IntervalStep(type: PhaseType.rest, seconds: 20),
-          ],
-        ),
+        TimerRound(steps: _defaultStack()),
+        TimerRound(steps: _defaultStack(standby: false)),
+        TimerRound(steps: _defaultStack(standby: false)),
       ],
     );
   }

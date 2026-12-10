@@ -26,15 +26,21 @@ import 'package:material_symbols_icons/symbols.dart';
 /// | Icon / light_mode | [lightMode] | light_mode |
 /// | Icon / dark_mode | [darkMode] | dark_mode |
 /// | Icon / guide | [guide] | menu_book |
+/// | Icon / arrow_back | [arrowBack] | arrow_back |
 /// | Icon / expand_more | [expandMore] | expand_more |
 /// | Icon / chevron_right | [chevronRight] | chevron_right |
 /// | Icon / more_horiz | [moreHoriz] | more_horiz |
+/// | Icon / more_vert | [moreVert] | more_vert (timer card menu, weight 700) |
 /// | Icon / play | [play] | play_arrow |
 /// | Icon / pause | [pause] | pause |
 /// | Icon / skip | [skip] | skip_next |
 ///
 /// Prefer these over Flutter [Icons] (classic Material Icons). Default stroke
 /// weight in [TimeItTheme] / [AppTheme] is 300.
+///
+/// Every glyph in the app must come from here (Material Symbols). Do not use
+/// Flutter's implicit back arrow or dropdown arrow (classic Material Icons) —
+/// [TimeItAppBar] and [TimeItDropdown] supply Symbols versions.
 abstract final class TimeItIcons {
   static const IconData add = Symbols.add;
   static const IconData remove = Symbols.remove;
@@ -47,9 +53,11 @@ abstract final class TimeItIcons {
   static const IconData lightMode = Symbols.light_mode;
   static const IconData darkMode = Symbols.dark_mode;
   static const IconData guide = Symbols.menu_book;
+  static const IconData arrowBack = Symbols.arrow_back;
   static const IconData expandMore = Symbols.expand_more;
   static const IconData chevronRight = Symbols.chevron_right;
   static const IconData moreHoriz = Symbols.more_horiz;
+  static const IconData moreVert = Symbols.more_vert;
 
   /// Foundations also documents these run glyphs (app run chrome is text today).
   static const IconData play = Symbols.play_arrow;

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../tokens/color_component.dart';
+import '../tokens/icons.dart';
 import '../tokens/radius.dart';
 import '../tokens/space.dart';
 import '../tokens/typography.dart';
@@ -56,6 +57,12 @@ class TimeItDropdown<T> extends StatelessWidget {
             initialSelection: value,
             enabled: enabled,
             expandedInsets: EdgeInsets.zero,
+            // Default arrows are classic Material Icons; use Symbols.
+            trailingIcon: Icon(TimeItIcons.expandMore, color: colors.dropdownLabel),
+            selectedTrailingIcon: Transform.rotate(
+              angle: 3.141592653589793,
+              child: Icon(TimeItIcons.expandMore, color: colors.dropdownLabel),
+            ),
             inputDecorationTheme: InputDecorationTheme(
               border: OutlineInputBorder(borderRadius: TimeItRadius.control),
               contentPadding:
