@@ -53,6 +53,9 @@ struct HomeView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(colors.bg.ignoresSafeArea())
+        #if DEBUG
+        .onAppear { harnessOpen() }
+        #endif
         .timeItSheet(isPresented: $newSheet) {
             VStack(spacing: 8) {
                 TimeItSheetOption(title: "Simple timer", subtitle: "Standby, work, rest phases and rounds") {
@@ -96,6 +99,23 @@ struct HomeView: View {
             deleting = nil
         }
     }
+
+    #if DEBUG
+    /// Opens the overlay named by `-timeit-open` (CI screenshots only).
+    private func harnessOpen() {
+        guard let what = ScreenshotHarness.open else { return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) {
+            guard let timer = app.timers.first else { return }
+            switch what {
+            case "menu": openMenu(timer, CGRect(x: 330, y: 138, width: 40, height: 40))
+            case "newtimer": newSheet = true
+            case "rename": renaming = timer
+            case "delete": deleting = timer
+            default: break
+            }
+        }
+    }
+    #endif
 
     private func openMenu(_ timer: WorkoutTimer, _ rect: CGRect) {
         UIImpactFeedbackGenerator(style: .light).impactOccurred()

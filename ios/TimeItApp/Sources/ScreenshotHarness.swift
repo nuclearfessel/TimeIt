@@ -7,6 +7,8 @@ import TimeItCore
 ///   -timeit-theme light|dark      set the appearance
 ///   -timeit-seed                  add two sample timers when the list is empty
 ///   -timeit-route <name>          home | settings | guide | editor-simple | editor-advanced | run
+///   -timeit-open <name>           home: menu | newtimer | rename | delete
+///                                 editor: phase | duration | rounds | roundname | snack
 enum ScreenshotHarness {
     private static func value(after flag: String) -> String? {
         let args = ProcessInfo.processInfo.arguments
@@ -15,6 +17,7 @@ enum ScreenshotHarness {
     }
 
     static var route: String? { value(after: "-timeit-route") }
+    static var open: String? { value(after: "-timeit-open") }
 
     static func prepare(_ app: AppModel) {
         if let theme = value(after: "-timeit-theme") {

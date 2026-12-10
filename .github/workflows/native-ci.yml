@@ -119,6 +119,19 @@ jobs:
           shoot editor-advanced-dark -timeit-theme dark -timeit-route editor-advanced
           shoot editor-advanced-light -timeit-theme light -timeit-route editor-advanced
           shoot run-dark -timeit-theme dark -timeit-route run
+          shoot run-light -timeit-theme light -timeit-route run
+          shoot home-menu-dark -timeit-theme dark -timeit-open menu
+          shoot home-menu-light -timeit-theme light -timeit-open menu
+          shoot home-newtimer-dark -timeit-theme dark -timeit-open newtimer
+          shoot home-newtimer-light -timeit-theme light -timeit-open newtimer
+          shoot home-rename-dark -timeit-theme dark -timeit-open rename
+          shoot home-delete-dark -timeit-theme dark -timeit-open delete
+          shoot editor-phase-dark -timeit-theme dark -timeit-route editor-advanced -timeit-open phase
+          shoot editor-duration-dark -timeit-theme dark -timeit-route editor-advanced -timeit-open duration
+          shoot editor-duration-light -timeit-theme light -timeit-route editor-advanced -timeit-open duration
+          shoot editor-rounds-dark -timeit-theme dark -timeit-route editor-advanced -timeit-open rounds
+          shoot editor-roundname-dark -timeit-theme dark -timeit-route editor-advanced -timeit-open roundname
+          shoot editor-snack-dark -timeit-theme dark -timeit-route editor-simple -timeit-open snack
       - uses: actions/upload-artifact@v4
         if: always()
         with:

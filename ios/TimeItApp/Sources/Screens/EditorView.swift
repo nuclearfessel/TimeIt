@@ -94,7 +94,27 @@ struct EditorView: View {
             sheetContent
         }
         .timeItSnackbar(message: $snack)
+        #if DEBUG
+        .onAppear { harnessOpen() }
+        #endif
     }
+
+    #if DEBUG
+    /// Opens the overlay named by `-timeit-open` (CI screenshots only).
+    private func harnessOpen() {
+        guard let what = ScreenshotHarness.open else { return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+            switch what {
+            case "phase": sheet = .pickPhase(onPick: { _ in })
+            case "duration": sheet = .duration(title: "Work", initial: 30, onSet: { _ in })
+            case "rounds": sheet = .rounds(initial: 3, handle: false, onSet: { _ in })
+            case "roundname": sheet = .roundName(index: 0)
+            case "snack": snack = "Add at least one phase."
+            default: break
+            }
+        }
+    }
+    #endif
 
     private var showHandle: Bool {
         switch sheet {
