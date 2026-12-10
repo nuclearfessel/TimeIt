@@ -63,4 +63,17 @@ object TimeItType {
     val onChromePrimaryCompact = TimeItTextStyles.onChromePrimaryCompact.toCompose()
     val onChromeSecondary = TimeItTextStyles.onChromeSecondary.toCompose()
     val runMeta = TimeItTextStyles.runMeta.toCompose()
+
+    /**
+     * Flutter's default body style under Material 3 (bodyMedium: 14 sp, 0.25 letter
+     * spacing, 1.43 line height) in Jakarta Medium. Used by the editor's plain
+     * `Text(...)` lines, which don't use a TimeIt style.
+     */
+    val materialBody = TextStyle(
+        fontFamily = PlusJakartaSans,
+        fontWeight = FontWeight.Medium,
+        fontSize = 14.sp,
+        letterSpacing = 0.25.sp,
+        lineHeight = 20.sp,
+    )
 }

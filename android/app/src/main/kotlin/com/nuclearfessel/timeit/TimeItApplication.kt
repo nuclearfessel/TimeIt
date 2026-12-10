@@ -43,6 +43,8 @@ class FlutterCompatKeyValueStore(context: Context) : KeyValueStore {
 }
 
 class TimeItApplication : Application() {
+    /** Draft being edited by the editor screen. Held here so it survives screen recreation. */
+    var editorDraft: com.nuclearfessel.timeit.core.EditorDraft? = null
     lateinit var settings: SettingsRepository
         private set
     lateinit var timers: TimerRepository

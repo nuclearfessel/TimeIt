@@ -202,6 +202,7 @@ fun TimeItBottomSheet(
     onDismiss: () -> Unit,
     title: String? = null,
     style: SheetStyle = SheetStyle.TimeIt,
+    showHandle: Boolean = true,
     content: @Composable () -> Unit,
 ) {
     val colors = TimeIt.colors
@@ -254,8 +255,10 @@ fun TimeItBottomSheet(
                             content()
                         }
                     } else {
-                        Box(Modifier.fillMaxWidth().height(48.dp), contentAlignment = Alignment.Center) {
-                            Box(Modifier.width(32.dp).height(4.dp).background(colors.fg.copy(alpha = 0.4f), RoundedCornerShape(2.dp)))
+                        if (showHandle) {
+                            Box(Modifier.fillMaxWidth().height(48.dp), contentAlignment = Alignment.Center) {
+                                Box(Modifier.width(32.dp).height(4.dp).background(colors.fg.copy(alpha = 0.4f), RoundedCornerShape(2.dp)))
+                            }
                         }
                         content()
                     }
@@ -341,6 +344,7 @@ fun TimeItTextField(
     onValueChange: (TextFieldValue) -> Unit,
     modifier: Modifier = Modifier,
     label: String? = null,
+    hint: String? = null,
     textStyle: TextStyle? = null,
     autofocus: Boolean = false,
     enabled: Boolean = true,
@@ -411,6 +415,14 @@ fun TimeItTextField(
                 keyboardActions = keyboardActions,
                 singleLine = true,
                 interactionSource = source,
+                decorationBox = { inner ->
+                    Box {
+                        if (hint != null && value.text.isEmpty() && floated) {
+                            BasicText(hint, style = style.copy(color = colors.mute))
+                        }
+                        inner()
+                    }
+                },
                 modifier = Modifier
                     .fillMaxWidth()
                     .focusRequester(focusRequester)

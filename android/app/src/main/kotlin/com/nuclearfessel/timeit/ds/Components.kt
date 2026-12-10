@@ -136,16 +136,17 @@ fun TimeItCard(
             .padding(padding),
     ) { content() }
 }
-/** The 40x40 container is the icon (and the touch target). */
+/** The 40x40 container is the icon (and the touch target). Pass a null [onClick] for the disabled look. */
 @Composable
 fun TimeItIconButton(
     icon: TimeItIcon,
-    onClick: () -> Unit,
+    onClick: (() -> Unit)?,
     contentDescription: String,
     modifier: Modifier = Modifier,
     color: Color = TimeIt.colors.fg,
     fill: Float = 0f,
     weight: Int = 300,
+    iconSize: Dp = TimeItComponent.iconSize.dp,
 ) {
     Box(
         modifier
@@ -153,10 +154,15 @@ fun TimeItIconButton(
             .timeItPressable(onClick, TimeItControlShape, label = contentDescription),
         contentAlignment = Alignment.Center,
     ) {
-        TimeItGlyph(icon, color = color, size = TimeItComponent.iconSize.dp, fill = fill, weight = weight)
+        TimeItGlyph(
+            icon,
+            color = if (onClick == null) TimeIt.colors.mute else color,
+            size = iconSize,
+            fill = fill,
+            weight = weight,
+        )
     }
 }
-
 @Composable
 fun TimeItAppBar(
     modifier: Modifier = Modifier,

@@ -12,6 +12,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import com.nuclearfessel.timeit.core.AppAppearance
 import com.nuclearfessel.timeit.ds.TimeItTheme
+import com.nuclearfessel.timeit.core.EditorDraft
+import com.nuclearfessel.timeit.core.TimerKind
+import com.nuclearfessel.timeit.core.WorkoutTimer
+import com.nuclearfessel.timeit.ui.EditorScreen
 import com.nuclearfessel.timeit.ui.HomeScreen
 import com.nuclearfessel.timeit.ui.RunScreen
 import com.nuclearfessel.timeit.ui.SettingsScreen
@@ -43,6 +47,20 @@ class MainActivity : ComponentActivity() {
             TimeItTheme(dark = dark) {
                 when {
                     running != null -> RunScreen(running, app, onClose = { route = "home" })
+                    route == "editor" && app.editorDraft != null -> {
+                        val draft = app.editorDraft!!
+                        BackHandler { app.editorDraft = null; route = "home" }
+                        EditorScreen(
+                            draft = draft,
+                            skipLastRest = settings.skipLastRest,
+                            onSave = { saved ->
+                                app.timers.upsert(saved)
+                                app.editorDraft = null
+                                route = "home"
+                            },
+                            onBack = { app.editorDraft = null; route = "home" },
+                        )
+                    }
                     route == "settings" -> {
                         BackHandler { route = "home" }
                         SettingsScreen(app, onBack = { route = "home" }, onGuide = { /* Guide: not built yet */ })
@@ -52,8 +70,17 @@ class MainActivity : ComponentActivity() {
                         settings = app.settings,
                         onRun = { route = "run:${it.id}" },
                         onSettings = { route = "settings" },
-                        onCreate = { /* Editor: not built yet */ },
-                        onEdit = { /* Editor: not built yet */ },
+                        onCreate = { kind ->
+                            app.editorDraft = EditorDraft(
+                                if (kind == TimerKind.Simple) WorkoutTimer.newSimple() else WorkoutTimer.newAdvanced(),
+                                isNew = true,
+                            )
+                            route = "editor"
+                        },
+                        onEdit = { timer ->
+                            app.editorDraft = EditorDraft(timer, isNew = false)
+                            route = "editor"
+                        },
                     )
                 }
             }

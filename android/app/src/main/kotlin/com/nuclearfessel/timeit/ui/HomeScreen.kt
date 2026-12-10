@@ -235,9 +235,12 @@ private fun TimerList(
     fun maybeSwap() {
         val id = draggedId ?: return
         val me = itemInfo(id) ?: return
-        val center = dragStart + dragAccum + me.size / 2f
+        // Like Flutter: swap once the dragged card's leading/trailing edge passes a neighbor's midpoint.
+        val top = dragStart + dragAccum
+        val bottom = top + me.size
         val target = state.layoutInfo.visibleItemsInfo.firstOrNull {
-            it.key != id && center >= it.offset && center <= it.offset + it.size
+            val mid = it.offset + it.size / 2f
+            it.key != id && ((it.offset > me.offset && mid < bottom) || (it.offset < me.offset && mid > top))
         } ?: return
         val from = order.indexOfFirst { it.id == id }
         val to = order.indexOfFirst { it.id == target.key }
