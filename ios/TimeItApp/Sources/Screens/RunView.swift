@@ -90,11 +90,6 @@ struct RunView: View {
     }
 }
 
-private struct SizeKey: PreferenceKey {
-    static var defaultValue: CGSize = .zero
-    static func reduce(value: inout CGSize, nextValue: () -> CGSize) { value = nextValue() }
-}
-
 private struct TimerPane: View {
     let title: String
     let phaseLabel: String
@@ -163,12 +158,18 @@ private struct ScaleToFit<Content: View>: View {
         let scale: CGFloat = natural.width > 0 && natural.height > 0
             ? min(1, available.width / natural.width, available.height / natural.height)
             : 1
+        // Measure with onAppear/onChange (not a preference) and never hide the content:
+        // if measuring fails it simply shows at natural size instead of vanishing.
         content()
             .fixedSize()
-            .background(GeometryReader { Color.clear.preference(key: SizeKey.self, value: $0.size) })
-            .onPreferenceChange(SizeKey.self) { natural = $0 }
+            .background(
+                GeometryReader { g in
+                    Color.clear
+                        .onAppear { natural = g.size }
+                        .onChange(of: g.size) { natural = $0 }
+                }
+            )
             .scaleEffect(scale)
-            .opacity(natural == .zero ? 0 : 1)
             .frame(width: available.width, height: available.height)
     }
 }
