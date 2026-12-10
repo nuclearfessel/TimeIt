@@ -37,19 +37,28 @@ private struct MenuSurface: View {
     @Environment(\.timeIt) private var colors
     let entries: [MenuEntry]
     var width: CGFloat?
+    /// True for the invisible copy used only to measure the natural width: plain text rows,
+    /// no buttons, so nothing in it can be tapped or read by assistive technology.
+    var measuring = false
     let onPick: (MenuEntry) -> Void
+
+    private func row(_ entry: MenuEntry) -> some View {
+        TimeItText(text: entry.label, style: TimeItTextStyles.body, color: entry.color ?? colors.fg)
+            .padding(.horizontal, 12)
+            .frame(maxWidth: width == nil ? nil : .infinity, minHeight: 48, alignment: .leading)
+            .contentShape(Rectangle())
+    }
 
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: TimeItPrimitive.radiusMd, style: .continuous)
         VStack(spacing: 0) {
             ForEach(Array(entries.enumerated()), id: \.offset) { _, entry in
-                Button(action: { onPick(entry) }) {
-                    TimeItText(text: entry.label, style: TimeItTextStyles.body, color: entry.color ?? colors.fg)
-                        .padding(.horizontal, 12)
-                        .frame(maxWidth: width == nil ? nil : .infinity, minHeight: 48, alignment: .leading)
-                        .contentShape(Rectangle())
+                if measuring {
+                    row(entry)
+                } else {
+                    Button(action: { onPick(entry) }) { row(entry) }
+                        .buttonStyle(PressOverlayStyle(radius: 0, press: colors.pressOnSurface))
                 }
-                .buttonStyle(PressOverlayStyle(radius: 0, press: colors.pressOnSurface))
             }
         }
         .padding(.vertical, 8)
@@ -84,7 +93,7 @@ struct MenuHost: View {
                         .contentShape(Rectangle())
                         .onTapGesture { overlays.menu = nil }
                     // Natural-width measurement (hidden).
-                    MenuSurface(entries: state.entries, width: nil, onPick: { _ in })
+                    MenuSurface(entries: state.entries, width: nil, measuring: true, onPick: { _ in })
                         .fixedSize()
                         .background(GeometryReader { g in Color.clear.onAppear { natural = g.size }.onChange(of: g.size) { natural = $0 } })
                         .opacity(0)
