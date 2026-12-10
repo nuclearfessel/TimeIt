@@ -35,7 +35,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
@@ -66,8 +65,7 @@ fun TimeItSwitch(value: Boolean, onChange: ((Boolean) -> Unit)?) {
     val thumb = if (pressed) 28f else 16f + 8f * t
     val trackW = TimeItComponent.switchWidth
     val trackH = TimeItComponent.switchHeight
-    // Flutter wraps a 60x40 Material Switch in a 52x32 FittedBox, so the track really draws at
-    // 52/60 = 0.867 scale (about 45x28). Layout stays 52x32; the visuals are scaled to match.
+    // Owner decision (2026-12-10): the track is the Figma 52x32, not Flutter's accidental ~45x28.
     Box(
         Modifier
             .size(trackW.dp, trackH.dp)
@@ -85,7 +83,6 @@ fun TimeItSwitch(value: Boolean, onChange: ((Boolean) -> Unit)?) {
     Box(
         Modifier
             .size(trackW.dp, trackH.dp)
-            .graphicsLayer(scaleX = SWITCH_VISUAL_SCALE, scaleY = SWITCH_VISUAL_SCALE)
             .clip(CircleShape)
             .background(lerp(colors.line, colors.accent, t)),
     ) {
@@ -100,8 +97,6 @@ fun TimeItSwitch(value: Boolean, onChange: ((Boolean) -> Unit)?) {
     }
     }
 }
-
-private const val SWITCH_VISUAL_SCALE = 52f / 60f
 
 // --- List row ---------------------------------------------------------------
 

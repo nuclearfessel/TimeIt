@@ -27,9 +27,6 @@ struct TimeItSwitch: View {
                 .offset(x: centerX - thumb / 2, y: (h - thumb) / 2)
         }
         .frame(width: w, height: h)
-        // Flutter draws a 60x40 Material Switch scaled into 52x32, so the track is really 52/60 size.
-        .scaleEffect(52.0 / 60.0)
-        .frame(width: w, height: h)
         .animation(.easeInOut(duration: 0.2), value: value)
         .animation(.easeInOut(duration: 0.1), value: pressed)
         .contentShape(Capsule())
