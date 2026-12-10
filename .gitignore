@@ -1,0 +1,12 @@
+# Native rewrite build output
+/.gradle/
+/.kotlin/
+/build/
+/shared/build/
+/android/**/build/
+/ios/build/
+local.properties
+*.iml
+
+# Python bytecode
+__pycache__/

@@ -1,0 +1,3 @@
+Flutter engine cue timeline (real time, default settings, 5s work + 4s rest), captured 2026-12-09 by engine_timeline_probe_test.dart:
+13:duck:true 15:phase 1016:countdown 1019:confirm 2015:countdown 3015:countdown 4016:confirm 5017:phase 5065:countdown 6019:confirm 6065:countdown
+Kotlin core (virtual time, EngineTest.startTrainThenEndTrainThenNextPhase) yields the same sequence, with times snapped to its 50 ms tick grid.

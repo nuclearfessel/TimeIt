@@ -57,6 +57,15 @@ Full detail: `.cursor/rules/workflow-triggers.mdc`.
 2. **`Go!`** (case-sensitive): commit, push, merge to `main`, GitHub Release, then **TestFlight via GitHub Actions** (App Store Connect API secrets + `.github/workflows/ios-testflight.yml`), then clean/delete merged feature branches (never delete `main`). Release builds + Release + TestFlight run unless scoped (e.g. docs only / no release builds / no TestFlight). See `.cursor/rules/workflow-triggers.mdc`.
 3. **Versioning (same as Shopped):** each release bumps via `python scripts/bump_release_version.py --write`. Patch `0..9` then minor +1 (`1.0.9` → `1.1.0`); minor `0..9` then major +1 (`9.9.9` → `10.0.0`). `+build` +1 every release. No free-form patches like `1.0.10`. Prefer keeping only the three newest GitHub Releases.
 
+## Native rewrite (owner, 2026-12-09) — in progress on `feature-update-fixes`
+- **Decision:** leave Flutter. Build a native **Kotlin (Jetpack Compose)** Android app and a native **Swift (SwiftUI)** iOS app that share one **Kotlin Multiplatform core** (`shared/`: models, JSON v1, timer engine, cue policy, settings, timer list logic). Both apps must **look and behave identically** — no functionality drift, no platform-default controls where TimeIt has its own component.
+- **This supersedes** instruction 12 ("one tech stack, not separate native codebases") and the Flutter tech note **once the cutover ships**. Until then the Flutter app in `app/` is the shipping app and the visual/behavioral reference.
+- Plan: `.cursor/plans/native_rewrite_plan_*.plan.md` (phases 0–7, parity mechanisms, rollback). Safety anchors: tag `flutter-final` and branch `flutter-legacy` (both = v1.2.3). Cutover (removing Flutter, shipping native under `com.nuclearfessel.timeit`) is the only hard-to-undo step and comes last.
+- Parity rules: one token source (`foundations.tokens.json` → generated Kotlin + Swift), a written spec per component/screen, Flutter reference screenshots, shared behavior vectors from the Dart models (`tools/parity/gen_vectors.dart` → `ParityVectors.kt`), and no feature merges unless both apps have it.
+- Keep the saved-data format at **v1** (same keys and JSON shape) so installs upgrade in place and a rollback still reads user data.
+- Windows can build/test the Kotlin core (`gradlew :shared:jvmTest`) and Android; the iOS framework and SwiftUI app only build on the GitHub Mac runner.
+- Out of scope until the owner says: Live Activity, widgets, AlarmKit, foreground service (parity only).
+
 ## Design system ops (owner, 2026-12-05)
 - **Ops kit (vendored):** `design-system-ops/` — snapshot of [`nuclearfessel/design-system-ops`](https://github.com/nuclearfessel/design-system-ops). Site: https://nuclearfessel.github.io/design-system-ops/. For DS work, follow `design-system-ops/AGENTS.md` + `design-system-ops/playbook/`.
 - **Coded DS home:** `packages/timeit_ds/` — Flutter Foundations + Components (target for setup / contracts / Check!). Not a separate GitHub repo.
