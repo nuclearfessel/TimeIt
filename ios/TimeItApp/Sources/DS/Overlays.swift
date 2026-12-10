@@ -274,8 +274,9 @@ private struct DialogLayer: View {
                         Spacer(minLength: 0)
                         TimeItButton(label: "Cancel", variant: .text, compact: true) { isPresented = false }
                         TimeItButton(label: confirmLabel, variant: .text, compact: true) {
-                            isPresented = false
+                            // Confirm first: dismissing clears the caller's pending item.
                             onConfirm()
+                            isPresented = false
                         }
                     }
                 }
