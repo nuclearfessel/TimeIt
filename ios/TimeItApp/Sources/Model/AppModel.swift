@@ -1,4 +1,4 @@
-import SwiftUI
+﻿import SwiftUI
 import TimeItCore
 
 /// Holds the shared repositories and republishes their state to SwiftUI.
@@ -7,6 +7,8 @@ final class AppModel: ObservableObject {
     let settingsRepo: SettingsRepository
     let timerRepo: TimerRepository
     private let scope = IosBridgeKt.mainScope()
+    /// Plays tone previews from Settings (separate from a run's cue output).
+    lazy var previewCues = IosCueOutput()
     private var watchers: [FlowWatcher<AnyObject>] = []
 
     @Published private(set) var settings: TimeItCore.Settings

@@ -26,6 +26,9 @@ struct TimeItScheme {
     var onChrome: Color { Color(argb: p.colorOnChrome) }
     var onChromeInk: Color { Color(argb: p.colorOnChromeInk) }
 
+    /// Any palette entry as a Color (component tokens such as `sheetColorBackground`).
+    func color(_ argb: UInt32) -> Color { Color(argb: argb) }
+
     static let light = TimeItScheme(dark: false, p: TimeItColors.light)
     static let darkScheme = TimeItScheme(dark: true, p: TimeItColors.dark)
 }

@@ -1,4 +1,4 @@
-package com.nuclearfessel.timeit
+﻿package com.nuclearfessel.timeit
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -16,6 +16,7 @@ import com.nuclearfessel.timeit.core.EditorDraft
 import com.nuclearfessel.timeit.core.TimerKind
 import com.nuclearfessel.timeit.core.WorkoutTimer
 import com.nuclearfessel.timeit.ui.EditorScreen
+import com.nuclearfessel.timeit.ui.GuideScreen
 import com.nuclearfessel.timeit.ui.HomeScreen
 import com.nuclearfessel.timeit.ui.RunScreen
 import com.nuclearfessel.timeit.ui.SettingsScreen
@@ -63,7 +64,11 @@ class MainActivity : ComponentActivity() {
                     }
                     route == "settings" -> {
                         BackHandler { route = "home" }
-                        SettingsScreen(app, onBack = { route = "home" }, onGuide = { /* Guide: not built yet */ })
+                        SettingsScreen(app, onBack = { route = "home" }, onGuide = { route = "guide" })
+                    }
+                    route == "guide" -> {
+                        BackHandler { route = "settings" }
+                        GuideScreen(onBack = { route = "settings" })
                     }
                     else -> HomeScreen(
                         timers = app.timers,

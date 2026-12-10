@@ -24,3 +24,32 @@ class FlowWatcher<T : Any>(flow: StateFlow<T>, scope: CoroutineScope, onChange: 
         job.cancel()
     }
 }
+
+// Kotlin default arguments, companion objects and enum `entries` are awkward from
+// Swift, so the iOS app uses these small helpers instead.
+
+fun newSimpleTimer(): WorkoutTimer = WorkoutTimer.newSimple()
+
+fun newAdvancedTimer(): WorkoutTimer = WorkoutTimer.newAdvanced()
+
+fun renameTimer(timer: WorkoutTimer, name: String): WorkoutTimer = timer.copy(name = name)
+
+fun phaseTypes(): List<PhaseType> = PhaseType.entries
+
+fun alertTones(): List<AlertTone> = AlertTone.entries
+
+/** Result of validating the editor draft: either a timer to save or a message to show. */
+class DraftOutcome(val timer: WorkoutTimer?, val message: String?)
+
+fun validateDraft(draft: EditorDraft): DraftOutcome = when (val r = draft.validate()) {
+    is SaveResult.Ok -> DraftOutcome(r.timer, null)
+    is SaveResult.Invalid -> DraftOutcome(null, r.message)
+}
+
+fun guideSections(): List<GuideSection> = GuideContent.sections
+
+fun guideJumps(): List<GuideJump> = GuideContent.jumps
+
+fun guideTitle(): String = GuideContent.TITLE
+
+fun guideIntro(): String = GuideContent.INTRO

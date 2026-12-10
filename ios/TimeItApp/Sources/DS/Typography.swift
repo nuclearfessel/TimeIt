@@ -1,4 +1,4 @@
-import CoreText
+﻿import CoreText
 import SwiftUI
 import TimeItDS
 
@@ -66,18 +66,49 @@ struct TimeItText: View {
     var alignment: TextAlignment = .leading
     /// Overrides the style size (run digits scale with the screen).
     var size: CGFloat?
+    /// Per-use overrides, for the few places the Flutter app tweaks a base style.
+    var weight: Int?
+    var lineHeight: CGFloat?
+    var tracking: CGFloat?
+    var lineLimit: Int?
 
     var body: some View { content() }
 
     private func content() -> some View {
         let fontSize = size ?? style.size
         var t = Text(text)
-            .font(FontBook.font(family: style.family, weight: style.weight, size: fontSize))
+            .font(FontBook.font(family: style.family, weight: weight ?? style.weight, size: fontSize))
             .foregroundColor(color)
-        if let spacing = style.letterSpacing { t = t.tracking(spacing) }
+        if let spacing = tracking ?? style.letterSpacing { t = t.tracking(spacing) }
         if style.tabularFigures { t = t.monospacedDigit() }
         // Line height is a multiple of the size; the font's own line height is ~1.25.
-        let extra = style.lineHeight.map { max(0, fontSize * ($0 - 1.25)) } ?? 0
-        return t.lineSpacing(extra).multilineTextAlignment(alignment)
+        let extra = (lineHeight ?? style.lineHeight).map { max(0, fontSize * ($0 - 1.25)) } ?? 0
+        return t.lineSpacing(extra).multilineTextAlignment(alignment).lineLimit(lineLimit)
+    }
+}
+
+/// Flutter's default Material body text (what unstyled `Text` uses): Jakarta Medium 14, tracking 0.25, line 20.
+struct MaterialBodyText: View {
+    let text: String
+    var color: Color
+    var size: CGFloat = 14
+    var lineHeight: CGFloat = 20.0 / 14.0
+    var tracking: CGFloat = 0.25
+    var lineLimit: Int?
+    var alignment: TextAlignment = .leading
+
+    var body: some View {
+        TimeItText(
+            text: text, style: TimeItTextStyles.body, color: color, alignment: alignment,
+            size: size, weight: 500, lineHeight: lineHeight, tracking: tracking, lineLimit: lineLimit
+        )
+    }
+}
+
+extension FontBook {
+    /// Width of [text] in the named font stem at [size] (used to cut the field label gap).
+    static func measure(_ text: String, stem: String, size: CGFloat) -> CGFloat {
+        let font = UIFont(name: name(stem), size: size) ?? UIFont.systemFont(ofSize: size)
+        return ceil((text as NSString).size(withAttributes: [.font: font]).width)
     }
 }

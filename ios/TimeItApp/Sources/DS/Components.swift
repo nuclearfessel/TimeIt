@@ -1,4 +1,4 @@
-import SwiftUI
+﻿import SwiftUI
 import TimeItDS
 
 // SwiftUI build of the TimeIt design system. Names, sizes and colors follow the
@@ -22,7 +22,7 @@ struct PressOverlayStyle: ButtonStyle {
     }
 }
 
-/// The 40x40 container is the icon (and the touch target).
+/// The 40x40 container is the icon (and the touch target). A nil action is the disabled look.
 struct TimeItIconButton: View {
     @Environment(\.timeIt) private var colors
     let icon: TimeItIcon
@@ -30,18 +30,23 @@ struct TimeItIconButton: View {
     var color: Color?
     var fill: CGFloat = 0
     var weight: Int = 300
-    let action: () -> Void
+    var iconSize: CGFloat = TimeItComponent.iconSize
+    var action: (() -> Void)?
 
     var body: some View {
-        Button(action: action) {
-            TimeItGlyph(icon: icon, color: color ?? colors.fg, fill: fill, weight: weight)
-                .frame(width: TimeItComponent.iconButtonSize, height: TimeItComponent.iconButtonSize)
+        Button(action: { action?() }) {
+            TimeItGlyph(
+                icon: icon, color: action == nil ? colors.mute : (color ?? colors.fg),
+                size: iconSize, fill: fill, weight: weight
+            )
+            .frame(width: TimeItComponent.iconButtonSize, height: TimeItComponent.iconButtonSize)
+            .contentShape(Rectangle())
         }
         .buttonStyle(PressOverlayStyle(radius: timeItControlRadius, press: colors.pressOnSurface))
+        .disabled(action == nil)
         .accessibilityLabel(label)
     }
 }
-
 struct TimeItAppBar<Title: View, Actions: View>: View {
     @Environment(\.timeIt) private var colors
     @ViewBuilder var title: () -> Title
@@ -88,6 +93,7 @@ struct TimeItCard<Content: View>: View {
         let card = content()
             .padding(padding)
             .frame(maxWidth: .infinity, alignment: .leading)
+            .clipShape(shape)
             .background(shape.fill(colors.surface))
             .overlay(shape.stroke(colors.line, lineWidth: TimeItComponent.cardBorderWidth))
         if let onTap {
@@ -99,38 +105,75 @@ struct TimeItCard<Content: View>: View {
     }
 }
 
-enum TimeItButtonVariant { case filled, outlined }
+enum TimeItButtonVariant { case filled, outlined, text }
 
 struct TimeItButton: View {
     @Environment(\.timeIt) private var colors
     let label: String
     var variant: TimeItButtonVariant = .filled
     var expanded = false
-    let action: () -> Void
+    var compact = false
+    var icon: TimeItIcon?
+    var action: (() -> Void)?
 
     var body: some View {
         let filled = variant == .filled
+        let enabled = action != nil
         let shape = RoundedRectangle(cornerRadius: timeItControlRadius, style: .continuous)
-        Button(action: action) {
-            TimeItText(text: label, style: TimeItTextStyles.button, color: filled ? colors.onAccent : colors.fg)
-                .padding(.horizontal, TimeItComponent.buttonPaddingX)
-                .padding(.vertical, TimeItComponent.buttonPaddingY)
-                .frame(maxWidth: expanded ? .infinity : nil)
-                .background(shape.fill(filled ? colors.accent : Color.clear))
-                .overlay(
-                    shape.stroke(
-                        filled ? Color.clear : colors.line,
-                        lineWidth: TimeItComponent.buttonBorderWidth
-                    )
+        let fg: Color = filled
+            ? colors.onAccent.opacity(enabled ? 1 : 0.7)
+            : (enabled ? colors.fg : colors.mute)
+        Button(action: { action?() }) {
+            HStack(spacing: TimeItComponent.buttonGap) {
+                if let icon {
+                    TimeItGlyph(icon: icon, color: fg, size: 20)
+                }
+                TimeItText(
+                    text: label, style: TimeItTextStyles.button, color: fg,
+                    weight: variant == .text ? 500 : nil
                 )
+            }
+            .padding(.horizontal, compact ? 12 : TimeItComponent.buttonPaddingX)
+            .padding(.vertical, compact ? 8 : TimeItComponent.buttonPaddingY)
+            .frame(minHeight: compact ? 40 : 48)
+            .frame(maxWidth: expanded ? .infinity : nil)
+            .background(shape.fill(filled ? colors.accent.opacity(enabled ? 1 : 0.4) : Color.clear))
+            .overlay(
+                shape.stroke(
+                    variant == .outlined ? colors.line : Color.clear,
+                    lineWidth: TimeItComponent.buttonBorderWidth
+                )
+            )
+            .contentShape(Rectangle())
         }
         .buttonStyle(PressOverlayStyle(
             radius: timeItControlRadius,
             press: filled ? colors.pressOnAccent : colors.pressOnSurface
         ))
+        .disabled(!enabled)
     }
 }
 
+/// App bar for pushed screens: back button, title, trailing actions.
+struct TimeItScreenBar<Actions: View>: View {
+    @Environment(\.timeIt) private var colors
+    let title: String
+    let onBack: () -> Void
+    @ViewBuilder var actions: () -> Actions
+
+    var body: some View {
+        HStack(spacing: 0) {
+            TimeItIconButton(icon: .arrowBack, label: "Back", action: onBack)
+            Spacer().frame(width: 16)
+            TimeItText(text: title, style: TimeItTextStyles.header, color: colors.fg)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            actions()
+        }
+        .padding(.horizontal, 16)
+        .frame(height: TimeItComponent.appBarHeight)
+        .background(colors.bg)
+    }
+}
 /// Home "New timer" extended floating action button.
 struct TimeItFabExtended: View {
     @Environment(\.timeIt) private var colors

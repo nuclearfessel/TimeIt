@@ -1,4 +1,4 @@
-import SwiftUI
+﻿import SwiftUI
 import TimeItCore
 
 @main
@@ -16,10 +16,17 @@ struct TimeItApp: App {
     }
 }
 
+private enum Route: Equatable {
+    case home, settings, editor, guide
+}
+
 struct RootView: View {
     @EnvironmentObject private var app: AppModel
-    /// Id of the timer being run, or nil for Home.
+    @StateObject private var overlays = Overlays()
+    @State private var route: Route = .home
+    /// Id of the timer being run, or nil.
     @State private var runId: String?
+    @State private var editor: EditorModel?
 
     var body: some View {
         let scheme = app.isDark ? TimeItScheme.darkScheme : TimeItScheme.light
@@ -30,9 +37,46 @@ struct RootView: View {
                 RunView(timer: running, app: app) { runId = nil }
                     .id(running.id)
             } else {
-                HomeView { runId = $0.id }
+                switch route {
+                case .home:
+                    HomeView(
+                        onRun: { runId = $0.id },
+                        onSettings: { route = .settings },
+                        onCreate: { kind in
+                            let timer = kind == TimerKind.simple
+                                ? IosBridgeKt.newSimpleTimer() : IosBridgeKt.newAdvancedTimer()
+                            editor = EditorModel(timer: timer, isNew: true)
+                            route = .editor
+                        },
+                        onEdit: { timer in
+                            editor = EditorModel(timer: timer, isNew: false)
+                            route = .editor
+                        }
+                    )
+                case .settings:
+                    SettingsView(onBack: { route = .home }, onGuide: { route = .guide })
+                case .guide:
+                    GuideView(onBack: { route = .settings })
+                case .editor:
+                    if let editor {
+                        EditorView(
+                            model: editor,
+                            onSave: { saved in
+                                app.timerRepo.upsert(timer: saved)
+                                self.editor = nil
+                                route = .home
+                            },
+                            onBack: {
+                                self.editor = nil
+                                route = .home
+                            }
+                        )
+                    }
+                }
             }
+            MenuHost()
         }
+        .environmentObject(overlays)
         .environment(\.timeIt, scheme)
         .preferredColorScheme(app.isDark ? .dark : .light)
     }
