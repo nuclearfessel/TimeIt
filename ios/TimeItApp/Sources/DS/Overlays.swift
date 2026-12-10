@@ -32,10 +32,6 @@ final class Overlays: ObservableObject {
     @Published var menu: MenuState?
 }
 
-private struct SizeKey: PreferenceKey {
-    static var defaultValue: CGSize = .zero
-    static func reduce(value: inout CGSize, nextValue: () -> CGSize) { value = nextValue() }
-}
 
 private struct MenuSurface: View {
     @Environment(\.timeIt) private var colors
@@ -90,16 +86,14 @@ struct MenuHost: View {
                     // Natural-width measurement (hidden).
                     MenuSurface(entries: state.entries, width: nil, onPick: { _ in })
                         .fixedSize()
-                        .background(GeometryReader { g in Color.clear.preference(key: SizeKey.self, value: g.size) })
-                        .onPreferenceChange(SizeKey.self) { natural = $0 }
+                        .background(GeometryReader { g in Color.clear.onAppear { natural = g.size }.onChange(of: g.size) { natural = $0 } })
                         .opacity(0)
                         .allowsHitTesting(false)
                     MenuSurface(entries: state.entries, width: steppedWidth) { entry in
                         overlays.menu = nil
                         entry.action()
                     }
-                    .background(GeometryReader { g in Color.clear.preference(key: SizeKey.self, value: g.size) })
-                    .onPreferenceChange(SizeKey.self) { size = $0 }
+                    .background(GeometryReader { g in Color.clear.onAppear { size = g.size }.onChange(of: g.size) { size = $0 } })
                     .offset(x: x, y: y)
                     .opacity(size == .zero || natural == .zero ? 0 : 1)
                 }
@@ -414,14 +408,13 @@ struct TimeItTextField: View {
 private struct SnackbarLayer: View {
     @Environment(\.timeIt) private var colors
     @Binding var message: String?
-    @State private var last: String = ""
 
     var body: some View {
         let p = colors.p
-        VStack {
-            Spacer(minLength: 0)
-            if message != nil {
-                TimeItText(text: message ?? last, style: TimeItTextStyles.body, color: colors.color(p.snackbarColorLabel))
+        ZStack(alignment: .bottom) {
+            Color.clear.allowsHitTesting(false)
+            if let shown = message {
+                TimeItText(text: shown, style: TimeItTextStyles.body, color: colors.color(p.snackbarColorLabel))
                     .padding(.horizontal, TimeItComponent.snackbarPaddingX)
                     .padding(.vertical, TimeItComponent.snackbarPaddingY)
                     .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
@@ -430,12 +423,8 @@ private struct SnackbarLayer: View {
             }
         }
         .animation(.easeOut(duration: 0.25), value: message)
-        .onChange(of: message) { new in
-            if let new { last = new }
-        }
         .task(id: message) {
             guard message != nil else { return }
-            if let m = message { last = m }
             try? await Task.sleep(nanoseconds: 4_000_000_000)
             if !Task.isCancelled { message = nil }
         }
