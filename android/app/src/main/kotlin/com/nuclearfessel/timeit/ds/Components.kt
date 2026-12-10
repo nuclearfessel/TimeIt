@@ -14,13 +14,21 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInWindow
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -92,20 +100,42 @@ fun Modifier.overlayPressable(
 fun TimeItCard(
     modifier: Modifier = Modifier,
     onClick: (() -> Unit)? = null,
+    /** Long-press with the press point in window coordinates (opens the Home context menu). */
+    onLongPress: ((androidx.compose.ui.geometry.Offset) -> Unit)? = null,
     padding: PaddingValues = PaddingValues(TimeItComponent.cardPadding.dp),
     content: @Composable () -> Unit,
 ) {
     val colors = TimeIt.colors
     val shape = RoundedCornerShape(TimeItComponent.cardRadius.dp)
+    var origin by remember { mutableStateOf(androidx.compose.ui.geometry.Offset.Zero) }
+    var pressed by remember { mutableStateOf(false) }
+    val gestures = if (onLongPress != null) {
+        Modifier
+            .onGloballyPositioned { origin = it.positionInWindow() }
+            .pointerInput(onClick, onLongPress) {
+                detectTapGestures(
+                    onPress = {
+                        pressed = true
+                        tryAwaitRelease()
+                        pressed = false
+                    },
+                    onTap = { onClick?.invoke() },
+                    onLongPress = { onLongPress(origin + it) },
+                )
+            }
+    } else {
+        Modifier.timeItPressable(onClick, shape)
+    }
     Box(
         modifier
             .background(colors.surface, shape)
             .border(BorderStroke(TimeItComponent.cardBorderWidth.dp, colors.line), shape)
-            .timeItPressable(onClick, shape)
+            .clip(shape)
+            .then(gestures)
+            .background(if (pressed) colors.pressOnSurface else Color.Transparent)
             .padding(padding),
     ) { content() }
 }
-
 /** The 40x40 container is the icon (and the touch target). */
 @Composable
 fun TimeItIconButton(
@@ -165,40 +195,61 @@ fun TimeItBrandTitle(name: String = "TimeIt") {
     }
 }
 
-enum class TimeItButtonVariant { Filled, Outlined }
+enum class TimeItButtonVariant { Filled, Outlined, Text }
 
 @Composable
 fun TimeItButton(
     label: String,
-    onClick: () -> Unit,
+    onClick: (() -> Unit)?,
     modifier: Modifier = Modifier,
     variant: TimeItButtonVariant = TimeItButtonVariant.Filled,
     expanded: Boolean = false,
+    compact: Boolean = false,
+    icon: TimeItIcon? = null,
 ) {
     val colors = TimeIt.colors
     val filled = variant == TimeItButtonVariant.Filled
     val base = if (expanded) modifier.fillMaxWidth() else modifier
+    val enabled = onClick != null
+    val fg = when {
+        filled -> colors.onAccent.copy(alpha = if (enabled) 1f else 0.7f)
+        else -> if (enabled) colors.fg else colors.mute
+    }
+    val padH = if (compact) 12.dp else TimeItComponent.buttonPaddingX.dp
+    val padV = if (compact) 8.dp else TimeItComponent.buttonPaddingY.dp
+    val minH = if (compact) 40.dp else 48.dp
+    val textStyle = if (variant == TimeItButtonVariant.Text) {
+        TimeItType.button.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Medium)
+    } else {
+        TimeItType.button
+    }
     Box(
         base
-            .background(if (filled) colors.accent else Color.Transparent, TimeItControlShape)
+            .heightIn(min = minH)
+            .background(
+                if (filled) colors.accent.copy(alpha = if (enabled) 1f else 0.4f) else Color.Transparent,
+                TimeItControlShape,
+            )
             .then(
-                if (filled) Modifier
+                if (variant != TimeItButtonVariant.Outlined) Modifier
                 else Modifier.border(
                     BorderStroke(TimeItComponent.buttonBorderWidth.dp, colors.line),
                     TimeItControlShape,
                 ),
             )
             .timeItPressable(onClick, TimeItControlShape, onAccent = filled)
-            .padding(horizontal = TimeItComponent.buttonPaddingX.dp, vertical = TimeItComponent.buttonPaddingY.dp),
+            .padding(horizontal = padH, vertical = padV),
         contentAlignment = Alignment.Center,
     ) {
-        BasicText(
-            label,
-            style = TimeItType.button.copy(color = if (filled) colors.onAccent else colors.fg),
-        )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            if (icon != null) {
+                TimeItGlyph(icon, color = fg, size = 20.dp)
+                Spacer(Modifier.width(TimeItComponent.buttonGap.dp))
+            }
+            BasicText(label, style = textStyle.copy(color = fg))
+        }
     }
 }
-
 /** Home "New timer" extended floating action button. */
 @Composable
 fun TimeItFabExtended(label: String, onClick: () -> Unit, modifier: Modifier = Modifier) {

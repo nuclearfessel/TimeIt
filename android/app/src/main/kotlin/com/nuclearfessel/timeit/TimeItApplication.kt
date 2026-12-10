@@ -3,6 +3,7 @@ package com.nuclearfessel.timeit
 import android.app.Application
 import android.content.Context
 import android.content.SharedPreferences
+import com.nuclearfessel.timeit.audio.AndroidCueOutput
 import com.nuclearfessel.timeit.core.KeyValueStore
 import com.nuclearfessel.timeit.core.SettingsRepository
 import com.nuclearfessel.timeit.core.TimerRepository
@@ -46,11 +47,15 @@ class TimeItApplication : Application() {
         private set
     lateinit var timers: TimerRepository
         private set
+    /** Plays tone previews from Settings. */
+    lateinit var previewCues: AndroidCueOutput
+        private set
 
     override fun onCreate() {
         super.onCreate()
         val store = FlutterCompatKeyValueStore(this)
         settings = SettingsRepository(store).apply { load() }
         timers = TimerRepository(store).apply { load() }
+        previewCues = AndroidCueOutput(this)
     }
 }
