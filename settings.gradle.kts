@@ -18,3 +18,4 @@ dependencyResolutionManagement {
 rootProject.name = "timeit-native"
 
 include(":shared")
+include(":android:app")

@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DUMP = ROOT / "packages/timeit_ds/lib/src/tokens/figma/foundations.tokens.json"
 PROFILE = ROOT / "packages/timeit_ds/ds.profile.json"
 TEXT_STYLES = ROOT / "tools/tokens/text-styles.json"
+OVERRIDES = ROOT / "tools/tokens/overrides.json"
 OUT_KOTLIN = ROOT / "shared/src/commonMain/kotlin/com/nuclearfessel/timeit/tokens/GeneratedTokens.kt"
 OUT_SWIFT = ROOT / "ios/TimeItDS/Sources/TimeItDS/GeneratedTokens.swift"
 
@@ -161,6 +162,19 @@ def main() -> int:
             dims[tier][name] = float(resolve(tokens, tok, "Default"))
         else:
             raise RuntimeError(f"unhandled token type {tok.type!r} at {tok.key}")
+
+    overrides = json.loads(OVERRIDES.read_text(encoding="utf-8"))
+    for tier, spec in overrides.items():
+        if tier.startswith("_"):
+            continue
+        for name, value in spec.get("override", {}).items():
+            if name not in dims[tier]:
+                raise KeyError(f"override for unknown {tier} token {name}")
+            dims[tier][name] = float(value)
+        for name, value in spec.get("extras", {}).items():
+            if name in dims[tier]:
+                raise KeyError(f"extra {name} now exists in Figma ({tier}); drop it from overrides.json")
+            dims[tier][name] = float(value)
 
     assert set(palette["Light"]) == set(palette["Dark"])
     palette_names = sorted(palette["Light"])

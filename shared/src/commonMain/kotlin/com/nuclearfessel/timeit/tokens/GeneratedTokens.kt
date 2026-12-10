@@ -363,6 +363,7 @@ object TimeItSemantic {
 /** Component dimensions in dp / sp / px as Figma exports them (font weights are numeric). */
 object TimeItComponent {
     const val appBarHeight: Double = 56.0
+    const val appBarMark: Double = 28.0
     const val buttonBorderWidth: Double = 1.0
     const val buttonGap: Double = 8.0
     const val buttonPaddingX: Double = 22.0
@@ -380,6 +381,12 @@ object TimeItComponent {
     const val dialogRadius: Double = 8.0
     const val dropdownBorderWidth: Double = 1.0
     const val emptyGap: Double = 16.0
+    const val emptyMark: Double = 112.0
+    const val emptyMarkLandscape: Double = 72.0
+    const val emptyPadX: Double = 28.0
+    const val emptyPadXLandscape: Double = 36.0
+    const val emptyPadY: Double = 28.0
+    const val emptyPadYLandscape: Double = 12.0
     const val fabGap: Double = 10.0
     const val fabPaddingX: Double = 22.0
     const val fieldBorderWidth: Double = 1.0
@@ -388,13 +395,17 @@ object TimeItComponent {
     const val fieldPaddingY: Double = 12.0
     const val fieldRadius: Double = 8.0
     const val iconButtonBorderWidth: Double = 0.0
-    const val iconButtonSize: Double = 44.0
+    const val iconButtonSize: Double = 40.0
     const val iconSize: Double = 24.0
     const val linkPaddingX: Double = 4.0
     const val linkPaddingY: Double = 8.0
     const val listRowMinHeight: Double = 56.0
     const val onChromeBorderWidth: Double = 1.0
+    const val onChromeGap: Double = 8.0
+    const val onChromeGapWide: Double = 10.0
     const val onChromeHeight: Double = 56.0
+    const val onChromeHeightWide: Double = 64.0
+    const val onChromeSecondaryHeight: Double = 48.0
     const val phaseBandMinHeight: Double = 120.0
     const val phaseRowDot: Double = 12.0
     const val phaseRowPaddingX: Double = 12.0
@@ -402,6 +413,7 @@ object TimeItComponent {
     const val progressBorderWidth: Double = 3.0
     const val progressCircularSize: Double = 36.0
     const val progressLinearHeight: Double = 4.0
+    const val progressRunHeight: Double = 8.0
     const val sheetBorderWidth: Double = 0.0
     const val sheetGap: Double = 8.0
     const val sheetHandleHeight: Double = 4.0

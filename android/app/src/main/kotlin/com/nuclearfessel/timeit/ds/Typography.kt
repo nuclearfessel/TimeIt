@@ -1,0 +1,66 @@
+package com.nuclearfessel.timeit.ds
+
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineHeightStyle
+import androidx.compose.ui.unit.sp
+import com.nuclearfessel.timeit.R
+import com.nuclearfessel.timeit.tokens.TimeItFontFamily
+import com.nuclearfessel.timeit.tokens.TimeItTextStyle
+import com.nuclearfessel.timeit.tokens.TimeItTextStyles
+
+val HeptaSlab = FontFamily(
+    Font(R.font.hepta_slab_regular, FontWeight.Normal),
+    Font(R.font.hepta_slab_medium, FontWeight.Medium),
+    Font(R.font.hepta_slab_semibold, FontWeight.SemiBold),
+    Font(R.font.hepta_slab_bold, FontWeight.Bold),
+)
+
+val PlusJakartaSans = FontFamily(
+    Font(R.font.plus_jakarta_sans_regular, FontWeight.Normal),
+    Font(R.font.plus_jakarta_sans_medium, FontWeight.Medium),
+    Font(R.font.plus_jakarta_sans_semibold, FontWeight.SemiBold),
+    Font(R.font.plus_jakarta_sans_bold, FontWeight.Bold),
+)
+
+/** Maps a generated token text style to Compose. Line height is a multiple of the size. */
+fun TimeItTextStyle.toCompose(): TextStyle = TextStyle(
+    fontFamily = if (family == TimeItFontFamily.Display) HeptaSlab else PlusJakartaSans,
+    fontWeight = FontWeight(weight),
+    fontSize = size.sp,
+    lineHeight = lineHeight?.let { (size * it).sp } ?: androidx.compose.ui.unit.TextUnit.Unspecified,
+    letterSpacing = letterSpacing?.sp ?: androidx.compose.ui.unit.TextUnit.Unspecified,
+    fontFeatureSettings = if (tabularFigures) "tnum" else null,
+    lineHeightStyle = if (lineHeight != null) {
+        LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None)
+    } else {
+        null
+    },
+)
+
+/** The composed styles, same names as Flutter's `TimeItTypography`. */
+object TimeItType {
+    val digits = TimeItTextStyles.digits.toCompose()
+    val digitsSm = TimeItTextStyles.digitsSm.toCompose()
+    val header = TimeItTextStyles.header.toCompose()
+    val title = TimeItTextStyles.title.toCompose()
+    val section = TimeItTextStyles.section.toCompose()
+    val meta = TimeItTextStyles.meta.toCompose()
+    val value = TimeItTextStyles.value.toCompose()
+    val button = TimeItTextStyles.button.toCompose()
+    val body = TimeItTextStyles.body.toCompose()
+    val subtitle = TimeItTextStyles.subtitle.toCompose()
+    val sheetTitle = TimeItTextStyles.sheetTitle.toCompose()
+    val emptyHeadline = TimeItTextStyles.emptyHeadline.toCompose()
+    val emptyHeadlineLandscape = TimeItTextStyles.emptyHeadlineLandscape.toCompose()
+    val emptyBody = TimeItTextStyles.emptyBody.toCompose()
+    val emptyBodyLandscape = TimeItTextStyles.emptyBodyLandscape.toCompose()
+    val phaseLabel = TimeItTextStyles.phaseLabel.toCompose()
+    val phaseLabelTight = TimeItTextStyles.phaseLabelTight.toCompose()
+    val onChromePrimaryLarge = TimeItTextStyles.onChromePrimaryLarge.toCompose()
+    val onChromePrimaryCompact = TimeItTextStyles.onChromePrimaryCompact.toCompose()
+    val onChromeSecondary = TimeItTextStyles.onChromeSecondary.toCompose()
+    val runMeta = TimeItTextStyles.runMeta.toCompose()
+}

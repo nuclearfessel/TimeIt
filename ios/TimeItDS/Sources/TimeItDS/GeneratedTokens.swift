@@ -376,6 +376,7 @@ public enum TimeItSemantic {
 /// Component dimensions as Figma exports them (font weights are numeric).
 public enum TimeItComponent {
     public static let appBarHeight: CGFloat = 56.0
+    public static let appBarMark: CGFloat = 28.0
     public static let buttonBorderWidth: CGFloat = 1.0
     public static let buttonGap: CGFloat = 8.0
     public static let buttonPaddingX: CGFloat = 22.0
@@ -393,6 +394,12 @@ public enum TimeItComponent {
     public static let dialogRadius: CGFloat = 8.0
     public static let dropdownBorderWidth: CGFloat = 1.0
     public static let emptyGap: CGFloat = 16.0
+    public static let emptyMark: CGFloat = 112.0
+    public static let emptyMarkLandscape: CGFloat = 72.0
+    public static let emptyPadX: CGFloat = 28.0
+    public static let emptyPadXLandscape: CGFloat = 36.0
+    public static let emptyPadY: CGFloat = 28.0
+    public static let emptyPadYLandscape: CGFloat = 12.0
     public static let fabGap: CGFloat = 10.0
     public static let fabPaddingX: CGFloat = 22.0
     public static let fieldBorderWidth: CGFloat = 1.0
@@ -401,13 +408,17 @@ public enum TimeItComponent {
     public static let fieldPaddingY: CGFloat = 12.0
     public static let fieldRadius: CGFloat = 8.0
     public static let iconButtonBorderWidth: CGFloat = 0.0
-    public static let iconButtonSize: CGFloat = 44.0
+    public static let iconButtonSize: CGFloat = 40.0
     public static let iconSize: CGFloat = 24.0
     public static let linkPaddingX: CGFloat = 4.0
     public static let linkPaddingY: CGFloat = 8.0
     public static let listRowMinHeight: CGFloat = 56.0
     public static let onChromeBorderWidth: CGFloat = 1.0
+    public static let onChromeGap: CGFloat = 8.0
+    public static let onChromeGapWide: CGFloat = 10.0
     public static let onChromeHeight: CGFloat = 56.0
+    public static let onChromeHeightWide: CGFloat = 64.0
+    public static let onChromeSecondaryHeight: CGFloat = 48.0
     public static let phaseBandMinHeight: CGFloat = 120.0
     public static let phaseRowDot: CGFloat = 12.0
     public static let phaseRowPaddingX: CGFloat = 12.0
@@ -415,6 +426,7 @@ public enum TimeItComponent {
     public static let progressBorderWidth: CGFloat = 3.0
     public static let progressCircularSize: CGFloat = 36.0
     public static let progressLinearHeight: CGFloat = 4.0
+    public static let progressRunHeight: CGFloat = 8.0
     public static let sheetBorderWidth: CGFloat = 0.0
     public static let sheetGap: CGFloat = 8.0
     public static let sheetHandleHeight: CGFloat = 4.0
