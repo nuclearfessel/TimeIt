@@ -124,7 +124,8 @@ fun TimeItPhaseRow(
             }
             Box(
                 Modifier
-                    .heightIn(min = 40.dp)
+                    // Flutter's TextButton keeps its 48dp tap target in layout (40 is only the visual).
+                    .heightIn(min = 48.dp)
                     .timeItPressable(onDurationTap, TimeItControlShape)
                     .padding(start = 12.dp, end = 8.dp),
                 contentAlignment = Alignment.Center,

@@ -367,7 +367,9 @@ fun TimeItTextField(
         else measurer.measure(label, bodyLabel.copy(fontSize = floatSize.sp)).size.width.toFloat()
     }
     val floatLabelH = with(density) { (floatSize * 1.3f).sp.toPx() }
-    val topInset = if (label != null) with(density) { (floatLabelH / 2f).toDp() } else 0.dp
+    // Flutter reserves no space for the label overhang: the floating label straddles the top
+    // border and may overlap whatever sits above the field.
+    val topInset = 0.dp
     val focusRequester = remember { FocusRequester() }
     var fieldHeightPx by remember { mutableStateOf(0f) }
     val shape = RoundedCornerShape(TimeItPrimitive.radiusMd.dp)

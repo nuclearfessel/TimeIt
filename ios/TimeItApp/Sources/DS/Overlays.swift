@@ -329,13 +329,14 @@ struct TimeItTextField: View {
 
     var body: some View {
         let fontSize = size ?? style.size
-        let lineH = fontSize * (style.lineHeight ?? 1.3)
+        let lineH = fontSize * (style.lineHeight ?? 1.43)
         let fieldH = lineH + TimeItComponent.fieldPaddingY * 2
         let floated = focused || !text.isEmpty
         let labelSize = TimeItTextStyles.body.size
         let floatScale: CGFloat = 0.75
         let labelH = labelSize * 1.3
-        let topInset: CGFloat = label != nil ? (labelH * floatScale) / 2 : 0
+        // Flutter reserves no space for the label overhang (it straddles the top border).
+        let topInset: CGFloat = 0
         let labelWidth = label.map { FontBook.measure($0, stem: "PlusJakartaSans-Medium", size: labelSize * floatScale) } ?? 0
         let gapW: CGFloat = floated ? labelWidth + 8 : 0
         let labelX = TimeItComponent.fieldPaddingX

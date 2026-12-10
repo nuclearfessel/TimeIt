@@ -27,6 +27,9 @@ struct TimeItSwitch: View {
                 .offset(x: centerX - thumb / 2, y: (h - thumb) / 2)
         }
         .frame(width: w, height: h)
+        // Flutter draws a 60x40 Material Switch scaled into 52x32, so the track is really 52/60 size.
+        .scaleEffect(52.0 / 60.0)
+        .frame(width: w, height: h)
         .animation(.easeInOut(duration: 0.2), value: value)
         .animation(.easeInOut(duration: 0.1), value: pressed)
         .contentShape(Capsule())
@@ -59,7 +62,8 @@ struct TimeItListRow<Trailing: View>: View {
     var body: some View {
         HStack(spacing: 16) {
             let texts = VStack(alignment: .leading, spacing: 0) {
-                TimeItText(text: title, style: TimeItTextStyles.body, color: colors.color(colors.p.listRowColorTitle))
+                // ListTile titles inherit Material bodyLarge: tracking 0.5 (subtitle: bodyMedium, 0.25).
+                TimeItText(text: title, style: TimeItTextStyles.body, color: colors.color(colors.p.listRowColorTitle), tracking: 0.5)
                 if let subtitle {
                     TimeItText(
                         text: subtitle, style: TimeItTextStyles.subtitle,

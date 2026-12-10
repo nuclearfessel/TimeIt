@@ -1,4 +1,4 @@
-﻿import CoreText
+import CoreText
 import SwiftUI
 import TimeItDS
 
@@ -79,10 +79,12 @@ struct TimeItText: View {
         var t = Text(text)
             .font(FontBook.font(family: style.family, weight: weight ?? style.weight, size: fontSize))
             .foregroundColor(color)
-        if let spacing = tracking ?? style.letterSpacing { t = t.tracking(spacing) }
+        // Flutter text that sets no letter spacing / line height inherits Material bodyMedium
+        // (0.25 tracking, 1.43 line height); the Flutter app relies on it everywhere.
+        t = t.tracking(tracking ?? style.letterSpacing ?? 0.25)
         if style.tabularFigures { t = t.monospacedDigit() }
         // Line height is a multiple of the size; the font's own line height is ~1.25.
-        let extra = (lineHeight ?? style.lineHeight).map { max(0, fontSize * ($0 - 1.25)) } ?? 0
+        let extra = max(0, fontSize * ((lineHeight ?? style.lineHeight ?? 1.43) - 1.25))
         return t.lineSpacing(extra).multilineTextAlignment(alignment).lineLimit(lineLimit)
     }
 }

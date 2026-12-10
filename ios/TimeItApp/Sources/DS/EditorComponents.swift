@@ -88,7 +88,8 @@ struct TimeItPhaseRow: View {
                     TimeItText(text: durationLabel, style: TimeItTextStyles.meta, color: colors.color(p.phaseRowColorMeta))
                         .padding(.leading, 12)
                         .padding(.trailing, 8)
-                        .frame(minHeight: 40)
+                        // Flutter's TextButton keeps its 48pt tap target in layout.
+                        .frame(minHeight: 48)
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(PressOverlayStyle(radius: timeItControlRadius, press: colors.pressOnSurface))

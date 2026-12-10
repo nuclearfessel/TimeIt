@@ -25,19 +25,21 @@ val PlusJakartaSans = FontFamily(
     Font(R.font.plus_jakarta_sans_bold, FontWeight.Bold),
 )
 
+private const val MATERIAL_LINE_HEIGHT = 1.43
+private const val MATERIAL_LETTER_SPACING = 0.25
+
 /** Maps a generated token text style to Compose. Line height is a multiple of the size. */
 fun TimeItTextStyle.toCompose(): TextStyle = TextStyle(
     fontFamily = if (family == TimeItFontFamily.Display) HeptaSlab else PlusJakartaSans,
     fontWeight = FontWeight(weight),
     fontSize = size.sp,
-    lineHeight = lineHeight?.let { (size * it).sp } ?: androidx.compose.ui.unit.TextUnit.Unspecified,
-    letterSpacing = letterSpacing?.sp ?: androidx.compose.ui.unit.TextUnit.Unspecified,
+    // Flutter text that sets no height / letter spacing inherits Material bodyMedium
+    // (height 1.43, letter spacing 0.25 sp). The Flutter app relies on that everywhere, so
+    // matching it here keeps text widths and line heights identical.
+    lineHeight = (size * (lineHeight ?: MATERIAL_LINE_HEIGHT)).sp,
+    letterSpacing = (letterSpacing ?: MATERIAL_LETTER_SPACING).sp,
     fontFeatureSettings = if (tabularFigures) "tnum" else null,
-    lineHeightStyle = if (lineHeight != null) {
-        LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None)
-    } else {
-        null
-    },
+    lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
 )
 
 /** The composed styles, same names as Flutter's `TimeItTypography`. */
