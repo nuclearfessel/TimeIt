@@ -157,7 +157,10 @@ class _GuideScreenState extends State<GuideScreen> {
                       'Open TimeIt. Your saved timers appear on the home screen.',
                       'If the list is empty, create a simple or advanced timer — '
                           'the empty home shows both actions with equal weight.',
-                      'Tap a timer to run it, or use edit / delete on the row.',
+                      'Tap a timer to run it. Use the More (⋮) button on a timer '
+                          'for its menu, or long-press the timer.',
+                      'Drag a timer by its handle (≡, left side) to rearrange '
+                          'your list.',
                     ]),
                     const SizedBox(height: 12),
                     const _Body(
@@ -166,8 +169,37 @@ class _GuideScreenState extends State<GuideScreen> {
                     ),
                     const SizedBox(height: 16),
                     const _Shot(
-                      asset: 'assets/guide/01-home.png',
-                      caption: 'Home lists your timers. Tap one to run it.',
+                      asset: 'assets/guide/01-home',
+                      themed: true,
+                      caption:
+                          'Home lists your timers. Tap one to run it; drag the handle to reorder.',
+                    ),
+                    const SizedBox(height: 14),
+                    const _Subhead('Timer menu'),
+                    const _Body(
+                      'Press the More (⋮) button on a timer, or long-press the '
+                      'timer, to open a menu right on top of it:',
+                    ),
+                    const SizedBox(height: 10),
+                    _bullets(const [
+                      'Edit timer — open the editor',
+                      'Rename timer — change just the name (a blank name keeps the old one)',
+                      'Duplicate timer — make a copy named “… copy”, placed directly under the original',
+                      'Delete timer — remove it (asks first unless Delete without confirmation is on)',
+                    ]),
+                    const SizedBox(height: 16),
+                    const _Shot(
+                      asset: 'assets/guide/09-home-menu',
+                      themed: true,
+                      caption: 'The timer menu — Edit, Rename, Duplicate, Delete.',
+                    ),
+                    const SizedBox(height: 14),
+                    const _Subhead('Rearranging timers'),
+                    const _Body(
+                      'Press and drag the handle on the left of a timer to move '
+                      'it up or down. Your order is saved and kept: new timers '
+                      'are added at the top, editing a timer leaves it where it '
+                      'is, and a duplicate lands under its original.',
                     ),
                   ],
                 ),
@@ -211,9 +243,17 @@ class _GuideScreenState extends State<GuideScreen> {
                       'rest after the last work is omitted (Skip last rest in '
                       'Settings). Save with a name you will recognize later.',
                     ),
+                    const SizedBox(height: 12),
+                    const _Body(
+                      'New phases start with sensible defaults: Standby 10 s, '
+                      'Work 30 s and Rest 30 s. Change any of them with the '
+                      'duration wheel. A new simple timer starts with that '
+                      'stack and 8 rounds.',
+                    ),
                     const SizedBox(height: 16),
                     const _Shot(
-                      asset: 'assets/guide/05-editor-simple.png',
+                      asset: 'assets/guide/05-editor-simple',
+                      themed: true,
                       caption:
                           'Simple editor — grouped phases, Add phase chips, and rounds −/+.',
                     ),
@@ -231,7 +271,7 @@ class _GuideScreenState extends State<GuideScreen> {
                     ),
                     const SizedBox(height: 10),
                     _bullets(const [
-                      'Add rounds; each round can differ from the others',
+                      'Add rounds with the Add round button at the bottom right (the same floating button spot as New timer on Home); each round can differ from the others',
                       'Set Times (1–99) so that round’s stack runs that many times before the next round',
                       'Inside a round, use Add phase chips (Standby / Work / Rest)',
                       'Set each phase duration with the same min/sec wheels (or typed total seconds)',
@@ -240,6 +280,12 @@ class _GuideScreenState extends State<GuideScreen> {
                       'Drag rounds up or down to reorder them — untitled rounds renumber automatically',
                       'Duplicate or delete a round; rounds run in order from first to last',
                     ]),
+                    const SizedBox(height: 12),
+                    const _Body(
+                      'New rounds and phases use the same defaults as simple '
+                      'timers (Standby 10 s, Work 30 s, Rest 30 s); a new '
+                      'advanced timer starts with three rounds.',
+                    ),
                     const SizedBox(height: 12),
                     const _Body(
                       'Delete any phase you do not need. Keep at least one phase '
@@ -256,9 +302,10 @@ class _GuideScreenState extends State<GuideScreen> {
                     const _MiniStrip(),
                     const SizedBox(height: 16),
                     const _Shot(
-                      asset: 'assets/guide/06-editor-advanced.png',
+                      asset: 'assets/guide/06-editor-advanced',
+                      themed: true,
                       caption:
-                          'Advanced editor — rounds with Times and Add phase chips.',
+                          'Advanced editor — rounds with Times, Add phase chips, and the Add round button.',
                     ),
                   ],
                 ),
@@ -345,7 +392,8 @@ class _GuideScreenState extends State<GuideScreen> {
                     ),
                     const SizedBox(height: 16),
                     const _Shot(
-                      asset: 'assets/guide/04-settings.png',
+                      asset: 'assets/guide/04-settings',
+                      themed: true,
                       caption:
                           'Settings — appearance, sound tones, and timer preferences.',
                     ),
@@ -365,7 +413,7 @@ class _GuideScreenState extends State<GuideScreen> {
                     _bullets(const [
                       'Keep screen on — while a workout is running or paused, don’t let the phone sleep (off by default)',
                       'Skip last rest — end after the last work; omit a trailing rest (on by default)',
-                      'Delete without confirmation — trash removes a timer immediately',
+                      'Delete without confirmation — Delete timer in the timer menu removes a timer immediately, without asking',
                     ]),
                     const SizedBox(height: 14),
                     const _Subhead('About'),
@@ -1020,11 +1068,18 @@ class _Shot extends StatelessWidget {
     required this.asset,
     required this.caption,
     this.wide = false,
+    this.themed = false,
   });
 
+  /// Full asset path, or — when [themed] — the path without extension.
   final String asset;
   final String caption;
   final bool wide;
+
+  /// Screens that change with the app theme ship as `<asset>-dark.png` and
+  /// `<asset>-light.png`; the one matching the current theme is shown. Run
+  /// screens use phase colors in both themes, so they stay a single file.
+  final bool themed;
 
   /// Guide PNG pixel sizes (must match assets under assets/guide/).
   static const _portraitAspect = 1272 / 2752;
@@ -1041,6 +1096,9 @@ class _Shot extends StatelessWidget {
     final colors = TimeItColors.of(context);
     final aspect = wide ? _landscapeAspect : _portraitAspect;
     final maxWidth = wide ? _wideMaxWidth : _phoneShortSide;
+    final path = themed
+        ? '$asset-${Theme.of(context).brightness == Brightness.dark ? 'dark' : 'light'}.png'
+        : asset;
 
     // Fit full frame in the available width (height from aspect) — like
     // docs `width: 100%; height: auto`. No horizontal clip on the right.
@@ -1058,7 +1116,7 @@ class _Shot extends StatelessWidget {
                 shape: AppTheme.shape(side: BorderSide(color: colors.line)),
                 clipBehavior: Clip.antiAlias,
                 child: Image.asset(
-                  asset,
+                  path,
                   fit: BoxFit.contain,
                   width: double.infinity,
                   height: double.infinity,

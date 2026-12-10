@@ -16,17 +16,34 @@ TimeIt is free. **iOS and Android only** — no web, desktop, Apple Watch, or We
 ## Screenshots
 
 <p align="center">
-  <img src="docs/assets/timeit/Screenshots/01-home.svg" alt="TimeIt home screen with simple and advanced timers." width="210">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/timeit/Screenshots/01-home-dark.svg">
+    <img src="docs/assets/timeit/Screenshots/01-home-light.svg" alt="TimeIt home screen with simple and advanced timers." width="210">
+  </picture>
   &nbsp;
   <img src="docs/assets/timeit/Screenshots/02-run-portrait.svg" alt="Run screen in portrait: phase color, large digits, up next and controls." width="210">
   &nbsp;
-  <img src="docs/assets/timeit/Screenshots/05-editor-simple.svg" alt="Simple timer editor with a grouped phase stack, Add phase chips, and rounds stepper." width="210">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/timeit/Screenshots/05-editor-simple-dark.svg">
+    <img src="docs/assets/timeit/Screenshots/05-editor-simple-light.svg" alt="Simple timer editor with a grouped phase stack, Add phase chips, and rounds stepper." width="210">
+  </picture>
 </p>
 
 <p align="center">
-  <img src="docs/assets/timeit/Screenshots/06-editor-advanced.svg" alt="Advanced editor with rounds, Times per round, and Add phase chips." width="210">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/timeit/Screenshots/06-editor-advanced-dark.svg">
+    <img src="docs/assets/timeit/Screenshots/06-editor-advanced-light.svg" alt="Advanced editor with rounds, Times per round, and Add phase chips." width="210">
+  </picture>
   &nbsp;
-  <img src="docs/assets/timeit/Screenshots/04-settings.svg" alt="Settings with theme, alert tone dropdowns, vibrate, and timer preferences." width="210">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/timeit/Screenshots/04-settings-dark.svg">
+    <img src="docs/assets/timeit/Screenshots/04-settings-light.svg" alt="Settings with theme, alert tone dropdowns, vibrate, and timer preferences." width="210">
+  </picture>
+  &nbsp;
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/timeit/Screenshots/09-home-menu-dark.svg">
+    <img src="docs/assets/timeit/Screenshots/09-home-menu-light.svg" alt="Timer menu open over a timer: Edit, Rename, Duplicate and Delete." width="210">
+  </picture>
 </p>
 
 <p align="center">
@@ -50,7 +67,9 @@ Create your own timers and sets. Choose simple rounds or build a custom sequence
 
 - Simple timers: standby, work, rest, rounds (−/+, scroll wheel, or typed value)
 - Advanced timers: rounds with their own phase stacks and Times (1–99) per round
-- Add phase chips and a grouped phase list in both editors
+- Add phase chips and a grouped phase list in both editors; new phases default to standby 10 s, work 30 s, rest 30 s
+- Home: drag the handle to rearrange timers (order is kept); the More (⋮) button or a long-press opens a menu — Edit, Rename, Duplicate (placed under the original) or Delete
+- Advanced editor: an extended Add round button floats bottom right, positioned like Home’s New timer
 - Phase durations: minutes + seconds wheels (or type total seconds)
 - Full-screen phase colors and alert sounds (six tones for start, end, and finish)
 - Settings: Light / Dark (not system), beep counts, sound dropdowns, vibrate on alert, skip last rest, delete without confirmation

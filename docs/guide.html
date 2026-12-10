@@ -96,15 +96,38 @@
       <ol>
         <li>Open TimeIt. Your saved timers appear on the home screen.</li>
         <li>If the list is empty, create a <strong>simple</strong> or <strong>advanced</strong> timer — the empty home shows both actions with equal weight.</li>
-        <li>Tap a timer to run it, or use edit / delete on the row.</li>
+        <li>Tap a timer to run it. Use the <strong>More</strong> (⋮) button on a timer for its menu, or long-press the timer.</li>
+        <li>Drag a timer by its handle (≡, left side) to rearrange your list.</li>
       </ol>
       <p>TimeIt does not ship pre-built exercises. You create and delete your own timers and sets.</p>
       <figure class="shot-figure shot-portrait">
         <div class="shot-frame">
-          <img src="assets/timeit/Screenshots/01-home.svg" alt="TimeIt home screen with saved simple and advanced timers." width="1272" height="2752" />
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="assets/timeit/Screenshots/01-home-dark.svg" />
+            <img src="assets/timeit/Screenshots/01-home-light.svg" alt="TimeIt home screen with saved simple and advanced timers, each with a drag handle and a More button." width="1272" height="2752" />
+          </picture>
         </div>
-        <figcaption>Home lists your timers. Tap one to run it.</figcaption>
+        <figcaption>Home lists your timers. Tap one to run it; drag the handle to reorder.</figcaption>
       </figure>
+      <h3>Timer menu</h3>
+      <p>Press the <strong>More</strong> (⋮) button on a timer, or long-press the timer, to open a menu right on top of it:</p>
+      <ul>
+        <li><strong>Edit timer</strong> — open the editor</li>
+        <li><strong>Rename timer</strong> — change just the name (a blank name keeps the old one)</li>
+        <li><strong>Duplicate timer</strong> — make a copy named “… copy”, placed directly under the original</li>
+        <li><strong>Delete timer</strong> — remove it (asks first unless <em>Delete without confirmation</em> is on)</li>
+      </ul>
+      <figure class="shot-figure shot-portrait">
+        <div class="shot-frame">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="assets/timeit/Screenshots/09-home-menu-dark.svg" />
+            <img src="assets/timeit/Screenshots/09-home-menu-light.svg" alt="The timer menu open over a timer: Edit timer, Rename timer, Duplicate timer and Delete timer." width="1272" height="2752" />
+          </picture>
+        </div>
+        <figcaption>The timer menu — Edit, Rename, Duplicate, Delete.</figcaption>
+      </figure>
+      <h3>Rearranging timers</h3>
+      <p>Press and drag the handle on the left of a timer to move it up or down. Your order is saved and kept: new timers are added at the top, editing a timer leaves it where it is, and a duplicate lands under its original.</p>
     </section>
 
     <section class="work" id="simple">
@@ -118,9 +141,13 @@
         <li><strong>Rounds</strong> — how many work bouts to run</li>
       </ul>
       <p>Build the phase stack (standby / work / rest), then set <strong>Rounds</strong> with − / + or by tapping the value for a short scroll wheel (1–99). You can also type a number with the normal keyboard in that sheet. Tap a phase duration for a <strong>minutes + seconds</strong> wheel (up to 99 min and 60 sec), with an optional “type total seconds” field. By default a trailing rest after the last work is omitted (<strong>Skip last rest</strong> in Settings). Save with a name you will recognize later.</p>
+      <p>New phases start with sensible defaults: <strong>Standby 10 s</strong>, <strong>Work 30 s</strong> and <strong>Rest 30 s</strong>. Change any of them with the duration wheel. A new simple timer starts with that stack and 8 rounds.</p>
       <figure class="shot-figure shot-portrait">
         <div class="shot-frame">
-          <img src="assets/timeit/Screenshots/05-editor-simple.svg" alt="Simple timer editor with grouped phases, Add phase chips, and rounds stepper." width="1272" height="2752" />
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="assets/timeit/Screenshots/05-editor-simple-dark.svg" />
+            <img src="assets/timeit/Screenshots/05-editor-simple-light.svg" alt="Simple timer editor with grouped phases, Add phase chips, and rounds stepper." width="1272" height="2752" />
+          </picture>
         </div>
         <figcaption>Simple editor — grouped phases, Add phase chips, and rounds −/+.</figcaption>
       </figure>
@@ -131,7 +158,7 @@
       <h2>Advanced timers</h2>
       <p>Advanced mode is a list of <strong>rounds</strong>. Each round has its own phase stack:</p>
       <ul>
-        <li>Add rounds; each round can differ from the others</li>
+        <li>Add rounds with the <strong>Add round</strong> button at the bottom right (the same floating button spot as <em>New timer</em> on Home); each round can differ from the others</li>
         <li>Set <strong>Times</strong> (1–99) so that round’s stack runs that many times before the next round</li>
         <li>Inside a round, use <strong>Add phase</strong> chips (Standby / Work / Rest)</li>
         <li>Set each phase duration with the same min/sec wheels (or typed total seconds)</li>
@@ -140,6 +167,7 @@
         <li>Drag rounds up or down to reorder them — untitled rounds renumber automatically</li>
         <li>Duplicate or delete a round; rounds run in order from first to last</li>
       </ul>
+      <p>New rounds and phases use the same defaults as simple timers (Standby 10 s, Work 30 s, Rest 30 s); a new advanced timer starts with three rounds.</p>
       <p>Delete any phase you do not need. Keep at least one phase with a duration greater than zero across your rounds.</p>
       <p>Example: Round 1 might be a short standby once; Round 2 work → rest with Times set to 2; Round 3 a different standby/work/rest stack. Same idea as Simple’s rounds, but each round can have a different stack and its own repeat count.</p>
       <div class="mini-strip" role="img" aria-label="Example advanced rounds with different stacks">
@@ -151,9 +179,12 @@
       </div>
       <figure class="shot-figure shot-portrait">
         <div class="shot-frame">
-          <img src="assets/timeit/Screenshots/06-editor-advanced.svg" alt="Advanced editor showing rounds with Times counts and Add phase chips." width="1272" height="2752" />
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="assets/timeit/Screenshots/06-editor-advanced-dark.svg" />
+            <img src="assets/timeit/Screenshots/06-editor-advanced-light.svg" alt="Advanced editor showing rounds with Times counts and Add phase chips." width="1272" height="2752" />
+          </picture>
         </div>
-        <figcaption>Advanced editor — rounds with Times and Add phase chips.</figcaption>
+        <figcaption>Advanced editor — rounds with Times, Add phase chips, and the Add round button.</figcaption>
       </figure>
     </section>
 
@@ -206,7 +237,10 @@
       <p>Choose <strong>Light</strong> or <strong>Dark</strong>. TimeIt does <em>not</em> follow the system theme — the choice is yours and stays until you change it.</p>
       <figure class="shot-figure shot-portrait">
         <div class="shot-frame">
-          <img src="assets/timeit/Screenshots/04-settings.svg" alt="Settings with theme, alert sound tone dropdowns, vibrate, and timer preferences." width="1272" height="2752" />
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="assets/timeit/Screenshots/04-settings-dark.svg" />
+            <img src="assets/timeit/Screenshots/04-settings-light.svg" alt="Settings with theme, alert sound tone dropdowns, vibrate, and timer preferences." width="1272" height="2752" />
+          </picture>
         </div>
         <figcaption>Settings — appearance, sound tones, and timer preferences.</figcaption>
       </figure>
@@ -224,7 +258,7 @@
       <ul>
         <li>Keep screen on — while a workout is running or paused, don’t let the phone sleep (off by default)</li>
         <li>Skip last rest — end after the last work; omit a trailing rest (on by default)</li>
-        <li>Delete without confirmation — trash removes a timer immediately</li>
+        <li>Delete without confirmation — Delete timer in the timer menu removes a timer immediately, without asking</li>
       </ul>
       <h3>About</h3>
       <p>The About card shows the TimeIt wordmark and version. Tap <strong>User guide</strong> to open the same guide inside the app.</p>
