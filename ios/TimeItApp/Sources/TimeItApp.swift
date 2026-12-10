@@ -6,6 +6,9 @@ struct TimeItApp: App {
     @StateObject private var model = AppModel()
 
     init() {
+        #if DEBUG
+        ScreenshotHarness.resetIfRequested()
+        #endif
         FontBook.register()
     }
 

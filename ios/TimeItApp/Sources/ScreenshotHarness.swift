@@ -5,6 +5,7 @@ import TimeItCore
 /// Debug-only launch arguments so CI can open a screen on the simulator and
 /// capture it (there is no UI-test target yet).
 ///   -timeit-theme light|dark      set the appearance
+///   -timeit-reset                 clear saved timers and settings before the app loads
 ///   -timeit-seed                  add two sample timers when the list is empty
 ///   -timeit-route <name>          home | settings | guide | editor-simple | editor-advanced | run
 ///   -timeit-open <name>           home: menu | newtimer | rename | delete
@@ -14,6 +15,15 @@ enum ScreenshotHarness {
         let args = ProcessInfo.processInfo.arguments
         guard let i = args.firstIndex(of: flag), i + 1 < args.count else { return nil }
         return args[i + 1]
+    }
+
+    /// Wipes everything the app stored (UI tests start from a known state).
+    static func resetIfRequested() {
+        guard ProcessInfo.processInfo.arguments.contains("-timeit-reset") else { return }
+        let defaults = UserDefaults.standard
+        for key in defaults.dictionaryRepresentation().keys where key.hasPrefix("flutter.") {
+            defaults.removeObject(forKey: key)
+        }
     }
 
     static var route: String? { value(after: "-timeit-route") }

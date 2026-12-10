@@ -132,7 +132,26 @@ jobs:
           shoot editor-rounds-dark -timeit-theme dark -timeit-route editor-advanced -timeit-open rounds
           shoot editor-roundname-dark -timeit-theme dark -timeit-route editor-advanced -timeit-open roundname
           shoot editor-snack-dark -timeit-theme dark -timeit-route editor-simple -timeit-open snack
+      # XCUITest suite (ios/TimeItApp/UITests): taps through Home, Run, Editor and Settings.
+      - name: Run UI tests (simulator)
+        working-directory: ios/TimeItApp
+        run: |
+          set -o pipefail
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')))")
+          rm -rf /tmp/timeit-uitests TestResults.xcresult
+          xcodebuild test -project TimeIt.xcodeproj -scheme TimeIt -sdk iphonesimulator \
+            -destination "id=$UDID" -derivedDataPath build ARCHS=arm64 ONLY_ACTIVE_ARCH=YES \
+            CODE_SIGNING_ALLOWED=NO -parallel-testing-enabled NO \
+            -resultBundlePath TestResults.xcresult 2>&1 | tee uitests.log | grep -E "Test Case|error:|failed|TEST " || true
+          grep -q "TEST SUCCEEDED" uitests.log
       - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-uitest-results
+          path: |
+            ios/TimeItApp/uitests.log
+            /tmp/timeit-uitests/*
+          if-no-files-found: warn      - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: ios-simulator-screenshots

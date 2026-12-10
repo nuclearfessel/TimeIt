@@ -349,6 +349,7 @@ struct TimeItTextField: View {
                 .focused($focused)
                 .disabled(!enabled)
                 .onSubmit { onSubmit?() }
+                .accessibilityLabel(label ?? "")
                 .frame(height: lineH)
                 .padding(.horizontal, TimeItComponent.fieldPaddingX)
                 .frame(height: fieldH)

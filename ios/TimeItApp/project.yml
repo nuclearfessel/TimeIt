@@ -53,3 +53,26 @@ targets:
           - UIInterfaceOrientationPortrait
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
+  TimeItUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: UITests
+    dependencies:
+      - target: TimeIt
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.nuclearfessel.timeit.native.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: TimeIt
+schemes:
+  TimeIt:
+    build:
+      targets:
+        TimeIt: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - TimeItUITests
