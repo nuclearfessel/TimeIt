@@ -206,11 +206,13 @@ final class TimeItUITests: XCTestCase {
     func testAdvancedEditorDuplicateAndDeleteRound() {
         button("New timer").tap()
         tapLabel("Advanced timer, Rounds")
-        exists(app.staticTexts["Round 1"], "Round 1")
+        // A new advanced timer starts with three rounds.
+        exists(button("Round 3"), "Round 3 exists")
+        XCTAssertFalse(button("Round 4").exists, "No Round 4 yet")
         button("Duplicate round").tap()
-        exists(app.staticTexts["Round 3"], "Round 3 after duplicate")
-        app.buttons.matching(identifier: "Delete round").element(boundBy: 2).tap()
-        gone(app.staticTexts["Round 3"], "Round 3 gone after delete")
+        exists(button("Round 4"), "Round 4 after duplicate")
+        app.buttons.matching(identifier: "Delete round").element(boundBy: 3).tap()
+        gone(button("Round 4"), "Round 4 gone after delete")
     }
 
     func testEditorBackDiscardsNewTimer() {

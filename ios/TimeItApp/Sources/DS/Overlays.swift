@@ -89,6 +89,7 @@ struct MenuHost: View {
                         .background(GeometryReader { g in Color.clear.onAppear { natural = g.size }.onChange(of: g.size) { natural = $0 } })
                         .opacity(0)
                         .allowsHitTesting(false)
+                        .accessibilityHidden(true)
                     MenuSurface(entries: state.entries, width: steppedWidth) { entry in
                         overlays.menu = nil
                         entry.action()
