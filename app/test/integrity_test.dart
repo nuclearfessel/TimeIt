@@ -93,6 +93,38 @@ void main() {
     expect(ids.length, store.timers.length);
   });
 
+  test('timer store keeps the user order: new on top, edit in place, reorder, duplicate below',
+      () async {
+    SharedPreferences.setMockInitialValues({});
+    final store = TimerStore();
+    await store.load();
+    final a = WorkoutTimer.newSimple()..name = 'A';
+    final b = WorkoutTimer.newSimple()..name = 'B';
+    final c = WorkoutTimer.newSimple()..name = 'C';
+    await store.upsert(a);
+    await store.upsert(b);
+    await store.upsert(c);
+    List<String> names() => store.timers.map((t) => t.name).toList();
+    expect(names(), ['C', 'B', 'A']); // newest on top
+
+    // Editing keeps the timer where it is.
+    await store.upsert(a.copy()..name = 'A2');
+    expect(names(), ['C', 'B', 'A2']);
+
+    // Drag C to the bottom (onReorderItem gives the final index).
+    await store.reorder(0, 2);
+    expect(names(), ['B', 'A2', 'C']);
+
+    // Duplicate lands directly under the original.
+    await store.insertAfter(store.timers.first.id, b.duplicate());
+    expect(names(), ['B', 'B copy', 'A2', 'C']);
+
+    // The order survives a reload (no re-sort by last edited).
+    final reloaded = TimerStore();
+    await reloaded.load();
+    expect(reloaded.timers.map((t) => t.name).toList(), names());
+  });
+
   test('settings store persists tones and timer prefs', () async {
     SharedPreferences.setMockInitialValues({});
     final settings = SettingsStore();

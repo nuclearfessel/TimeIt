@@ -2,7 +2,7 @@
   "name": "IconButton",
   "opsStatus": "accepted",
   "taxonomy": "atom",
-  "summary": "44×44 icon hit target for app bar and card actions.",
+  "summary": "40×40 icon container (the touch target) for app bar and card actions.",
   "figma": {
     "source": "figma",
     "fileKey": "Od2k1UKepsn9MCVPH6nyiu",
@@ -27,10 +27,10 @@
     ],
     "do": [
       "Keep TimeItSize.iconButton hit target for toolbar actions.",
-      "Pass color for on-chrome run close; compact + iconSize for steppers."
+      "Pass color for on-chrome run close; iconSize for smaller glyphs. Container is always 40×40."
     ],
     "dont": [
-      "Shrink below 44 for primary toolbar actions without an accessibility alternative."
+      "Pad the container out to 48 via theme tap-target size; the 40×40 container is the touch target."
     ],
     "related": [
       "Button",

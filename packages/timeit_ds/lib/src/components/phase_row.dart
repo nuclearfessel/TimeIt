@@ -99,6 +99,17 @@ class TimeItPhaseRow extends StatelessWidget {
                 ),
                 TextButton(
                   onPressed: onDurationTap,
+                  style: TextButton.styleFrom(
+                    minimumSize: const Size(0, 40),
+                    // 8 between the duration text and the delete container
+                    // (same 8 as the round header's icon gaps).
+                    padding: EdgeInsets.fromLTRB(
+                      12,
+                      0,
+                      onDelete != null ? 8 : 12,
+                      0,
+                    ),
+                  ),
                   child: Text(
                     durationLabel,
                     style: TimeItTypography.meta.copyWith(

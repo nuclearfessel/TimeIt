@@ -19,7 +19,7 @@ abstract final class TimeItSize {
   static const double fieldRadius = 8;
 
   static const double icon = 24;
-  static const double iconButton = 44;
+  static const double iconButton = 40; // owner 2026-12-09; Figma still 44 — update variable
 
   static const double appBarHeight = 56;
   static const double fabPaddingX = 22;

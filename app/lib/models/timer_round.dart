@@ -13,8 +13,14 @@ class TimerRound {
   })  : id = id ?? const Uuid().v4(),
         steps = steps ??
             [
-              IntervalStep(type: PhaseType.work, seconds: 40),
-              IntervalStep(type: PhaseType.rest, seconds: 20),
+              IntervalStep(
+                type: PhaseType.work,
+                seconds: PhaseType.work.defaultSeconds,
+              ),
+              IntervalStep(
+                type: PhaseType.rest,
+                seconds: PhaseType.rest.defaultSeconds,
+              ),
             ],
         repeats = repeats.clamp(1, 99);
 

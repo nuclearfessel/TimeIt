@@ -144,13 +144,10 @@ class _EditorScreenState extends State<EditorScreen> {
   }
 
   void _addSimplePhase(PhaseType type) {
-    final seconds = switch (type) {
-      PhaseType.standby => 10,
-      PhaseType.work => 40,
-      PhaseType.rest => 20,
-    };
     setState(() {
-      draft.simpleSteps.add(IntervalStep(type: type, seconds: seconds));
+      draft.simpleSteps.add(
+        IntervalStep(type: type, seconds: type.defaultSeconds),
+      );
       draft.syncSimpleScalarsFromSteps();
     });
   }
@@ -443,12 +440,9 @@ class _EditorScreenState extends State<EditorScreen> {
             },
             onAddPhase: (type) {
               setState(() {
-                final seconds = switch (type) {
-                  PhaseType.standby => 10,
-                  PhaseType.work => 40,
-                  PhaseType.rest => 20,
-                };
-                round.steps.add(IntervalStep(type: type, seconds: seconds));
+                round.steps.add(
+                  IntervalStep(type: type, seconds: type.defaultSeconds),
+                );
               });
             },
             onPhaseType: (stepIndex) async {
@@ -494,8 +488,14 @@ class _EditorScreenState extends State<EditorScreen> {
               draft.advancedRounds.add(
                 TimerRound(
                   steps: [
-                    IntervalStep(type: PhaseType.work, seconds: 40),
-                    IntervalStep(type: PhaseType.rest, seconds: 20),
+                    IntervalStep(
+                      type: PhaseType.work,
+                      seconds: PhaseType.work.defaultSeconds,
+                    ),
+                    IntervalStep(
+                      type: PhaseType.rest,
+                      seconds: PhaseType.rest.defaultSeconds,
+                    ),
                   ],
                 ),
               );
@@ -571,32 +571,29 @@ class _RoundCard extends StatelessWidget {
                         vertical: 6,
                         horizontal: 4,
                       ),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              title,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: AppTheme.header.copyWith(fontSize: 18),
-                            ),
-                          ),
-                          Icon(
-                            TimeItIcons.edit,
-                            size: 18,
-                            color: colors.mute,
-                          ),
-                        ],
+                      child: Text(
+                        title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTheme.header.copyWith(fontSize: 18),
                       ),
                     ),
                   ),
                 ),
+                // Edit, Duplicate, Delete: identical 40×40 containers and
+                // 24px glyphs, 8px apart.
+                TimeItIconButton(
+                  tooltip: 'Rename round',
+                  onPressed: onRenameRound,
+                  icon: TimeItIcons.edit,
+                ),
+                const SizedBox(width: TimeItSpace.gapDefault),
                 TimeItIconButton(
                   tooltip: 'Duplicate round',
                   onPressed: onDuplicateRound,
                   icon: TimeItIcons.copy,
-                  iconSize: 20,
                 ),
+                const SizedBox(width: TimeItSpace.gapDefault),
                 TimeItIconButton(
                   tooltip: 'Delete round',
                   onPressed: onDeleteRound,

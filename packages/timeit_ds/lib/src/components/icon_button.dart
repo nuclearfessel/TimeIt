@@ -5,7 +5,11 @@ import '../tokens/radius.dart';
 import '../tokens/size_component.dart';
 import 'overlays.dart';
 
-/// Icon Button — Figma `Icon Button` (44×44 hit target by default).
+/// Icon Button — Figma `Icon Button`.
+///
+/// The container is always [TimeItSize.iconButton] × [TimeItSize.iconButton]
+/// (40×40); the glyph is centred inside it. The container *is* the touch
+/// target — it is never padded out to 48 by the theme.
 class TimeItIconButton extends StatelessWidget {
   const TimeItIconButton({
     super.key,
@@ -14,6 +18,8 @@ class TimeItIconButton extends StatelessWidget {
     this.tooltip,
     this.color,
     this.iconSize,
+    this.fill,
+    this.weight,
     this.compact = false,
   });
 
@@ -27,28 +33,42 @@ class TimeItIconButton extends StatelessWidget {
   /// Override glyph size; default [TimeItSize.icon].
   final double? iconSize;
 
-  /// Tighter padding for steppers / dense toolbars.
+  /// Material Symbols FILL axis (0 outline, 1 solid). Null keeps the theme
+  /// default (0). Settings uses 1.
+  final double? fill;
+
+  /// Material Symbols weight axis (100–700). Null keeps the theme default
+  /// (300). The More (⋯) icon uses 700.
+  final double? weight;
+
+  /// Kept for call-site compatibility. Size is fixed at 40×40 either way.
   final bool compact;
 
   @override
   Widget build(BuildContext context) {
     final colors = TimeItColorSemantic.of(Theme.of(context).brightness);
     final fg = color ?? colors.fg;
-    final button = IconButton(
+    const box = Size(TimeItSize.iconButton, TimeItSize.iconButton);
+    return IconButton(
       onPressed: onPressed,
       tooltip: tooltip,
-      visualDensity: compact ? VisualDensity.compact : VisualDensity.standard,
-      icon: Icon(icon, size: iconSize ?? TimeItSize.icon),
+      visualDensity: VisualDensity.standard,
+      icon: Icon(
+        icon,
+        size: iconSize ?? TimeItSize.icon,
+        fill: fill,
+        weight: weight,
+      ),
       style: IconButton.styleFrom(
         foregroundColor: fg,
         disabledForegroundColor: colors.mute,
-        minimumSize: compact
-            ? const Size(40, 40)
-            : const Size(TimeItSize.iconButton, TimeItSize.iconButton),
-        padding: compact ? const EdgeInsets.all(8) : null,
+        minimumSize: box,
+        maximumSize: box,
+        fixedSize: box,
+        padding: EdgeInsets.zero,
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
         shape: RoundedRectangleBorder(borderRadius: TimeItRadius.control),
       ).copyWith(overlayColor: TimeItOverlays.forSurface(colors)),
     );
-    return button;
   }
 }
