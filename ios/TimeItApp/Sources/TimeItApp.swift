@@ -77,7 +77,30 @@ struct RootView: View {
             MenuHost()
         }
         .environmentObject(overlays)
+        #if DEBUG
+        .onAppear { applyHarness() }
+        #endif
         .environment(\.timeIt, scheme)
         .preferredColorScheme(app.isDark ? .dark : .light)
     }
+
+    #if DEBUG
+    /// Opens the screen named by `-timeit-route` (CI screenshots only).
+    private func applyHarness() {
+        ScreenshotHarness.prepare(app)
+        switch ScreenshotHarness.route {
+        case "settings": route = .settings
+        case "guide": route = .guide
+        case "editor-simple":
+            editor = EditorModel(timer: IosBridgeKt.makeSimpleTimer(), isNew: true)
+            route = .editor
+        case "editor-advanced":
+            editor = EditorModel(timer: IosBridgeKt.makeAdvancedTimer(), isNew: true)
+            route = .editor
+        case "run":
+            DispatchQueue.main.async { runId = app.timers.first?.id }
+        default: break
+        }
+    }
+    #endif
 }

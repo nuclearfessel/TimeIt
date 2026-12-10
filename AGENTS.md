@@ -65,6 +65,8 @@ Full detail: `.cursor/rules/workflow-triggers.mdc`.
 - Keep the saved-data format at **v1** (same keys and JSON shape) so installs upgrade in place and a rollback still reads user data.
 - Windows can build/test the Kotlin core (`gradlew :shared:jvmTest`) and Android; the iOS framework and SwiftUI app only build on the GitHub Mac runner.
 - Out of scope until the owner says: Live Activity, widgets, AlarmKit, foreground service (parity only).
+- **Status (2026-12-10):** all screens (Home, Run, Settings, Editor simple/advanced, Guide) are written on both platforms. Android is smoke-tested on the emulator; the iOS app compiles in CI (job green) but has **never been run** on a simulator or device. Shared Guide text lives in shared/.../GuideContent.kt. Kotlin/Native gotchas: Objective-C reserves the 
+ew… prefix (use make… in IosBridge.kt); Swift matches Kotlin enums by .name where member names are unreliable. Not yet done: Phase 5 device checks, Phase 6 parity, Phase 7 cutover.
 
 ## Design system ops (owner, 2026-12-05)
 - **Ops kit (vendored):** `design-system-ops/` — snapshot of [`nuclearfessel/design-system-ops`](https://github.com/nuclearfessel/design-system-ops). Site: https://nuclearfessel.github.io/design-system-ops/. For DS work, follow `design-system-ops/AGENTS.md` + `design-system-ops/playbook/`.

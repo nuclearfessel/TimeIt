@@ -92,4 +92,36 @@ jobs:
         run: >
           xcodebuild -project TimeIt.xcodeproj -scheme TimeIt
           -sdk iphonesimulator -destination 'generic/platform=iOS Simulator'
-          ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO build
+          -derivedDataPath build ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO build
+      # Runs the app on a simulator and captures each screen (debug launch arguments in
+      # ScreenshotHarness.swift). Screens are uploaded as an artifact for visual review.
+      - name: Capture simulator screenshots
+        working-directory: ios/TimeItApp
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')))")
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" build/Build/Products/Debug-iphonesimulator/TimeIt.app
+          mkdir -p shots
+          shoot() {
+            name=$1; shift
+            xcrun simctl terminate "$UDID" com.nuclearfessel.timeit.native 2>/dev/null || true
+            xcrun simctl launch "$UDID" com.nuclearfessel.timeit.native -timeit-seed "$@"
+            sleep 4
+            xcrun simctl io "$UDID" screenshot "shots/$name.png"
+          }
+          shoot home-dark -timeit-theme dark
+          shoot home-light -timeit-theme light
+          shoot settings-dark -timeit-theme dark -timeit-route settings
+          shoot settings-light -timeit-theme light -timeit-route settings
+          shoot guide-dark -timeit-theme dark -timeit-route guide
+          shoot editor-simple-dark -timeit-theme dark -timeit-route editor-simple
+          shoot editor-advanced-dark -timeit-theme dark -timeit-route editor-advanced
+          shoot editor-advanced-light -timeit-theme light -timeit-route editor-advanced
+          shoot run-dark -timeit-theme dark -timeit-route run
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-simulator-screenshots
+          path: ios/TimeItApp/shots/*.png
+          if-no-files-found: warn
