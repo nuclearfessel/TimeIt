@@ -223,6 +223,29 @@ final class TimeItUITests: XCTestCase {
         XCTAssertEqual(app.buttons.matching(identifier: "More").count, 2, "No timer was added")
     }
 
+    // MARK: Diagnostics (writes files for CI to upload; always passes)
+
+    func testDiagnosticMenuTap() {
+        let dir = "/tmp/timeit-uitests"
+        try? FileManager.default.createDirectory(atPath: dir, withIntermediateDirectories: true)
+        func dump(_ name: String) {
+            try? app.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: "\(dir)/diag-\(name).png"))
+            try? app.debugDescription.write(toFile: "\(dir)/diag-\(name).txt", atomically: true, encoding: .utf8)
+        }
+        let more = app.buttons.matching(identifier: "More").element(boundBy: 0)
+        exists(more, "More")
+        more.tap()
+        sleep(2)
+        dump("1-menu-open")
+        let items = app.buttons.matching(NSPredicate(format: "label == 'Delete timer'")).allElementsBoundByIndex
+        var report = "Delete timer buttons: \(items.count)\n"
+        for (i, e) in items.enumerated() { report += "  [\(i)] frame \(e.frame) hittable \(e.isHittable)\n" }
+        try? report.write(toFile: "\(dir)/diag-items.txt", atomically: true, encoding: .utf8)
+        if let first = items.last { first.tap() }
+        sleep(2)
+        dump("2-after-tap")
+    }
+
     // MARK: Settings
 
     func testThemeSwitchChangesSelection() {
