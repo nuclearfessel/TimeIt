@@ -90,6 +90,17 @@ jobs:
           path: ios/TimeItApp/fastlane/signing-cache
           key: ios-native-distribution-cert-v1
 
+      - name: Mask Apple account identifiers in logs
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_DEVELOPER_NAME: ${{ secrets.APPLE_DEVELOPER_NAME }}
+        run: |
+          # Keep Apple account details out of public logs. No IPA artifact is uploaded either
+          # (the embedded provisioning profile carries the team id and name).
+          for v in "$APPLE_TEAM_ID" "$APPLE_DEVELOPER_NAME"; do
+            [[ -n "$v" ]] && echo "::add-mask::$v"
+          done
+          exit 0
       - name: Build signed IPA and upload to TestFlight
         env:
           APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
@@ -104,12 +115,3 @@ jobs:
             exit 1
           fi
           bundle exec fastlane native_testflight
-
-      - name: Upload IPA artifact
-        if: success()
-        uses: actions/upload-artifact@v4
-        with:
-          name: TimeIt-native-${{ steps.version.outputs.name }}-${{ steps.version.outputs.code }}-ipa
-          path: ios/TimeItApp/build/ipa/*.ipa
-          if-no-files-found: warn
-          retention-days: 14

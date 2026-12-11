@@ -138,6 +138,7 @@ ew… prefix (use make… in IosBridge.kt); Swift matches Kotlin enums by .name 
 - **Version bump** before tagging: `python scripts/bump_release_version.py --write` (Shopped scheme — see Workflow trigger phrases).
 - GitHub Release Android assets must be named `TimeIt-IntervalTimer-<version>.apk` / `.aab` (e.g. `TimeIt-IntervalTimer-1.1.0.apk`), s’s `app-release.*`.
 - Skip with owner scope: `docs only` / `no release builds` / `no TestFlight`.
+- **Apple account details never on GitHub (owner, 2026-12-10):** team id, developer name, certificate/profile ids and IPAs must not appear in public logs, artifacts, releases or files. The workflow masks `APPLE_TEAM_ID` and `APPLE_DEVELOPER_NAME` (repo secrets) and uploads no IPA artifact. Never commit, print or paste these values; after any TestFlight run, check the log before sharing links.
 
 ## Suggested next steps
 _Say `Go!` to ship the native cutover as 1.2.4+41 (merge, release, TestFlight). iPhone-only checks (iOS vibration, iOS background run) are still untested._
