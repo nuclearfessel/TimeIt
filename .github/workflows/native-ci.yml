@@ -1,0 +1,160 @@
+name: Native core CI
+
+# Tests the shared Kotlin core and proves it links into an iOS framework.
+# Does not touch the Flutter app or TestFlight (ios-testflight.yml).
+on:
+  push:
+    branches: [main, feature-update-fixes]
+    paths:
+      - "shared/**"
+      - "android/**"
+      - "ios/**"
+      - "build.gradle.kts"
+      - "settings.gradle.kts"
+      - "gradle/**"
+      - ".github/workflows/native-ci.yml"
+  pull_request:
+    paths:
+      - "shared/**"
+      - "android/**"
+      - "ios/**"
+      - "build.gradle.kts"
+      - "settings.gradle.kts"
+      - "gradle/**"
+      - ".github/workflows/native-ci.yml"
+  workflow_dispatch:
+
+jobs:
+  core-tests:
+    name: Core tests (JVM)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - run: chmod +x gradlew
+      - name: Generated tokens are current
+        run: python3 tools/tokens/gen_tokens.py --check
+      - run: ./gradlew :shared:jvmTest --console=plain
+
+  android-app:
+    name: Android app (debug build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - run: chmod +x gradlew
+      - run: ./gradlew :android:app:assembleDebug --console=plain
+
+  ios-framework:
+    name: iOS framework (Kotlin/Native)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - run: chmod +x gradlew
+      # Compiles the shared core for iOS and runs the same tests on the simulator.
+      - run: ./gradlew :shared:linkDebugFrameworkIosSimulatorArm64 :shared:iosSimulatorArm64Test --console=plain
+      # The generated SwiftUI tokens must compile for iOS.
+      - name: Build TimeItDS (SwiftUI design system)
+        working-directory: ios/TimeItDS
+        run: xcodebuild -scheme TimeItDS -destination 'generic/platform=iOS Simulator' build
+
+  ios-app:
+    name: iOS app (SwiftUI shell, simulator build)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - run: chmod +x gradlew
+      - run: brew install xcodegen
+      - name: Generate Xcode project
+        working-directory: ios/TimeItApp
+        run: xcodegen generate
+      # The project's pre-build script builds the Kotlin framework via Gradle.
+      - name: Build TimeIt (simulator, unsigned)
+        working-directory: ios/TimeItApp
+        run: >
+          xcodebuild -project TimeIt.xcodeproj -scheme TimeIt
+          -sdk iphonesimulator -destination 'generic/platform=iOS Simulator'
+          -derivedDataPath build ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO build
+      # Runs the app on a simulator and captures each screen (debug launch arguments in
+      # ScreenshotHarness.swift). Screens are uploaded as an artifact for visual review.
+      - name: Capture simulator screenshots
+        working-directory: ios/TimeItApp
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')))")
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" build/Build/Products/Debug-iphonesimulator/TimeIt.app
+          mkdir -p shots
+          shoot() {
+            name=$1; shift
+            xcrun simctl terminate "$UDID" com.nuclearfessel.timeit.native 2>/dev/null || true
+            xcrun simctl launch "$UDID" com.nuclearfessel.timeit.native -timeit-seed "$@"
+            sleep 4
+            xcrun simctl io "$UDID" screenshot "shots/$name.png"
+          }
+          shoot home-dark -timeit-theme dark
+          shoot home-light -timeit-theme light
+          shoot settings-dark -timeit-theme dark -timeit-route settings
+          shoot settings-light -timeit-theme light -timeit-route settings
+          shoot guide-dark -timeit-theme dark -timeit-route guide
+          shoot editor-simple-dark -timeit-theme dark -timeit-route editor-simple
+          shoot editor-advanced-dark -timeit-theme dark -timeit-route editor-advanced
+          shoot editor-advanced-light -timeit-theme light -timeit-route editor-advanced
+          shoot run-dark -timeit-theme dark -timeit-route run
+          shoot run-light -timeit-theme light -timeit-route run
+          shoot home-menu-dark -timeit-theme dark -timeit-open menu
+          shoot home-menu-light -timeit-theme light -timeit-open menu
+          shoot home-newtimer-dark -timeit-theme dark -timeit-open newtimer
+          shoot home-newtimer-light -timeit-theme light -timeit-open newtimer
+          shoot home-rename-dark -timeit-theme dark -timeit-open rename
+          shoot home-delete-dark -timeit-theme dark -timeit-open delete
+          shoot editor-phase-dark -timeit-theme dark -timeit-route editor-advanced -timeit-open phase
+          shoot editor-duration-dark -timeit-theme dark -timeit-route editor-advanced -timeit-open duration
+          shoot editor-duration-light -timeit-theme light -timeit-route editor-advanced -timeit-open duration
+          shoot editor-rounds-dark -timeit-theme dark -timeit-route editor-advanced -timeit-open rounds
+          shoot editor-roundname-dark -timeit-theme dark -timeit-route editor-advanced -timeit-open roundname
+          shoot editor-snack-dark -timeit-theme dark -timeit-route editor-simple -timeit-open snack
+      # XCUITest suite (ios/TimeItApp/UITests): taps through Home, Run, Editor and Settings.
+      - name: Run UI tests (simulator)
+        working-directory: ios/TimeItApp
+        run: |
+          set -o pipefail
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')))")
+          rm -rf /tmp/timeit-uitests TestResults.xcresult
+          xcodebuild test -project TimeIt.xcodeproj -scheme TimeIt -sdk iphonesimulator \
+            -destination "id=$UDID" -derivedDataPath build ARCHS=arm64 ONLY_ACTIVE_ARCH=YES \
+            CODE_SIGNING_ALLOWED=NO -parallel-testing-enabled NO \
+            -resultBundlePath TestResults.xcresult 2>&1 | tee uitests.log | grep -E "Test Case|error:|failed|TEST " || true
+          grep -q "TEST SUCCEEDED" uitests.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-uitest-results
+          path: |
+            ios/TimeItApp/uitests.log
+            /tmp/timeit-uitests/*
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-simulator-screenshots
+          path: ios/TimeItApp/shots/*.png
+          if-no-files-found: warn

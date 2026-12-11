@@ -1,0 +1,22 @@
+{
+  "_comment": "Where the shipping app and the Figma Foundations dump differ, the shipping app wins until Figma is updated. 'override' replaces a dumped value; 'extras' are code-only dimensions that Figma does not hold yet (mirrors packages/timeit_ds/lib/src/tokens/size_component.dart). Remove an entry once Figma carries it.",
+  "component": {
+    "override": {
+      "iconButtonSize": 40
+    },
+    "extras": {
+      "onChromeHeightWide": 64,
+      "onChromeSecondaryHeight": 48,
+      "onChromeGap": 8,
+      "onChromeGapWide": 10,
+      "progressRunHeight": 8,
+      "appBarMark": 28,
+      "emptyMark": 112,
+      "emptyMarkLandscape": 72,
+      "emptyPadX": 28,
+      "emptyPadXLandscape": 36,
+      "emptyPadY": 28,
+      "emptyPadYLandscape": 12
+    }
+  }
+}

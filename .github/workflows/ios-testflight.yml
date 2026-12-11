@@ -1,16 +1,18 @@
 name: iOS TestFlight
 
-# Ships a signed IPA to TestFlight via App Store Connect API (same keys as Shopped).
-# Triggered by Go! when a version tag / GitHub Release is published, or manually.
+# Ships the native (SwiftUI) TimeIt to TestFlight under com.nuclearfessel.timeit via the App Store
+# Connect API key secrets. Runs when a GitHub Release / `v*` tag is published (the `Go!` flow;
+# version comes from version.properties), for a `native-beta-<x.y.z>-<build>` tag (pre-release
+# beta, e.g. native-beta-1.2.3-41), or manually.
 on:
   workflow_dispatch:
     inputs:
       build_name:
-        description: "Marketing version (e.g. 1.0.8). Empty = read from app/pubspec.yaml"
+        description: "Marketing version (e.g. 1.2.4). Empty = read from version.properties"
         required: false
         type: string
       build_number:
-        description: "Build number (e.g. 9). Empty = read from app/pubspec.yaml"
+        description: "Build number, higher than any build already uploaded for that version. Empty = read from version.properties"
         required: false
         type: string
   release:
@@ -18,6 +20,7 @@ on:
   push:
     tags:
       - "v*"
+      - "native-beta-*"
 
 concurrency:
   group: ios-testflight
@@ -27,63 +30,67 @@ permissions:
   contents: read
 
 jobs:
-  testflight:
+  native-testflight:
     runs-on: macos-latest
     timeout-minutes: 90
     defaults:
       run:
-        working-directory: app
+        working-directory: ios/TimeItApp
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
       - name: Resolve version
         id: version
         working-directory: ${{ github.workspace }}
         run: |
           set -euo pipefail
-          PUBSPEC="app/pubspec.yaml"
-          line=$(grep -E '^version:' "$PUBSPEC" | head -n1 | awk '{print $2}')
-          name="${line%%+*}"
-          code="${line##*+}"
+          name=$(grep -E '^versionName=' version.properties | cut -d= -f2 | tr -d '\r')
+          code=$(grep -E '^versionCode=' version.properties | cut -d= -f2 | tr -d '\r')
           if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
             if [[ -n "${{ inputs.build_name }}" ]]; then name="${{ inputs.build_name }}"; fi
             if [[ -n "${{ inputs.build_number }}" ]]; then code="${{ inputs.build_number }}"; fi
-          elif [[ "${{ github.ref_type }}" == "tag" ]]; then
-            tag="${GITHUB_REF_NAME#v}"
-            if [[ "$tag" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-              name="$tag"
+          elif [[ "${GITHUB_REF_NAME}" == native-beta-* ]]; then
+            # native-beta-1.2.3-41
+            rest="${GITHUB_REF_NAME#native-beta-}"
+            name="${rest%-*}"
+            code="${rest##*-}"
+          elif [[ "${GITHUB_REF_NAME}" == v* ]]; then
+            if [[ "${GITHUB_REF_NAME#v}" != "$name" ]]; then
+              echo "Tag ${GITHUB_REF_NAME} does not match version.properties versionName=$name. Run scripts/bump_release_version.py --write and commit before tagging."
+              exit 1
             fi
+          fi
+          if ! [[ "$name" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && "$code" =~ ^[0-9]+$ ]]; then
+            echo "Bad version '$name' build '$code'."
+            exit 1
           fi
           echo "name=$name" >> "$GITHUB_OUTPUT"
           echo "code=$code" >> "$GITHUB_OUTPUT"
-          echo "Building TimeIt $name+$code for TestFlight"
-
-      - name: Setup Flutter
-        uses: subosito/flutter-action@v2
+          echo "Building TimeIt $name ($code) for TestFlight"
+      - uses: actions/setup-java@v4
         with:
-          flutter-version: "3.47.4"
-          channel: stable
-          cache: true
-
-      - name: Install Flutter dependencies
-        run: flutter pub get
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - run: chmod +x ../../gradlew
+      - run: brew install xcodegen
+      - name: Generate Xcode project
+        run: xcodegen generate
 
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.3"
           bundler-cache: true
-          working-directory: app/ios
+          working-directory: ios/TimeItApp
 
       - name: Cache iOS Distribution certificate
         uses: actions/cache@v4
         with:
-          path: app/ios/fastlane/signing-cache
-          key: ios-distribution-cert-v1
+          path: ios/TimeItApp/fastlane/signing-cache
+          key: ios-native-distribution-cert-v1
 
       - name: Build signed IPA and upload to TestFlight
-        working-directory: app/ios
         env:
           APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
           APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
@@ -93,16 +100,16 @@ jobs:
         run: |
           set -euo pipefail
           if [[ -z "${APP_STORE_CONNECT_KEY_ID}" || -z "${APP_STORE_CONNECT_ISSUER_ID}" || -z "${APP_STORE_CONNECT_PRIVATE_KEY}" ]]; then
-            echo "Missing App Store Connect secrets. Add APP_STORE_CONNECT_KEY_ID, APP_STORE_CONNECT_ISSUER_ID, and APP_STORE_CONNECT_PRIVATE_KEY."
+            echo "Missing App Store Connect secrets."
             exit 1
           fi
-          bundle exec fastlane testflight_release
+          bundle exec fastlane native_testflight
 
       - name: Upload IPA artifact
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: TimeIt-${{ steps.version.outputs.name }}-ipa
-          path: app/build/ios/ipa/*.ipa
+          name: TimeIt-native-${{ steps.version.outputs.name }}-${{ steps.version.outputs.code }}-ipa
+          path: ios/TimeItApp/build/ipa/*.ipa
           if-no-files-found: warn
           retention-days: 14

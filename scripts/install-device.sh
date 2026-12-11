@@ -28,12 +28,12 @@ resolve_apk() {
     return
   fi
   for c in \
-    "$ROOT/app/build/app/outputs/flutter-apk/app-release.apk" \
-    "$ROOT/app/build/app/outputs/flutter-apk/app-debug.apk"
+    "$ROOT/android/app/build/outputs/apk/release/app-release.apk" \
+    "$ROOT/android/app/build/outputs/apk/debug/app-debug.apk"
   do
     if [[ -f "$c" ]]; then echo "$c"; return; fi
   done
-  echo "No APK found. Build one (flutter build apk) or pass --apk." >&2
+  echo "No APK found. Build one (gradlew :android:app:assembleRelease) or pass --apk." >&2
   exit 1
 }
 

@@ -1,0 +1,194 @@
+require "fileutils"
+require "securerandom"
+
+default_platform(:ios)
+
+# Native (SwiftUI + Kotlin Multiplatform) TimeIt. Same App Store Connect app, bundle id,
+# API-key secrets (APP_STORE_CONNECT_*) and cloud signing via the App Store Connect API.
+platform :ios do
+  desc "Sign native TimeIt, build an IPA, and upload to TestFlight"
+  lane :native_testflight do
+    bundle_id = "com.nuclearfessel.timeit"
+    api_key = app_store_connect_api_key(
+      key_id: ENV.fetch("APP_STORE_CONNECT_KEY_ID"),
+      issuer_id: ENV.fetch("APP_STORE_CONNECT_ISSUER_ID"),
+      key_content: ENV.fetch("APP_STORE_CONNECT_PRIVATE_KEY"),
+      duration: 1200,
+      in_house: false
+    )
+
+    setup_ci(force: true) if ENV["CI"]
+    ensure_app_store_connect_app!
+
+    keychain_name = ENV.fetch("MATCH_KEYCHAIN_NAME", "fastlane_tmp_keychain")
+    keychain_password = ENV.fetch("MATCH_KEYCHAIN_PASSWORD", "")
+    keychain_path = File.expand_path("~/Library/Keychains/#{keychain_name}-db")
+    cache_dir = File.expand_path("signing-cache", __dir__)
+    FileUtils.mkdir_p(cache_dir)
+
+    ensure_distribution_certificate!(
+      api_key: api_key,
+      keychain_path: keychain_path,
+      keychain_password: keychain_password,
+      cache_dir: cache_dir
+    )
+
+    get_provisioning_profile(api_key: api_key, app_identifier: bundle_id, force: true)
+
+    profile_name = lane_context[SharedValues::SIGH_NAME]
+    profile_path = lane_context[SharedValues::SIGH_PROFILE_PATH]
+    parsed_profile = FastlaneCore::ProvisioningProfile.parse(profile_path)
+    team_id = Array(parsed_profile["TeamIdentifier"]).first
+    team_id ||= parsed_profile.dig("Entitlements", "com.apple.developer.team-identifier")
+    UI.user_error!("Could not read Team ID from provisioning profile at #{profile_path}") if team_id.to_s.empty?
+
+    project = File.expand_path("../TimeIt.xcodeproj", __dir__)
+    update_code_signing_settings(
+      use_automatic_signing: false,
+      path: project,
+      targets: ["TimeIt"],
+      build_configurations: ["Release"],
+      code_sign_identity: "iPhone Distribution",
+      bundle_identifier: bundle_id,
+      profile_name: profile_name,
+      team_id: team_id
+    )
+
+    build_app(
+      project: project,
+      scheme: "TimeIt",
+      configuration: "Release",
+      export_method: "app-store",
+      export_options: {
+        signingStyle: "manual",
+        teamID: team_id,
+        provisioningProfiles: { bundle_id => profile_name },
+        uploadSymbols: true
+      },
+      xcargs: "MARKETING_VERSION=#{ENV.fetch('BUILD_NAME')} CURRENT_PROJECT_VERSION=#{ENV.fetch('BUILD_NUMBER')}",
+      output_directory: File.expand_path("../build/ipa", __dir__),
+      output_name: "TimeIt.ipa"
+    )
+
+    # Refuse to upload an IPA whose Info.plist does not carry the requested version.
+    ipa = File.expand_path("../build/ipa/TimeIt.ipa", __dir__)
+    plist = File.expand_path("../build/IpaInfo.plist", __dir__)
+    sh("unzip -p '#{ipa}' 'Payload/*.app/Info.plist' > '#{plist}'")
+    short = sh("plutil -extract CFBundleShortVersionString raw -o - '#{plist}'", log: false).strip
+    code = sh("plutil -extract CFBundleVersion raw -o - '#{plist}'", log: false).strip
+    unless short == ENV.fetch("BUILD_NAME") && code == ENV.fetch("BUILD_NUMBER")
+      UI.user_error!("IPA reports #{short} (#{code}) but #{ENV.fetch('BUILD_NAME')} (#{ENV.fetch('BUILD_NUMBER')}) was requested; not uploading.")
+    end
+    UI.success("IPA version verified: #{short} (#{code})")
+
+    upload_to_testflight(
+      api_key: api_key,
+      ipa: File.expand_path("../build/ipa/TimeIt.ipa", __dir__),
+      skip_waiting_for_build_processing: true,
+      distribute_external: false
+    )
+  end
+end
+def ensure_distribution_certificate!(api_key:, keychain_path:, keychain_password:, cache_dir:)
+  cached_p12 = File.join(cache_dir, "dist.p12")
+  cached_password_file = File.join(cache_dir, "password.txt")
+
+  if File.exist?(cached_p12) && File.exist?(cached_password_file)
+    UI.success("Importing cached Distribution certificate")
+    import_certificate(
+      certificate_path: cached_p12,
+      certificate_password: File.read(cached_password_file).strip,
+      keychain_path: keychain_path,
+      keychain_password: keychain_password
+    )
+    return
+  end
+
+  begin
+    get_certificates(
+      api_key: api_key,
+      keychain_path: keychain_path,
+      keychain_password: keychain_password
+    )
+  rescue StandardError => error
+    raise error unless error.message.include?("maximum number")
+
+    UI.important("Distribution certificate limit reached; revoking orphans and retrying")
+    revoke_orphaned_distribution_certificates!
+    get_certificates(
+      api_key: api_key,
+      keychain_path: keychain_path,
+      keychain_password: keychain_password
+    )
+  end
+
+  export_password = SecureRandom.hex(16)
+  File.write(cached_password_file, export_password)
+  sh(
+    "security", "export",
+    "-k", keychain_path,
+    "-t", "identities",
+    "-f", "pkcs12",
+    "-P", export_password,
+    "-o", cached_p12
+  )
+  UI.success("Cached Distribution certificate for later CI runs")
+end
+
+def connect_api_token!
+  require "spaceship"
+  token = Spaceship::ConnectAPI::Token.create(
+    key_id: ENV.fetch("APP_STORE_CONNECT_KEY_ID"),
+    issuer_id: ENV.fetch("APP_STORE_CONNECT_ISSUER_ID"),
+    key: ENV.fetch("APP_STORE_CONNECT_PRIVATE_KEY")
+  )
+  Spaceship::ConnectAPI.token = token
+  token
+end
+
+def ensure_app_store_connect_app!
+  connect_api_token!
+
+  bundle_id = "com.nuclearfessel.timeit"
+  existing_bundle = Spaceship::ConnectAPI::BundleId.all.find { |b| b.identifier == bundle_id }
+  if existing_bundle.nil?
+    UI.message("Creating Developer Portal Bundle ID #{bundle_id}")
+    Spaceship::ConnectAPI::BundleId.create(
+      name: "TimeIt",
+      identifier: bundle_id,
+      platform: Spaceship::ConnectAPI::Platform::IOS
+    )
+  else
+    UI.success("Bundle ID #{bundle_id} already exists")
+  end
+
+  existing_app = Spaceship::ConnectAPI::App.find(bundle_id)
+  if existing_app.nil?
+    UI.message("Creating App Store Connect app TimeIt")
+    Spaceship::ConnectAPI::App.create(
+      name: "TimeIt",
+      primary_locale: "en-US",
+      version_string: "1.0",
+      sku: "timeit",
+      bundle_id: bundle_id
+    )
+  else
+    UI.success("App Store Connect app for #{bundle_id} already exists")
+  end
+end
+
+def revoke_orphaned_distribution_certificates!
+  connect_api_token!
+
+  Spaceship::ConnectAPI::Certificate.all.each do |cert|
+    type = cert.certificate_type.to_s
+    next unless type.include?("DISTRIBUTION")
+
+    UI.important("Revoking Distribution certificate #{cert.id} (#{type})")
+    begin
+      cert.delete!
+    rescue StandardError => error
+      UI.error("Could not revoke #{cert.id}: #{error}")
+    end
+  end
+end

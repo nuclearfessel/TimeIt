@@ -15,7 +15,7 @@
     "componentsDirs": ["lib/src/components"],
     "tokensGlobs": ["lib/src/tokens/**/*.dart"],
     "docsConfig": null,
-    "consumerDirs": ["../../app/lib"],
+    "consumerDirs": [],
     "scriptsDir": "scripts/check",
     "systemStatusSnapshot": "src/system/system-status.snapshot.json",
     "metricsJson": "src/system/metrics/latest.json",

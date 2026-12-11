@@ -1,13 +1,17 @@
-"""Bump TimeIt app/pubspec.yaml version for the next GitHub Release.
+"""Bump the TimeIt release version (single source: version.properties).
 
 Same scheme as Shopped:
   Patch runs 0..9, then minor goes up and patch returns to 0.
   Minor runs 0..9, then major goes up and minor/patch return to 0.
-  9.9.9 becomes 10.0.0. The +build number increases by one every release.
+  9.9.9 becomes 10.0.0. The build number (versionCode) increases by one every release.
+
+Android reads version.properties directly (android/app/build.gradle.kts). iOS gets the same
+numbers from ios/TimeItApp/project.yml, which this script rewrites too, and the release
+workflow passes them to Fastlane explicitly.
 
 Run from the repo root:
   python scripts/bump_release_version.py           # print next version
-  python scripts/bump_release_version.py --write   # rewrite app/pubspec.yaml
+  python scripts/bump_release_version.py --write   # rewrite version.properties + project.yml
 """
 from __future__ import annotations
 
@@ -17,10 +21,10 @@ import re
 import sys
 from pathlib import Path
 
-VERSION_RE = re.compile(
-    r"^(version:\s*)(\d+)\.(\d+)\.(\d+)(?:\+(\d+))?\s*$",
-    re.MULTILINE,
-)
+NAME_RE = re.compile(r"^(versionName=)(\d+)\.(\d+)\.(\d+)\s*$", re.MULTILINE)
+CODE_RE = re.compile(r"^(versionCode=)(\d+)\s*$", re.MULTILINE)
+YML_NAME_RE = re.compile(r'^(\s*MARKETING_VERSION:\s*)"[^"]*"', re.MULTILINE)
+YML_CODE_RE = re.compile(r'^(\s*CURRENT_PROJECT_VERSION:\s*)"[^"]*"', re.MULTILINE)
 
 
 def bump_semver(major: int, minor: int, patch: int) -> tuple[int, int, int]:
@@ -34,25 +38,38 @@ def bump_semver(major: int, minor: int, patch: int) -> tuple[int, int, int]:
     return major, minor, patch
 
 
-def bump_pubspec_text(text: str) -> tuple[str, str, int]:
-    match = VERSION_RE.search(text)
-    if match is None:
-        raise ValueError("pubspec.yaml has no version: major.minor.patch line")
-    major = int(match.group(2))
-    minor = int(match.group(3))
-    patch = int(match.group(4))
-    code = int(match.group(5) or "0") + 1
-    major, minor, patch = bump_semver(major, minor, patch)
+def bump_properties_text(text: str) -> tuple[str, str, int]:
+    name_match = NAME_RE.search(text)
+    code_match = CODE_RE.search(text)
+    if name_match is None or code_match is None:
+        raise ValueError("version.properties needs versionName=x.y.z and versionCode=n lines")
+    major, minor, patch = bump_semver(
+        int(name_match.group(2)), int(name_match.group(3)), int(name_match.group(4))
+    )
     name = f"{major}.{minor}.{patch}"
-    replacement = f"{match.group(1)}{name}+{code}"
-    return VERSION_RE.sub(replacement, text, count=1), name, code
+    code = int(code_match.group(2)) + 1
+    text = NAME_RE.sub(lambda m: f"{m.group(1)}{name}", text, count=1)
+    text = CODE_RE.sub(lambda m: f"{m.group(1)}{code}", text, count=1)
+    return text, name, code
 
 
-def bump_file(path: Path, *, write: bool) -> tuple[str, int]:
-    original = path.read_text(encoding="utf-8")
-    updated, name, code = bump_pubspec_text(original)
+def sync_project_yml(text: str, name: str, code: int) -> str:
+    text = YML_NAME_RE.sub(lambda m: f'{m.group(1)}"{name}"', text, count=1)
+    return YML_CODE_RE.sub(lambda m: f'{m.group(1)}"{code}"', text, count=1)
+
+
+def bump_files(root: Path, *, write: bool) -> tuple[str, int]:
+    props = root / "version.properties"
+    yml = root / "ios" / "TimeItApp" / "project.yml"
+    updated, name, code = bump_properties_text(props.read_text(encoding="utf-8"))
     if write:
-        path.write_text(updated, encoding="utf-8", newline="\n")
+        props.write_text(updated, encoding="utf-8", newline="\n")
+        if yml.is_file():
+            yml.write_text(
+                sync_project_yml(yml.read_text(encoding="utf-8"), name, code),
+                encoding="utf-8",
+                newline="\n",
+            )
     return name, code
 
 
@@ -72,18 +89,17 @@ def main(argv: list[str] | None = None) -> int:
         "--root",
         type=Path,
         default=Path(__file__).resolve().parents[1],
-        help="repository root (contains app/pubspec.yaml)",
+        help="repository root (contains version.properties)",
     )
     parser.add_argument(
         "--write",
         action="store_true",
-        help="rewrite app/pubspec.yaml with the bumped version",
+        help="rewrite version.properties and ios/TimeItApp/project.yml with the bumped version",
     )
     args = parser.parse_args(argv)
-    pubspec = args.root / "app" / "pubspec.yaml"
-    if not pubspec.is_file():
-        raise FileNotFoundError(f"missing {pubspec}")
-    name, code = bump_file(pubspec, write=args.write)
+    if not (args.root / "version.properties").is_file():
+        raise FileNotFoundError(f"missing {args.root / 'version.properties'}")
+    name, code = bump_files(args.root, write=args.write)
     write_github_output(name, code)
     print(f"{name}+{code}")
     return 0
