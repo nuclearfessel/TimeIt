@@ -97,10 +97,13 @@ jobs:
         run: |
           # Keep Apple account details out of public logs. No IPA artifact is uploaded either
           # (the embedded provisioning profile carries the team id and name).
-          for v in "$APPLE_TEAM_ID" "$APPLE_DEVELOPER_NAME"; do
-            [[ -n "$v" ]] && echo "::add-mask::$v"
-          done
-          exit 0
+          # Fail closed: never run the signing step without the masks in place.
+          if [[ -z "$APPLE_TEAM_ID" || -z "$APPLE_DEVELOPER_NAME" ]]; then
+            echo "Missing APPLE_TEAM_ID / APPLE_DEVELOPER_NAME secrets; refusing to run without log masking."
+            exit 1
+          fi
+          echo "::add-mask::$APPLE_TEAM_ID"
+          echo "::add-mask::$APPLE_DEVELOPER_NAME"
       - name: Build signed IPA and upload to TestFlight
         env:
           APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
