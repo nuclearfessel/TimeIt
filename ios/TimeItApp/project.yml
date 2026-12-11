@@ -46,6 +46,9 @@ targets:
       path: Sources/Info.plist
       properties:
         CFBundleDisplayName: TimeIt
+        # Without these XcodeGen writes a literal 1.0 / 1 and ignores MARKETING_VERSION.
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         ITSAppUsesNonExemptEncryption: false
         UILaunchScreen: {}
         UIRequiresFullScreen: true
