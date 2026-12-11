@@ -25,7 +25,7 @@ The owner will continue this work in **Cursor**. Cursor reads this `AGENTS.md` a
 12b. **Rounds model (owner, 2026-11-14):** both modes use the word **rounds** (not cycles). Advanced: each round has its **own** phase stack; rounds run in order and may differ from one another.
 13. **Monetization (2026-11-14):** none — **completely free**.
 14. **Apple Watch / Wear OS:** **never** (covered by iOS + Android only).
-15. **Orientation (2026-11-14):** **landscape and portrait for all functions**, not only the run screen.
+15. **Orientation (2026-11-14, superseded 2026-12-10 for the native apps):** was "landscape and portrait for all functions". **Now (owner, 2026-12-10): only the Run screen rotates** (portrait and landscape); Home, Settings, Guide and the editors stay portrait. The Flutter app in `app/` is frozen and still rotates everywhere.
 16. **Reference board fonts:** Hepta Slab + Plus Jakarta Sans (owner: done / required).
 
 ## Decisions so far
@@ -37,7 +37,7 @@ The owner will continue this work in **Cursor**. Cursor reads this `AGENTS.md` a
 - Tech: **Flutter** (one codebase → iOS + Android phone apps).
 - Repo visibility: **public**. Site/guide via GitHub Pages from `docs/`.
 - Monetization: free — no Pro, lifetime, or subscription.
-- Orientation: support portrait and landscape across the whole app.
+- Orientation (native apps, owner 2026-12-10): only the Run screen rotates; every other screen is locked to portrait.
 - README is the public app readme (no open-questions list). Keep undecided items in `AGENTS.md` only.
 
 ## Open questions for the owner
@@ -66,6 +66,7 @@ Full detail: `.cursor/rules/workflow-triggers.mdc`.
 - Windows can build/test the Kotlin core (`gradlew :shared:jvmTest`) and Android; the iOS framework and SwiftUI app only build on the GitHub Mac runner.
 - **Figma over Flutter accidents (owner, 2026-12-10):** where the shipping Flutter app deviates from Figma by accident, the native apps follow Figma and the case is listed for the owner. First case: switch track is **52x32** (Flutter renders ~45x28 because a 60x40 Material Switch is scaled into a 52x32 box). Text uses Flutter's inherited Material defaults (0.25 tracking, 1.43 line height) because the Flutter app relies on them everywhere; see tools/parity/compare_android.py for the side-by-side parity sheets.
 - **Native TestFlight (owner, 2026-12-10):** `.github/workflows/ios-native-testflight.yml` + `ios/TimeItApp/fastlane` sign and upload the native app under the real id `com.nuclearfessel.timeit` (same secrets as the Flutter workflow). It runs only for tag `native-beta-<x.y.z>-<build>` or manually, never for `v*`. First upload: `native-beta-1.2.3-37` (run 48666118616, succeeded after one retry for an Apple 500). Native is universal (iPhone+iPad, `UIRequiresFullScreen`) to match the Flutter app; deployment target is iOS 16 vs Flutter's 15 (open decision).
+- **Device feedback (owner, 2026-12-10, OnePlus 15 / Android 17 and iPad A16 / iOS 27.2.1, native build 38):** (1) vibration must work (Android now uses the real `Vibrator` + `VIBRATE`; iPad has no Taptic Engine so vibration cannot be tested there, only on iPhone); (2) the workout keeps running with the screen locked or another app in front (Android foreground service `WorkoutService` + wake lock + notification; iOS `UIBackgroundModes: audio` with the silent loop playing for the whole run); (3) run-only rotation; (4) the alert-sound sliders show the value bubble above the thumb while pressed; (5) **Lower music during workout** only ducks when beeps can actually play (`Settings.hasAudibleBeeps`: Alert sounds on and Start or End beeps above 0). Not yet verified on a device after these changes.
 - Out of scope until the owner says: Live Activity, widgets, AlarmKit, foreground service (parity only).
 - **Status (2026-12-10):** all screens (Home, Run, Settings, Editor simple/advanced, Guide) are written on both platforms. Android is smoke-tested on the emulator; the iOS app compiles in CI and has been launched on the CI simulator (screens, menu, sheets, dialog, snackbar captured via debug flags `-timeit-theme/-seed/-route/-open`; artifact `ios-simulator-screenshots`) but has **never been run on a physical device**. An XCUITest suite (`ios/TimeItApp/UITests`, 17 tests, runs in CI on the simulator, all green as of d0f74f9) covers Home (new/rename/duplicate/delete/reorder), Run (start/pause/reset), Editor (stepper, typed duration, phases, rounds), Settings and Guide; it found and fixed a real bug (delete-confirm did nothing). Audio, haptics and wheel scrolling are still untested on iOS. SwiftUI gotcha: PreferenceKey-based size measuring inside hidden/opacity-0 views did not report; measure with `GeometryReader` + `onAppear`/`onChange`. Shared Guide text lives in shared/.../GuideContent.kt. Kotlin/Native gotchas: Objective-C reserves the 
 ew… prefix (use make… in IosBridge.kt); Swift matches Kotlin enums by .name where member names are unreliable. Not yet done: Phase 5 device checks, Phase 6 parity, Phase 7 cutover.

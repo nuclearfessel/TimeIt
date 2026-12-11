@@ -89,6 +89,41 @@ class EngineTest {
     }
 
     @Test
+    fun musicIsOnlyLoweredWhenBeepsCanActuallyPlay() = runTest {
+        val silent = listOf(
+            Settings(lowerMusicDuringWorkout = true, alertSounds = false),
+            Settings(lowerMusicDuringWorkout = true, startBeepCount = 0, endBeepCount = 0),
+        )
+        for (s in silent) {
+            val r = rig(s)
+            r.engine.load(listOf(IntervalStep(PhaseType.Work, 2)))
+            r.engine.start()
+            advanceTimeBy(2300)
+            assertTrue(r.out.events.none { ":duck:true" in it }, "no ducking for $s")
+        }
+        // One slider at zero is fine as long as the other still beeps.
+        val r = rig(Settings(lowerMusicDuringWorkout = true, startBeepCount = 0, endBeepCount = 2))
+        r.engine.load(listOf(IntervalStep(PhaseType.Work, 2)))
+        val startedAt = currentTime
+        r.engine.start()
+        assertEquals("$startedAt:duck:true", r.out.events.first())
+    }
+
+    @Test
+    fun duckHoldFollowsSettingsChangesWhileRunning() = runTest {
+        val r = rig(Settings(lowerMusicDuringWorkout = true))
+        r.engine.load(listOf(IntervalStep(PhaseType.Work, 20)))
+        r.engine.start()
+        advanceTimeBy(1000)
+        r.settings = r.settings.copy(alertSounds = false)
+        r.cues.onSettingsChanged()
+        assertEquals("1000:duck:false", r.out.events.last())
+        r.settings = r.settings.copy(alertSounds = true)
+        r.cues.onSettingsChanged()
+        assertEquals("1000:duck:true", r.out.events.last())
+    }
+
+    @Test
     fun pauseHoldsRemainingAndResumeContinues() = runTest {
         val r = rig(Settings(startBeepCount = 0, endBeepCount = 0))
         r.engine.load(twoSteps)

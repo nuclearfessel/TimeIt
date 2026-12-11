@@ -1,7 +1,13 @@
 package com.nuclearfessel.timeit.ui
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.SystemClock
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -71,7 +77,7 @@ fun RunScreen(timer: WorkoutTimer, app: TimeItApplication, onClose: () -> Unit) 
     val scope = rememberCoroutineScope()
     val settings by app.settings.state.collectAsState()
 
-    val output = remember { AndroidCueOutput(app) }
+    val output = remember { AndroidCueOutput(app).also { it.workoutTitle = timer.name } }
     val cues = remember { CueController({ app.settings.current }, output) }
     val engine = remember {
         TimerEngine(
@@ -85,16 +91,26 @@ fun RunScreen(timer: WorkoutTimer, app: TimeItApplication, onClose: () -> Unit) 
 
     BackHandler(onBack = onClose)
 
-    DisposableEffect(view) {
-        output.hapticView = view
+    // The ongoing-workout notification (needed to keep running with the screen off) is
+    // hidden on Android 13+ unless notifications are allowed, so ask once on the run screen.
+    val askNotifications = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
+    LaunchedEffect(Unit) {
+        if (Build.VERSION.SDK_INT >= 33 &&
+            ContextCompat.checkSelfPermission(app, Manifest.permission.POST_NOTIFICATIONS) !=
+            PackageManager.PERMISSION_GRANTED
+        ) {
+            runCatching { askNotifications.launch(Manifest.permission.POST_NOTIFICATIONS) }
+        }
+    }
+
+    DisposableEffect(engine) {
         onDispose {
-            output.hapticView = null
             engine.dispose()
             output.release()
         }
     }
-    // Duck-hold follows the Lower music setting while a workout is active.
-    LaunchedEffect(settings.lowerMusicDuringWorkout) { cues.onSettingsChanged() }
+    // Duck-hold follows Lower music, Alert sounds and the beep sliders while a workout is active.
+    LaunchedEffect(settings.lowerMusicDuringWorkout, settings.hasAudibleBeeps) { cues.onSettingsChanged() }
 
     // Keep the screen awake while running or paused (Settings).
     val hold = settings.keepScreenOnDuringWorkout &&

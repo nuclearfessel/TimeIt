@@ -162,6 +162,8 @@ struct TimeItSlider: View {
     let max: Int
     let enabled: Bool
     let onChange: (Int) -> Void
+    /// True while a finger is down: shows the value bubble above the thumb.
+    @GestureState private var pressed = false
 
     var body: some View {
         let p = colors.p
@@ -215,11 +217,30 @@ struct TimeItSlider: View {
                     .fill(colors.color(colors.p.sliderColorThumb))
                     .frame(width: 20, height: 20)
                     .offset(x: thumbX - 10, y: cy - 10)
+                if pressed && enabled {
+                    // Teardrop bubble above the thumb: accent fill, on-accent number.
+                    let br: CGFloat = 16
+                    let centerY = cy - 10 - 6 - br
+                    ZStack {
+                        Circle().fill(colors.color(colors.p.sliderColorActive))
+                            .frame(width: br * 2, height: br * 2)
+                        SliderBubbleTail()
+                            .fill(colors.color(colors.p.sliderColorActive))
+                            .frame(width: br * 1.24, height: cy - 12 - (centerY + br * 0.78))
+                            .offset(y: (cy - 12 - (centerY + br * 0.78)) / 2 + br * 0.78)
+                        TimeItText(text: "\(value)", style: TimeItTextStyles.subtitle, color: colors.onAccent)
+                    }
+                    .frame(width: br * 2, height: br * 2)
+                    .offset(x: thumbX - br, y: centerY - br)
+                    .allowsHitTesting(false)
+                }
             }
             .frame(width: geo.size.width, height: geo.size.height, alignment: .topLeading)
             .contentShape(Rectangle())
             .gesture(
-                DragGesture(minimumDistance: 0).onChanged { drag in
+                DragGesture(minimumDistance: 0).updating($pressed) { _, state, _ in
+                    state = true
+                }.onChanged { drag in
                     guard enabled else { return }
                     let span = Swift.max(right - left, 1)
                     let f = Swift.min(Swift.max((drag.location.x - left) / span, 0), 1)
@@ -240,6 +261,18 @@ struct TimeItSlider: View {
             @unknown default: break
             }
         }
+    }
+}
+
+/// Downward-pointing triangle that joins the slider bubble to its thumb.
+private struct SliderBubbleTail: Shape {
+    func path(in rect: CGRect) -> Path {
+        var p = Path()
+        p.move(to: CGPoint(x: rect.minX, y: rect.minY))
+        p.addLine(to: CGPoint(x: rect.maxX, y: rect.minY))
+        p.addLine(to: CGPoint(x: rect.midX, y: rect.maxY))
+        p.closeSubpath()
+        return p
     }
 }
 

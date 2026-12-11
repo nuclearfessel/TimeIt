@@ -1,4 +1,4 @@
-﻿package com.nuclearfessel.timeit
+package com.nuclearfessel.timeit
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -35,6 +35,14 @@ class MainActivity : ComponentActivity() {
             var route by rememberSaveable { mutableStateOf("home") }
             val runId = route.removePrefix("run:").takeIf { route.startsWith("run:") }
             val running = runId?.let { id -> timers.firstOrNull { it.id == id } }
+            // Only the run screen rotates (portrait and landscape); everything else stays portrait.
+            androidx.compose.runtime.SideEffect {
+                requestedOrientation = if (running != null) {
+                    android.content.pm.ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+                } else {
+                    android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+                }
+            }
             val view = androidx.compose.ui.platform.LocalView.current
             androidx.compose.runtime.DisposableEffect(dark, running != null) {
                 // Status/navigation icon contrast follows the app theme (not the OS theme).

@@ -9,6 +9,10 @@ import UIKit
 final class IosCueOutput: NSObject, CueOutput {
     private var beep: AVAudioPlayer?
     private var hold: AVAudioPlayer?
+    /// A workout is running: keep a silent stream playing so iOS lets the app run in the background.
+    private var running = false
+    /// "Lower music" is in effect: the session also ducks other apps' audio.
+    private var ducking = false
 
     override init() {
         super.init()
@@ -51,25 +55,36 @@ final class IosCueOutput: NSObject, CueOutput {
     }
 
     func setDuckHold(active: Bool) {
-        if active {
-            guard hold == nil else { return }
-            applySession(duck: true)
-            // Near-inaudible tone (not digital silence) keeps the duck session alive.
-            if let p = player("silence") {
-                p.numberOfLoops = -1
-                p.volume = 1
-                p.play()
-                hold = p
-            }
-        } else {
-            hold?.stop()
-            hold = nil
-            try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
-            applySession(duck: false)
+        guard ducking != active else { return }
+        ducking = active
+        applyHold()
+    }
+
+    func setWorkoutRunning(active: Bool) {
+        guard running != active else { return }
+        running = active
+        applyHold()
+    }
+
+    /// (Re)builds the audio session: a near-silent loop plays while a workout runs (background
+    /// audio) or music is lowered; the session only ducks other audio when `ducking`.
+    private func applyHold() {
+        hold?.stop()
+        hold = nil
+        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+        applySession(duck: ducking)
+        guard running || ducking else { return }
+        // Near-inaudible tone (not digital silence) keeps the session alive.
+        if let p = player("silence") {
+            p.numberOfLoops = -1
+            p.volume = 1
+            p.play()
+            hold = p
         }
     }
 
     func release() {
+        setWorkoutRunning(active: false)
         setDuckHold(active: false)
         beep?.stop()
         beep = nil

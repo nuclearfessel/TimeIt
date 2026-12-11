@@ -3,6 +3,7 @@ import TimeItCore
 
 @main
 struct TimeItApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @StateObject private var model = AppModel()
 
     init() {
@@ -15,6 +16,28 @@ struct TimeItApp: App {
     var body: some Scene {
         WindowGroup {
             RootView().environmentObject(model)
+        }
+    }
+}
+
+/// Only the run screen may rotate; every other screen stays portrait.
+final class AppDelegate: NSObject, UIApplicationDelegate {
+    static var orientationMask: UIInterfaceOrientationMask = .portrait
+
+    func application(
+        _ application: UIApplication,
+        supportedInterfaceOrientationsFor window: UIWindow?
+    ) -> UIInterfaceOrientationMask {
+        Self.orientationMask
+    }
+
+    /// Run screen: portrait and landscape follow the device. Elsewhere: portrait only.
+    static func setRunScreen(_ running: Bool) {
+        orientationMask = running ? .allButUpsideDown : .portrait
+        guard let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first else { return }
+        scene.windows.first?.rootViewController?.setNeedsUpdateOfSupportedInterfaceOrientations()
+        if !running {
+            scene.requestGeometryUpdate(.iOS(interfaceOrientations: .portrait)) { _ in }
         }
     }
 }
@@ -83,6 +106,7 @@ struct RootView: View {
         #if DEBUG
         .onAppear { applyHarness() }
         #endif
+        .onChange(of: running != nil) { AppDelegate.setRunScreen($0) }
         .environment(\.timeIt, scheme)
         .preferredColorScheme(app.isDark ? .dark : .light)
     }

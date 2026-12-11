@@ -22,6 +22,13 @@ interface CueOutput {
      * ducks other apps' audio for the whole running workout.
      */
     fun setDuckHold(active: Boolean)
+
+    /**
+     * True while a workout is running (not paused/finished). Platforms use it to keep the
+     * timer and its cues alive with the screen locked or another app in front
+     * (Android foreground service, iOS background audio).
+     */
+    fun setWorkoutRunning(active: Boolean) {}
 }
 
 class CueController(
@@ -59,14 +66,16 @@ class CueController(
     /** Call when the run is running (start/resume) or not (pause/stop/finished). */
     fun setWorkoutActive(active: Boolean) {
         workoutActive = active
+        output.setWorkoutRunning(active)
         syncDuckHold()
     }
 
-    /** Re-evaluate the duck hold after the Lower music setting changes. */
+    /** Re-evaluate the duck hold after Lower music, Alert sounds or a beep slider changes. */
     fun onSettingsChanged() = syncDuckHold()
 
     private fun syncDuckHold() {
-        val want = workoutActive && settings().lowerMusicDuringWorkout
+        val s = settings()
+        val want = workoutActive && s.lowerMusicDuringWorkout && s.hasAudibleBeeps
         if (want != duckHoldOn) {
             duckHoldOn = want
             output.setDuckHold(want)

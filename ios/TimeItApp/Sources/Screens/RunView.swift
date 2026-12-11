@@ -73,6 +73,7 @@ struct RunView: View {
         .preferredColorScheme(.dark) // light status bar over the phase color
         .onChange(of: keepAwake) { UIApplication.shared.isIdleTimerDisabled = $0 }
         .onChange(of: app.settings.lowerMusicDuringWorkout) { _ in model.cuesSettingsChanged() }
+        .onChange(of: app.settings.hasAudibleBeeps) { _ in model.cuesSettingsChanged() }
         .onChange(of: announcement) { message in
             if let message { UIAccessibility.post(notification: .announcement, argument: message) }
         }

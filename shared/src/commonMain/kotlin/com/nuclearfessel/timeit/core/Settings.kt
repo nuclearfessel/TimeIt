@@ -69,7 +69,14 @@ data class Settings(
     val skipLastRest: Boolean = true,
     /** When true, the screen stays awake while a workout run is in progress. */
     val keepScreenOnDuringWorkout: Boolean = false,
-)
+) {
+    /**
+     * True when a workout would actually play start or end beeps. "Lower music" only
+     * applies then: with Alert sounds off, or both beep sliders at 0, nothing is
+     * audible to make room for, so other audio is left alone.
+     */
+    val hasAudibleBeeps: Boolean get() = alertSounds && (startBeepCount > 0 || endBeepCount > 0)
+}
 
 /**
  * Small synchronous key-value store. Android backs it with SharedPreferences and

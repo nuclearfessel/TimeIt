@@ -48,6 +48,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.drawText
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.nuclearfessel.timeit.tokens.TimeItComponent
@@ -228,6 +229,9 @@ fun TimeItSlider(
         }
         val steps = (max - min).coerceAtLeast(1)
         var widthPx by remember { mutableStateOf(0f) }
+        // Value bubble above the thumb while the finger is down (Flutter's slider label).
+        var pressed by remember { mutableStateOf(false) }
+        val measurer = androidx.compose.ui.text.rememberTextMeasurer()
         val insetPx = with(androidx.compose.ui.platform.LocalDensity.current) { 24.dp.toPx() }
         fun setFromX(x: Float) {
             val track = (widthPx - 2 * insetPx).coerceAtLeast(1f)
@@ -242,10 +246,21 @@ fun TimeItSlider(
                 .semantics { stateDescription = "$value" }
                 .then(
                     if (!enabled) Modifier else Modifier
-                        .pointerInput(min, max) { detectTapGestures { setFromX(it.x) } }
+                        .pointerInput(min, max) {
+                            detectTapGestures(
+                                onPress = {
+                                    pressed = true
+                                    tryAwaitRelease()
+                                    pressed = false
+                                },
+                                onTap = { setFromX(it.x) },
+                            )
+                        }
                         .pointerInput(min, max) {
                             detectHorizontalDragGestures(
-                                onDragStart = { setFromX(it.x) },
+                                onDragStart = { pressed = true; setFromX(it.x) },
+                                onDragEnd = { pressed = false },
+                                onDragCancel = { pressed = false },
                                 onHorizontalDrag = { change, _ -> setFromX(change.position.x) },
                             )
                         },
@@ -271,6 +286,24 @@ fun TimeItSlider(
                 )
             }
             drawCircle(thumbColor, radius = 10.dp.toPx(), center = Offset(thumbX, cy))
+            if (pressed) {
+                // Teardrop bubble above the thumb: accent fill, on-accent number.
+                val br = 16.dp.toPx()
+                val bc = Offset(thumbX, cy - 10.dp.toPx() - 6.dp.toPx() - br)
+                drawCircle(active, radius = br, center = bc)
+                val tail = androidx.compose.ui.graphics.Path().apply {
+                    moveTo(thumbX - br * 0.62f, bc.y + br * 0.78f)
+                    lineTo(thumbX + br * 0.62f, bc.y + br * 0.78f)
+                    lineTo(thumbX, cy - 12.dp.toPx())
+                    close()
+                }
+                drawPath(tail, active)
+                val layout = measurer.measure("$value", TimeItType.subtitle.copy(color = colors.onAccent))
+                drawText(
+                    layout,
+                    topLeft = Offset(bc.x - layout.size.width / 2f, bc.y - layout.size.height / 2f),
+                )
+            }
         }
     }
 }

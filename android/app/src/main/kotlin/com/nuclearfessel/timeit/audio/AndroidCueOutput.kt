@@ -5,8 +5,10 @@ import android.media.AudioAttributes
 import android.media.AudioFocusRequest
 import android.media.AudioManager
 import android.media.MediaPlayer
-import android.view.HapticFeedbackConstants
-import android.view.View
+import android.os.Build
+import android.os.VibrationEffect
+import android.os.Vibrator
+import android.os.VibratorManager
 import com.nuclearfessel.timeit.core.AlertTone
 import com.nuclearfessel.timeit.core.CueKind
 import com.nuclearfessel.timeit.core.CueOutput
@@ -18,9 +20,18 @@ import com.nuclearfessel.timeit.core.CueOutput
  * for the whole running workout. Audio failures never stop the timer.
  */
 class AndroidCueOutput(private val context: Context) : CueOutput {
-    /** View used for haptics; set by the screen that is showing. */
+    /** Shown in the ongoing-workout notification (the timer's name). */
     @Volatile
-    var hapticView: View? = null
+    var workoutTitle: String = ""
+
+    private val vibrator: Vibrator? = runCatching {
+        if (Build.VERSION.SDK_INT >= 31) {
+            (context.getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as VibratorManager).defaultVibrator
+        } else {
+            @Suppress("DEPRECATION")
+            context.getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
+        }
+    }.getOrNull()
 
     private val audio = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
     private var beep: MediaPlayer? = null
@@ -74,15 +85,34 @@ class AndroidCueOutput(private val context: Context) : CueOutput {
         }
     }
 
+    /**
+     * Real vibrator pulses (needs the VIBRATE permission). View haptics are skipped by many
+     * phones when "touch feedback" is off and never fire with the screen locked, so a
+     * workout cue uses the vibrator directly, tagged as an alarm so it is not muted.
+     */
     override fun vibrate(kind: CueKind) {
-        // Same view haptics Flutter's HapticFeedback uses on Android.
-        val view = hapticView ?: return
-        val constant = when (kind) {
-            CueKind.Countdown -> HapticFeedbackConstants.VIRTUAL_KEY
-            CueKind.Phase, CueKind.Confirm -> HapticFeedbackConstants.KEYBOARD_TAP
-            CueKind.Complete -> HapticFeedbackConstants.LONG_PRESS
+        val v = vibrator ?: return
+        if (!v.hasVibrator()) return
+        val (ms, amplitude) = when (kind) {
+            CueKind.Countdown -> 40L to 120
+            CueKind.Phase, CueKind.Confirm -> 90L to 200
+            CueKind.Complete -> 400L to 255
         }
-        view.post { runCatching { view.performHapticFeedback(constant) } }
+        runCatching {
+            val effect = VibrationEffect.createOneShot(ms, amplitude)
+            @Suppress("DEPRECATION")
+            v.vibrate(effect, vibrationAttrs)
+        }
+    }
+
+    private val vibrationAttrs = AudioAttributes.Builder()
+        .setUsage(AudioAttributes.USAGE_ALARM)
+        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+        .build()
+
+    /** Keeps the timer alive with the screen off or another app in front (foreground service). */
+    override fun setWorkoutRunning(active: Boolean) {
+        if (active) WorkoutService.start(context, workoutTitle) else WorkoutService.stop(context)
     }
 
     @Synchronized
@@ -111,6 +141,7 @@ class AndroidCueOutput(private val context: Context) : CueOutput {
     }
 
     fun release() {
+        setWorkoutRunning(false)
         setDuckHold(false)
         synchronized(this) {
             beep?.release()
