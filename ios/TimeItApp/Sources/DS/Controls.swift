@@ -180,7 +180,9 @@ struct TimeItSlider: View {
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
+                // Fixed width so the value changing from 1 to 5 never re-wraps the subtitle.
                 TimeItText(text: "\(value)", style: TimeItTextStyles.value, color: titleColor)
+                    .frame(width: 32, alignment: .trailing)
             }
             track
         }

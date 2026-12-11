@@ -7,7 +7,10 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -218,14 +221,23 @@ fun TimeItSlider(
     val thumbColor = Color(p.sliderColorThumb)
     Column(Modifier.fillMaxWidth().alpha(if (enabled) 1f else 0.45f)) {
         Row(verticalAlignment = Alignment.Top) {
-            Column(Modifier.weight(1f)) {
+            Column(Modifier.weight(1f).padding(end = 8.dp)) {
                 BasicText(title, style = TimeItType.body.copy(color = titleColor))
                 if (subtitle != null) {
                     Spacer(Modifier.height(2.dp))
-                    BasicText(subtitle, style = TimeItType.subtitle.copy(color = Color(p.listRowColorSubtitle)))
+                    BasicText(
+                        subtitle,
+                        style = TimeItType.subtitle.copy(
+                            color = Color(p.listRowColorSubtitle),
+                            lineBreak = androidx.compose.ui.text.style.LineBreak.Paragraph, // balanced, no orphan
+                        ),
+                    )
                 }
             }
-            BasicText("$value", style = TimeItType.value.copy(color = titleColor))
+            // Fixed width so the value changing from 1 to 5 never re-wraps the subtitle.
+            Box(Modifier.width(32.dp), contentAlignment = Alignment.TopEnd) {
+                BasicText("$value", style = TimeItType.value.copy(color = titleColor))
+            }
         }
         val steps = (max - min).coerceAtLeast(1)
         var widthPx by remember { mutableStateOf(0f) }
@@ -246,21 +258,22 @@ fun TimeItSlider(
                 .semantics { stateDescription = "$value" }
                 .then(
                     if (!enabled) Modifier else Modifier
-                        .pointerInput(min, max) {
-                            detectTapGestures(
-                                onPress = {
-                                    pressed = true
-                                    tryAwaitRelease()
-                                    pressed = false
-                                },
-                                onTap = { setFromX(it.x) },
-                            )
+                        // Observe-only (Initial pass, never consumes): the bubble stays up for
+                        // the whole touch, including while the finger drags across steps.
+                        .pointerInput(Unit) {
+                            awaitEachGesture {
+                                awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+                                pressed = true
+                                do {
+                                    val event = awaitPointerEvent(PointerEventPass.Initial)
+                                } while (event.changes.any { it.pressed })
+                                pressed = false
+                            }
                         }
+                        .pointerInput(min, max) { detectTapGestures { setFromX(it.x) } }
                         .pointerInput(min, max) {
                             detectHorizontalDragGestures(
-                                onDragStart = { pressed = true; setFromX(it.x) },
-                                onDragEnd = { pressed = false },
-                                onDragCancel = { pressed = false },
+                                onDragStart = { setFromX(it.x) },
                                 onHorizontalDrag = { change, _ -> setFromX(change.position.x) },
                             )
                         },

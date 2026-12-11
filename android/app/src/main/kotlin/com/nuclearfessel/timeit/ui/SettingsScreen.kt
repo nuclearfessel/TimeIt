@@ -121,7 +121,7 @@ fun SettingsScreen(app: TimeItApplication, onBack: () -> Unit, onGuide: () -> Un
             Spacer(Modifier.height(12.dp))
             TimeItSlider(
                 title = "End beeps",
-                subtitle = "How many short “do”s leading into the end of each phase",
+                subtitle = "How many short beeps lead into the end of each phase",
                 value = s.endBeepCount,
                 min = 0,
                 max = MAX_BEEP_COUNT,

@@ -64,7 +64,7 @@ struct SettingsView: View {
                     Spacer().frame(height: 12)
                     TimeItSlider(
                         title: "End beeps",
-                        subtitle: "How many short “do”s leading into the end of each phase",
+                        subtitle: "How many short beeps lead into the end of each phase",
                         value: Int(s.endBeepCount), min: 0, max: 5, enabled: s.alertSounds,
                         onChange: { repo.setEndBeepCount(value: Int32($0)) }
                     )
