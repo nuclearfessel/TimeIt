@@ -1,6 +1,13 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.compose")
+}
+
+// Single version source shared with iOS: <repo>/version.properties (bumped by scripts/bump_release_version.py).
+val versionProps = Properties().apply {
+    rootProject.file("version.properties").inputStream().use { load(it) }
 }
 
 android {
@@ -9,24 +16,23 @@ android {
 
     defaultConfig {
         applicationId = "com.nuclearfessel.timeit"
-        // Variable Material Symbols (fill / weight axes) need API 26. The
-        // Flutter app's floor is lower, so this is a pending owner decision.
+        // Variable Material Symbols (fill / weight axes) need API 26 (owner kept Android 8+, 2026-12-10).
         minSdk = 26
         targetSdk = 36
-        versionCode = 36
-        versionName = "1.2.3"
+        versionCode = versionProps.getProperty("versionCode").toInt()
+        versionName = versionProps.getProperty("versionName")
     }
 
     buildTypes {
         debug {
-            // Lets the native build sit next to the Flutter app on a device.
+            // Lets the debug build sit next to the real (release) install on a device.
             applicationIdSuffix = ".native"
             versionNameSuffix = "-native"
             resValue("string", "app_name", "TimeIt Native")
         }
         release {
             resValue("string", "app_name", "TimeIt")
-            // Same debug-key signing the Flutter app uses until release signing is set up.
+            // Debug-key signing, same as the Flutter releases, so installs update in place (owner decision 2026-12-10).
             signingConfig = signingConfigs.getByName("debug")
         }
     }

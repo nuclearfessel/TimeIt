@@ -6,7 +6,7 @@ The owner will continue this work in **Cursor**. Cursor reads this `AGENTS.md` a
 
 ## Who and what
 - The owner is a **designer** who wants to create a **new interval timer app for iOS and Android**.
-- **Building has started** (owner asked 2026-11-13). App code lives in `app/` on branch `feature/flutter-interval-timer`. Keep research docs; do not invent scope beyond what the owner decided.
+- **Building has started** (owner asked 2026-11-13). App code is native (`android/`, `ios/`, `shared/`); the retired Flutter app lives only at tag `flutter-final`. Keep research docs; do not invent scope beyond what the owner decided.
 - Local folder: `D:\ClaudeLocalExperiments\TimeIt` (Windows). GitHub: public repo `nuclearfessel/TimeIt`, branch `main`.
 
 ## Owner's instructions (verbatim intent)
@@ -25,7 +25,7 @@ The owner will continue this work in **Cursor**. Cursor reads this `AGENTS.md` a
 12b. **Rounds model (owner, 2026-11-14):** both modes use the word **rounds** (not cycles). Advanced: each round has its **own** phase stack; rounds run in order and may differ from one another.
 13. **Monetization (2026-11-14):** none — **completely free**.
 14. **Apple Watch / Wear OS:** **never** (covered by iOS + Android only).
-15. **Orientation (2026-11-14, superseded 2026-12-10 for the native apps):** was "landscape and portrait for all functions". **Now (owner, 2026-12-10): only the Run screen rotates** (portrait and landscape); Home, Settings, Guide and the editors stay portrait. The Flutter app in `app/` is frozen and still rotates everywhere.
+15. **Orientation (2026-11-14, superseded 2026-12-10 for the native apps):** was "landscape and portrait for all functions". **Now (owner, 2026-12-10): only the Run screen rotates** (portrait and landscape); Home, Settings, Guide and the editors stay portrait. The retired Flutter app rotated everywhere.
 16. **Reference board fonts:** Hepta Slab + Plus Jakarta Sans (owner: done / required).
 
 ## Decisions so far
@@ -34,7 +34,7 @@ The owner will continue this work in **Cursor**. Cursor reads this `AGENTS.md` a
 - Fonts as above. Hepta Slab and Plus Jakarta Sans are already installed on the owner's Windows machine (user fonts).
 - Reference apps: Seconds (iOS and Android), Intervals Pro (iOS), Allez (Android).
 - Platforms: **iOS and Android only.** No web, desktop, Watch, Wear, or anything else.
-- Tech: **Flutter** (one codebase → iOS + Android phone apps).
+- Tech: **native** — Kotlin/Compose (Android), Swift/SwiftUI (iOS), shared Kotlin Multiplatform core (`shared/`). Replaced Flutter at the 2026-12 cutover (owner decision 2026-12-09).
 - Repo visibility: **public**. Site/guide via GitHub Pages from `docs/`.
 - Monetization: free — no Pro, lifetime, or subscription.
 - Orientation (native apps, owner 2026-12-10): only the Run screen rotates; every other screen is locked to portrait.
@@ -49,7 +49,7 @@ _(none — confirm tone after start/end beep trains shipped; spoken phase names 
 - Be honest about evidence: separate what was verified, what is secondary or inferred, and what is unknown. Say when something was not tested hands-on.
 - Pronouns: the owner's are not stated; use they/them.
 - Keep answers concise and plain.
-- **Emulator (owner, 2026-12-06):** Android emulator is for **smoke-testing the TimeIt app only** (`app/`). Never run the DS gallery on the emulator — gallery previews stay on Windows (or other desktop).
+- **Emulator (owner, 2026-12-06):** Android emulator is for **smoke-testing the TimeIt app only** (`android/`). Never run the DS gallery on the emulator — gallery previews stay on Windows (or other desktop).
 
 ## Workflow trigger phrases (owner, 2026-11-14)
 Full detail: `.cursor/rules/workflow-triggers.mdc`.
@@ -59,13 +59,13 @@ Full detail: `.cursor/rules/workflow-triggers.mdc`.
 
 ## Native rewrite (owner, 2026-12-09) — in progress on `feature-update-fixes`
 - **Decision:** leave Flutter. Build a native **Kotlin (Jetpack Compose)** Android app and a native **Swift (SwiftUI)** iOS app that share one **Kotlin Multiplatform core** (`shared/`: models, JSON v1, timer engine, cue policy, settings, timer list logic). Both apps must **look and behave identically** — no functionality drift, no platform-default controls where TimeIt has its own component.
-- **This supersedes** instruction 12 ("one tech stack, not separate native codebases") and the Flutter tech note **once the cutover ships**. Until then the Flutter app in `app/` is the shipping app and the visual/behavioral reference.
+- **This supersedes** instruction 12 ("one tech stack, not separate native codebases"). **Cutover prepared (2026-12-10):** `app/` (Flutter) is removed from the branch; it is recoverable at tag `flutter-final`. It ships as soon as the owner says `Go!`.
 - Plan: `.cursor/plans/native_rewrite_plan_*.plan.md` (phases 0–7, parity mechanisms, rollback). Safety anchors: tag `flutter-final` and branch `flutter-legacy` (both = v1.2.3). Cutover (removing Flutter, shipping native under `com.nuclearfessel.timeit`) is the only hard-to-undo step and comes last.
 - Parity rules: one token source (`foundations.tokens.json` → generated Kotlin + Swift), a written spec per component/screen, Flutter reference screenshots, shared behavior vectors from the Dart models (`tools/parity/gen_vectors.dart` → `ParityVectors.kt`), and no feature merges unless both apps have it.
 - Keep the saved-data format at **v1** (same keys and JSON shape) so installs upgrade in place and a rollback still reads user data.
 - Windows can build/test the Kotlin core (`gradlew :shared:jvmTest`) and Android; the iOS framework and SwiftUI app only build on the GitHub Mac runner.
 - **Figma over Flutter accidents (owner, 2026-12-10):** where the shipping Flutter app deviates from Figma by accident, the native apps follow Figma and the case is listed for the owner. First case: switch track is **52x32** (Flutter renders ~45x28 because a 60x40 Material Switch is scaled into a 52x32 box). Text uses Flutter's inherited Material defaults (0.25 tracking, 1.43 line height) because the Flutter app relies on them everywhere; see tools/parity/compare_android.py for the side-by-side parity sheets.
-- **Native TestFlight (owner, 2026-12-10):** `.github/workflows/ios-native-testflight.yml` + `ios/TimeItApp/fastlane` sign and upload the native app under the real id `com.nuclearfessel.timeit` (same secrets as the Flutter workflow). It runs only for tag `native-beta-<x.y.z>-<build>` or manually, never for `v*`. First upload: `native-beta-1.2.3-37` (run 48666118616, succeeded after one retry for an Apple 500). Native is universal (iPhone+iPad, `UIRequiresFullScreen`) to match the Flutter app; deployment target is iOS 16 vs Flutter's 15 (open decision).
+- **Native TestFlight (owner, 2026-12-10):** `.github/workflows/ios-testflight.yml` (the only iOS workflow now) + `ios/TimeItApp/fastlane` sign and upload the native app under the real id `com.nuclearfessel.timeit` (same secrets as the Flutter workflow). It runs for tag `native-beta-<x.y.z>-<build>`, for release tags `v<versionName>` (version read from `version.properties`) and manually. First upload: `native-beta-1.2.3-37` (run 48666118616, succeeded after one retry for an Apple 500). Native is universal (iPhone+iPad, `UIRequiresFullScreen`) to match the Flutter app; deployment target iOS 16 / Android minSdk 26 and iPad support are **decided (owner, 2026-12-10): keep**. Android release stays signed with the debug keystore (owner decision) so it upgrades Flutter installs in place (verified on emulator: 1.2.3 Flutter → native, data kept).
 - **Device feedback (owner, 2026-12-10, OnePlus 15 / Android 17 and iPad A16 / iOS 27.2.1, native build 38):** (1) vibration must work (Android now uses the real `Vibrator` + `VIBRATE`; iPad has no Taptic Engine so vibration cannot be tested there, only on iPhone); (2) the workout keeps running with the screen locked or another app in front (Android foreground service `WorkoutService` + wake lock + notification; iOS `UIBackgroundModes: audio` with the silent loop playing for the whole run); (3) run-only rotation; (4) the alert-sound sliders show the value bubble above the thumb while pressed; (5) **Lower music during workout** only ducks when beeps can actually play (`Settings.hasAudibleBeeps`: Alert sounds on and Start or End beeps above 0). Not yet verified on a device after these changes.
 - Out of scope until the owner says: Live Activity, widgets, AlarmKit, foreground service (parity only).
 - **Status (2026-12-10):** all screens (Home, Run, Settings, Editor simple/advanced, Guide) are written on both platforms. Android is smoke-tested on the emulator; the iOS app compiles in CI and has been launched on the CI simulator (screens, menu, sheets, dialog, snackbar captured via debug flags `-timeit-theme/-seed/-route/-open`; artifact `ios-simulator-screenshots`) but has **never been run on a physical device**. An XCUITest suite (`ios/TimeItApp/UITests`, 17 tests, runs in CI on the simulator, all green as of d0f74f9) covers Home (new/rename/duplicate/delete/reorder), Run (start/pause/reset), Editor (stepper, typed duration, phases, rounds), Settings and Guide; it found and fixed a real bug (delete-confirm did nothing). Audio, haptics and wheel scrolling are still untested on iOS. SwiftUI gotcha: PreferenceKey-based size measuring inside hidden/opacity-0 views did not report; measure with `GeometryReader` + `onAppear`/`onChange`. Shared Guide text lives in shared/.../GuideContent.kt. Kotlin/Native gotchas: Objective-C reserves the 
@@ -73,7 +73,7 @@ ew… prefix (use make… in IosBridge.kt); Swift matches Kotlin enums by .name 
 
 ## Design system ops (owner, 2026-12-05)
 - **Ops kit (vendored):** `design-system-ops/` — snapshot of [`nuclearfessel/design-system-ops`](https://github.com/nuclearfessel/design-system-ops). Site: https://nuclearfessel.github.io/design-system-ops/. For DS work, follow `design-system-ops/AGENTS.md` + `design-system-ops/playbook/`.
-- **Coded DS home:** `packages/timeit_ds/` — Flutter Foundations + Components (target for setup / contracts / Check!). Not a separate GitHub repo.
+- **Coded DS home:** `packages/timeit_ds/` — Flutter Foundations + Components (kept as-is, owner 2026-12-10; the native apps use the same tokens via `foundations.tokens.json`; no consumer lane since `app/` is gone) (target for setup / contracts / Check!). Not a separate GitHub repo.
 - **Figma:** Foundations `jr4P6fM9lFaP3hBpxiA2sL`; Components `Od2k1UKepsn9MCVPH6nyiu`.
 - **Figma Components layout (owner):** Showcase ↔ Documentation packing must **mirror** on every page (same row×column layout). Cards = 1-column both sides. Showcase + README frames use **16px** corner radius. No local token/style ownership in Components — Foundations only. New components need showcase + component description + README card. Full detail: `.cursor/rules/design-system-ops.mdc`.
 - **Command precedence:** Product **`New!` / `Go!` / `implement`** still mean TimeIt app ship/branch (`.cursor/rules/workflow-triggers.mdc`). DSO’s Check! / New! / Go! apply only when the owner is clearly operating the **design system** (`packages/timeit_ds` or the ops kit itself). If ambiguous, ask — do not run DSO ship on the app, or app TestFlight on the DS package alone.
@@ -88,7 +88,7 @@ ew… prefix (use make… in IosBridge.kt); Swift matches Kotlin enums by .name 
 
 ## Project contents
 - `README.md`: public app overview (no open-questions list).
-- `app/`: Flutter app (iOS + Android).
+- `android/`, `ios/`, `shared/`: native apps and the Kotlin core. `version.properties`: single version source. `tools/parity/`: parity tools (see its README).
 - `packages/timeit_ds/`: coded design system (Flutter) — Foundations + Components for the app to consume.
 - `design-system-ops/`: vendored ops kit (AGENTS + playbook + setup/Check! CLIs).
 - `docs/index.html` + `docs/guide.html` + `docs/site.css`: site + guide (phase-band layout, distinct from Shopped/EncodeIt). Publish like the other apps: `main` → `/docs`.
@@ -131,13 +131,13 @@ ew… prefix (use make… in IosBridge.kt); Swift matches Kotlin enums by .name 
 - Helper: `scripts/install-device.ps1` (Windows) / `scripts/install-device.sh` (macOS/Linux). Detects an existing install and uses update vs install accordingly (`adb install -r` on Android; `ideviceinstaller` on iOS when available).
 
 ## TestFlight / App Store Connect (2026-11-14)
-- Bundle id: `com.nuclearfessel.timeit`. Fastlane: `app/ios/fastlane` (`testflight_release`). Workflow: `.github/workflows/ios-testflight.yml` on `macos-latest`.
+- Bundle id: `com.nuclearfessel.timeit`. Fastlane: `ios/TimeItApp/fastlane` (`native_testflight`). Workflow: `.github/workflows/ios-testflight.yml` on `macos-latest`.
 - Repo secrets (already set on `nuclearfessel/TimeIt`): `APP_STORE_CONNECT_KEY_ID`, `APP_STORE_CONNECT_ISSUER_ID`, `APP_STORE_CONNECT_PRIVATE_KEY` (`.p8` contents — same Apple account key pattern as Shopped).
 - Fastlane `produce` creates the Developer Portal App ID + Connect app record if missing, then signs, builds IPA, uploads to TestFlight.
 - **`Go!`** publishes a GitHub Release tag → workflow runs → build appears in App Store Connect → TestFlight after Apple processing. No personal Mac required.
 - **Version bump** before tagging: `python scripts/bump_release_version.py --write` (Shopped scheme — see Workflow trigger phrases).
-- GitHub Release Android assets must be named `TimeIt-IntervalTimer-<version>.apk` / `.aab` (e.g. `TimeIt-IntervalTimer-1.1.0.apk`), not Flutter’s `app-release.*`.
+- GitHub Release Android assets must be named `TimeIt-IntervalTimer-<version>.apk` / `.aab` (e.g. `TimeIt-IntervalTimer-1.1.0.apk`), s’s `app-release.*`.
 - Skip with owner scope: `docs only` / `no release builds` / `no TestFlight`.
 
 ## Suggested next steps
-_(none — v1.2.0 shipped; Settings About version now follows `PackageInfo` / pubspec)_
+_Say `Go!` to ship the native cutover as 1.2.4+41 (merge, release, TestFlight). iPhone-only checks (iOS vibration, iOS background run) are still untested._

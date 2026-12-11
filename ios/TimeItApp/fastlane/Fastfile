@@ -4,7 +4,7 @@ require "securerandom"
 default_platform(:ios)
 
 # Native (SwiftUI + Kotlin Multiplatform) TimeIt. Same App Store Connect app, bundle id,
-# API-key secrets and signing approach as app/ios/fastlane (the Flutter pipeline).
+# API-key secrets (APP_STORE_CONNECT_*) and cloud signing via the App Store Connect API.
 platform :ios do
   desc "Sign native TimeIt, build an IPA, and upload to TestFlight"
   lane :native_testflight do

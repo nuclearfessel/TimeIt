@@ -138,19 +138,21 @@ TimeIt targets iOS and Android. Check [GitHub Releases](https://github.com/nucle
 </p>
 
 ## Stack
-- Flutter (one codebase → iOS + Android only)
+- Native: Kotlin + Jetpack Compose (Android), Swift + SwiftUI (iOS), one shared Kotlin core (iOS + Android only)
 - Fonts: **Hepta Slab** (digits / headers), **Plus Jakarta Sans** (UI)
 - Brand mark: Interlocking Lanes
 
 ## Run
 ```bash
-cd app
-flutter pub get
-flutter run
+# Android (Windows/macOS/Linux)
+.\gradlew.bat :shared:jvmTest :android:app:assembleDebug
 ```
 
+The iOS app builds on macOS or in CI (`.github/workflows/native-ci.yml`).
+
 ## Repo layout
-- `app/` — Flutter app
+- `android/`, `ios/`, `shared/` — native apps and shared Kotlin core
+- `packages/timeit_ds/` — coded design system (tokens + components)
 - `docs/` — GitHub Pages site and guide
 - `docs/assets/timeit/` — public brand assets for Pages
 - `branding/` — full brand package (icons sources, store art, guidelines)

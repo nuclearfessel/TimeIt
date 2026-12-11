@@ -30,13 +30,13 @@ function Resolve-Apk([string]$explicit) {
     return (Resolve-Path $explicit).Path
   }
   $candidates = @(
-    (Join-Path $root "app\build\app\outputs\flutter-apk\app-release.apk"),
-    (Join-Path $root "app\build\app\outputs\flutter-apk\app-debug.apk")
+    (Join-Path $root "android\app\build\outputs\apk\release\app-release.apk"),
+    (Join-Path $root "android\app\build\outputs\apk\debug\app-debug.apk")
   )
   foreach ($c in $candidates) {
     if (Test-Path $c) { return (Resolve-Path $c).Path }
   }
-  throw "No APK found. Build one (flutter build apk) or pass -Apk."
+  throw "No APK found. Build one (gradlew :android:app:assembleRelease) or pass -Apk."
 }
 
 function Install-Android([string]$apkPath) {
