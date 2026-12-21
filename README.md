@@ -152,7 +152,9 @@ The iOS app builds on macOS or in CI (`.github/workflows/native-ci.yml`).
 
 ## Repo layout
 - `android/`, `ios/`, `shared/` — native apps and shared Kotlin core
-- `packages/timeit_ds/` — coded design system (tokens + components)
+- `design-system/` — TimeIt’s token connection to Do-It Suite DS (tokens, not Flutter components)
+- `tools/tokens/` — generate native tokens from the Foundations dump
+- `ios/TimeItDS/` — SwiftUI token package used by the TimeIt app
 - `docs/` — GitHub Pages site and guide
 - `docs/assets/timeit/` — public brand assets for Pages
 - `branding/` — full brand package (icons sources, store art, guidelines)

@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Generate native design tokens (Kotlin + Swift) from the Foundations dump.
 
-Source of truth: packages/timeit_ds/lib/src/tokens/figma/foundations.tokens.json
-(the Figma Foundations export) plus tools/tokens/text-styles.json (composed text
-styles). Figma-only tokens listed in packages/timeit_ds/ds.profile.json are skipped.
+Source of truth: Do-It Suite DS Foundations dump
+(`../Do-It-Suite-DS/lib/src/tokens/figma/foundations.tokens.json` when the sibling
+repo is present, otherwise `design-system/foundations.tokens.json`) plus
+tools/tokens/text-styles.json (composed text styles). Figma-only tokens listed
+in the DS profile or `design-system/figma-only.json` are skipped.
 
     python tools/tokens/gen_tokens.py          # write the generated files
     python tools/tokens/gen_tokens.py --check  # exit 1 if they are stale (CI)
@@ -16,10 +18,29 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-DUMP = ROOT / "packages/timeit_ds/lib/src/tokens/figma/foundations.tokens.json"
-PROFILE = ROOT / "packages/timeit_ds/ds.profile.json"
+SIBLING_DS = ROOT.parent / "Do-It-Suite-DS"
+SIBLING_DUMP = SIBLING_DS / "lib/src/tokens/figma/foundations.tokens.json"
+SIBLING_PROFILE = SIBLING_DS / "ds.profile.json"
+VENDORED_DUMP = ROOT / "design-system/foundations.tokens.json"
+VENDORED_FIGMA_ONLY = ROOT / "design-system/figma-only.json"
 TEXT_STYLES = ROOT / "tools/tokens/text-styles.json"
 OVERRIDES = ROOT / "tools/tokens/overrides.json"
+
+
+def resolve_dump() -> Path:
+    if SIBLING_DUMP.is_file():
+        return SIBLING_DUMP
+    return VENDORED_DUMP
+
+
+def load_figma_only() -> set[str]:
+    if SIBLING_PROFILE.is_file():
+        profile = json.loads(SIBLING_PROFILE.read_text(encoding="utf-8"))
+        return set(profile.get("tokens", {}).get("figmaOnly", []))
+    data = json.loads(VENDORED_FIGMA_ONLY.read_text(encoding="utf-8"))
+    return set(data.get("figmaOnly", []))
+
+
 OUT_KOTLIN = ROOT / "shared/src/commonMain/kotlin/com/nuclearfessel/timeit/tokens/GeneratedTokens.kt"
 OUT_SWIFT = ROOT / "ios/TimeItDS/Sources/TimeItDS/GeneratedTokens.swift"
 
@@ -112,9 +133,9 @@ def tier_of(coll: str) -> str:
 
 def main() -> int:
     check = "--check" in sys.argv
-    dump = json.loads(DUMP.read_text(encoding="utf-8"))
-    profile = json.loads(PROFILE.read_text(encoding="utf-8"))
-    figma_only = set(profile.get("tokens", {}).get("figmaOnly", []))
+    dump_path = resolve_dump()
+    dump = json.loads(dump_path.read_text(encoding="utf-8"))
+    figma_only = load_figma_only()
     styles = json.loads(TEXT_STYLES.read_text(encoding="utf-8"))["styles"]
 
     tokens = collect(dump)
