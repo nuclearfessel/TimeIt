@@ -20,6 +20,9 @@ __pycache__/
 # scratch screenshots / scripts
 /.tmp/
 
+# Local Android release copies (GitHub Releases hold the published APK/AAB)
+/release-assets/
+
 # Native iOS signing cache / archives (CI only)
 /ios/TimeItApp/fastlane/signing-cache/
 /ios/TimeItApp/build/
