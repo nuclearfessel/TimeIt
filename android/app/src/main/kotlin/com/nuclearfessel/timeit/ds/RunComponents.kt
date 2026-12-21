@@ -17,8 +17,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.nuclearfessel.timeit.tokens.TimeItComponent
 
-// Run-screen pieces drawn on a phase-colored field. Mirrors packages/timeit_ds
-// `TimeItOnChromeButton`, `TimeItProgress(onChrome)` and `TimeItTimerDigits`.
+// Run-screen pieces drawn on a phase-colored field. Mirrors Do-It Suite DS
+// `DoItOnChromeButton`, `DoItProgress(onChrome)` and `DoItTimerDigits`.
 
 enum class TimeItOnChromeButtonVariant { Filled, Outlined }
 

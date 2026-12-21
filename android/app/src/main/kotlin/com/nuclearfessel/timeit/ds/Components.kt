@@ -45,9 +45,9 @@ import com.nuclearfessel.timeit.R
 import com.nuclearfessel.timeit.tokens.TimeItComponent
 import com.nuclearfessel.timeit.tokens.TimeItPrimitive
 
-// Compose build of the TimeIt design system. Names, sizes and colors follow the
-// Flutter package (packages/timeit_ds) and the generated tokens, so both apps
-// match. Controls are TimeIt's own, not Material defaults.
+// Compose build of TimeIt's design-system connection. Names, sizes and colors follow
+// Do-It Suite DS and the generated tokens, so both apps match. Controls are TimeIt's
+// own, not Material defaults.
 
 /** Radius of buttons, FAB, icon buttons and fields (semantic `radius/control`). */
 val TimeItControlShape: Shape = RoundedCornerShape(TimeItPrimitive.radiusMd.dp)

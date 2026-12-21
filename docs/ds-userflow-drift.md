@@ -6,7 +6,7 @@ Prioritized after the 2026-12-06 Stepper pass. **App** (`app/` + docs screenshot
 
 | Item | Status |
 |------|--------|
-| Integer stepper (Rounds card / Times inline) | `TimeItStepper` in `timeit_ds`; catalog specimen; editor uses it |
+| Integer stepper (Rounds card / Times inline) | `DoItStepper` in Do-It Suite DS; catalog specimen; editor uses it |
 | Figma Components `Stepper` (`Layout=Card` / `Inline`) | Inputs page showcase + README |
 | Screen library Simple Rounds bar | Rebuilt as card + nested field (was flat chrome pill) |
 | Screen library Advanced fake top-level Rounds | Removed |

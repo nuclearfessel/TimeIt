@@ -1,6 +1,6 @@
 # Components library ↔ code drift
 
-Audit date: **2026-12-06** (phased rebuild pass). Scope: Figma Components `Od2k1UKepsn9MCVPH6nyiu` masters vs `packages/timeit_ds` + shipping `app/` usage. **App/code is SoT.**
+Audit date: **2026-12-06** (phased rebuild pass). Scope: Figma Components `Od2k1UKepsn9MCVPH6nyiu` masters vs Do-It Suite DS + shipping TimeIt usage. **App/code is SoT.**
 
 Companion: `docs/ds-userflow-drift.md` (product Screen library).
 
