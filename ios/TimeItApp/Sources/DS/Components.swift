@@ -1,9 +1,9 @@
 ﻿import SwiftUI
 import TimeItDS
 
-// SwiftUI build of the TimeIt design system. Names, sizes and colors follow the
-// Flutter package (packages/timeit_ds), the Compose build and the generated
-// tokens, so all three match. Controls are TimeIt's own, not system defaults.
+// SwiftUI build of TimeIt's design-system connection. Names, sizes and colors follow
+// Do-It Suite DS, the Compose build and the generated tokens, so all three match.
+// Controls are TimeIt's own, not system defaults.
 
 let timeItControlRadius = TimeItPrimitive.radiusMd
 
