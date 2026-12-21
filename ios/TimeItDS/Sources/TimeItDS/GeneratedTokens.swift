@@ -322,6 +322,12 @@ public enum TimeItPrimitive {
     public static let fontLineDigits: CGFloat = 72.0
     public static let fontLineDigitsSm: CGFloat = 48.0
     public static let fontLineTight: CGFloat = 1.0
+    public static let fontSize135: CGFloat = 13.5
+    public static let fontSize14: CGFloat = 14.0
+    public static let fontSize16: CGFloat = 16.0
+    public static let fontSize18: CGFloat = 18.0
+    public static let fontSize20: CGFloat = 20.0
+    public static let fontSize26: CGFloat = 26.0
     public static let fontSize2xl: CGFloat = 28.0
     public static let fontSizeDisplay: CGFloat = 72.0
     public static let fontSizeDisplaySm: CGFloat = 48.0
@@ -351,6 +357,8 @@ public enum TimeItPrimitive {
     public static let space7: CGFloat = 24.0
     public static let space8: CGFloat = 32.0
     public static let space9: CGFloat = 40.0
+    public static let spaceFine: CGFloat = 2.0
+    public static let spaceSnug: CGFloat = 6.0
 }
 
 /// Semantic dimensions as Figma exports them (font weights are numeric).
@@ -393,7 +401,11 @@ public enum TimeItComponent {
     public static let dialogPadding: CGFloat = 24.0
     public static let dialogRadius: CGFloat = 8.0
     public static let dropdownBorderWidth: CGFloat = 1.0
+    public static let emptyBody: CGFloat = 14.0
+    public static let emptyBodyLandscape: CGFloat = 13.5
     public static let emptyGap: CGFloat = 16.0
+    public static let emptyHeadline: CGFloat = 26.0
+    public static let emptyHeadlineLandscape: CGFloat = 22.0
     public static let emptyMark: CGFloat = 112.0
     public static let emptyMarkLandscape: CGFloat = 72.0
     public static let emptyPadX: CGFloat = 28.0
@@ -417,8 +429,8 @@ public enum TimeItComponent {
     public static let onChromeGap: CGFloat = 8.0
     public static let onChromeGapWide: CGFloat = 10.0
     public static let onChromeHeight: CGFloat = 56.0
+    public static let onChromeHeightSecondary: CGFloat = 48.0
     public static let onChromeHeightWide: CGFloat = 64.0
-    public static let onChromeSecondaryHeight: CGFloat = 48.0
     public static let phaseBandMinHeight: CGFloat = 120.0
     public static let phaseRowDot: CGFloat = 12.0
     public static let phaseRowPaddingX: CGFloat = 12.0
@@ -444,6 +456,15 @@ public enum TimeItComponent {
     public static let snackbarRadius: CGFloat = 8.0
     public static let switchHeight: CGFloat = 32.0
     public static let switchWidth: CGFloat = 52.0
+}
+
+/// Domain dimensions as Figma exports them (font weights are numeric).
+public enum TimeItDomain {
+    public static let menuItemMinHeight: CGFloat = 48.0
+    public static let menuItemPaddingX: CGFloat = 12.0
+    public static let menuPaddingY: CGFloat = 8.0
+    public static let wheelFontSelected: CGFloat = 28.0
+    public static let wheelFontUnselected: CGFloat = 20.0
 }
 
 public enum TimeItFonts {

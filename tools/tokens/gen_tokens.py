@@ -127,7 +127,15 @@ def resolve(tokens: dict[str, Token], tok: Token, mode: str, depth: int = 0):
     return value
 
 
-def tier_of(coll: str) -> str:
+def tier_of(coll: str) -> str | None:
+    """Map a Foundations collection to a codegen tier.
+
+    Domain collections for other apps are skipped so TimeIt stays native-aligned
+    without pulling ShopIt/MeasureIt one-offs into Kotlin/Swift.
+    """
+    if coll.startswith("4"):
+        # Dump keys look like `4-domain-timeit` (not the Figma display name).
+        return "domain" if "timeit" in coll.lower() else None
     return {"1": "primitive", "2": "semantic", "3": "component"}[coll[0]]
 
 
@@ -142,7 +150,7 @@ def main() -> int:
 
     palette: dict[str, dict[str, int]] = {"Light": {}, "Dark": {}}  # semantic + component colors
     primitive_colors: dict[str, int] = {}
-    dims = {"primitive": {}, "semantic": {}, "component": {}}  # name -> number
+    dims = {"primitive": {}, "semantic": {}, "component": {}, "domain": {}}  # name -> number
     strings: dict[str, str] = {}  # font families (primitive)
     names_seen: dict[str, str] = {}
 
@@ -156,6 +164,9 @@ def main() -> int:
     for tok in tokens.values():
         tier = tier_of(tok.coll)
         slash = "/".join(tok.path)
+        if tier is None:
+            skipped.append(slash)
+            continue
         if slash in figma_only:
             skipped.append(slash)
             continue
@@ -217,7 +228,7 @@ def main() -> int:
     print(
         f"{len(palette_names)} palette colors, {len(primitive_colors)} primitive colors, "
         f"{sum(len(d) for d in dims.values())} dimensions, {len(styles)} text styles; "
-        f"skipped figma-only: {sorted(set(skipped))}"
+        f"skipped (figma-only or other-app domain): {sorted(set(skipped))}"
     )
     return 1 if stale else 0
 
@@ -243,8 +254,13 @@ def render_kotlin(palette, names, primitive_colors, dims, strings, styles) -> st
     L += ["/** Primitive color tier (Figma `1 · Primitive / Color`), 0xAARRGGBB. */", "object TimeItPrimitiveColors {"]
     L += [f"    const val {n}: Long = 0x{v:08X}L" for n, v in sorted(primitive_colors.items())]
     L += ["}", ""]
-    obj = {"primitive": "TimeItPrimitive", "semantic": "TimeItSemantic", "component": "TimeItComponent"}
-    for tier in ("primitive", "semantic", "component"):
+    obj = {
+        "primitive": "TimeItPrimitive",
+        "semantic": "TimeItSemantic",
+        "component": "TimeItComponent",
+        "domain": "TimeItDomain",
+    }
+    for tier in ("primitive", "semantic", "component", "domain"):
         L.append(f"/** {tier.capitalize()} dimensions in dp / sp / px as Figma exports them (font weights are numeric). */")
         L.append(f"object {obj[tier]} {{")
         L += [f"    const val {n}: Double = {kt_num(v)}" for n, v in sorted(dims[tier].items())]
@@ -304,8 +320,13 @@ def render_swift(palette, names, primitive_colors, dims, strings, styles) -> str
     L += ["/// Primitive color tier (Figma `1 · Primitive / Color`), 0xAARRGGBB.", "public enum TimeItPrimitiveColors {"]
     L += [f"    public static let {n}: UInt32 = 0x{v:08X}" for n, v in sorted(primitive_colors.items())]
     L += ["}", ""]
-    obj = {"primitive": "TimeItPrimitive", "semantic": "TimeItSemantic", "component": "TimeItComponent"}
-    for tier in ("primitive", "semantic", "component"):
+    obj = {
+        "primitive": "TimeItPrimitive",
+        "semantic": "TimeItSemantic",
+        "component": "TimeItComponent",
+        "domain": "TimeItDomain",
+    }
+    for tier in ("primitive", "semantic", "component", "domain"):
         L.append(f"/// {tier.capitalize()} dimensions as Figma exports them (font weights are numeric).")
         L.append(f"public enum {obj[tier]} {{")
         L += [f"    public static let {n}: CGFloat = {kt_num(v)}" for n, v in sorted(dims[tier].items())]

@@ -190,7 +190,8 @@ private struct WheelBody: View, Animatable {
                     let isSelected = n == selected
                     TimeItText(
                         text: "\(n + labelOffset)", style: TimeItTextStyles.header,
-                        color: isSelected ? colors.fg : colors.mute, size: isSelected ? 28 : 20
+                        color: isSelected ? colors.fg : colors.mute,
+                        size: isSelected ? TimeItDomain.wheelFontSelected : TimeItDomain.wheelFontUnselected
                     )
                     .frame(height: item)
                     .scaleEffect(x: 1, y: cos(theta))
@@ -205,7 +206,7 @@ private struct WheelBody: View, Animatable {
 }
 
 /// Wheel picker (item extent 40, 160 high, cylinder diameter 1.4x the height).
-/// The selected number is 28 pt, the rest 20. [selected] is the controlled value.
+/// Selected / unselected sizes come from TimeItDomain wheel fonts.
 struct TimeItWheel: View {
     let count: Int
     let selected: Int

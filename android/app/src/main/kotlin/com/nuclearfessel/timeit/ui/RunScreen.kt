@@ -67,6 +67,8 @@ import com.nuclearfessel.timeit.ds.TimeItRunProgress
 import com.nuclearfessel.timeit.ds.TimeItTimerDigits
 import com.nuclearfessel.timeit.ds.TimeItType
 import com.nuclearfessel.timeit.tokens.TimeItComponent
+import com.nuclearfessel.timeit.tokens.TimeItPrimitive
+import com.nuclearfessel.timeit.tokens.TimeItSemantic
 
 /** Run screen: phase-colored field, big digits, up-next strip and controls. */
 @Composable
@@ -158,14 +160,19 @@ fun RunScreen(timer: WorkoutTimer, app: TimeItApplication, onClose: () -> Unit) 
             null -> colors.bg
         }
     }
-    val onBg = Color.White
+    val onBg = colors.onChrome
 
     Column(
         Modifier
             .fillMaxSize()
             .background(bg)
             .windowInsetsPadding(WindowInsets.safeDrawing)
-            .padding(start = 12.dp, top = 8.dp, end = 12.dp, bottom = 12.dp),
+            .padding(
+                start = TimeItSemantic.spaceInsetSm.dp,
+                top = TimeItPrimitive.space2.dp,
+                end = TimeItSemantic.spaceInsetSm.dp,
+                bottom = TimeItSemantic.spaceInsetSm.dp,
+            ),
     ) {
         TimerPane(
             title = timer.name,
@@ -183,10 +190,10 @@ fun RunScreen(timer: WorkoutTimer, app: TimeItApplication, onClose: () -> Unit) 
             onBg = onBg,
             modifier = Modifier.weight(1f),
         )
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(TimeItSemantic.spaceInsetSm.dp))
         val hasNext = state.index + 1 < state.totalSteps && !finished
         UpNext(next = if (hasNext) engine.stepAt(state.index + 1) else null, onBg = onBg)
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(TimeItSemantic.spaceInsetSm.dp))
         Controls(
             status = state.status,
             onBg = onBg,
@@ -301,13 +308,20 @@ private fun ScaleDownCenter(
 
 @Composable
 private fun UpNext(next: IntervalStep?, onBg: Color) {
+    val colors = TimeIt.colors
     val text = if (next == null) "Up next: " else "Up next: ${next.type.label} · ${formatSeconds(next.seconds)}"
     BasicText(
         text,
         modifier = Modifier
             .fillMaxWidth()
-            .background(if (next == null) Color.Transparent else Color.Black.copy(alpha = 0.18f), TimeItControlShape)
-            .padding(horizontal = 12.dp, vertical = 12.dp),
+            .background(
+                if (next == null) Color.Transparent else colors.onChromeInk.copy(alpha = 0.18f),
+                TimeItControlShape,
+            )
+            .padding(
+                horizontal = TimeItSemantic.spaceInsetSm.dp,
+                vertical = TimeItSemantic.spaceInsetSm.dp,
+            ),
         style = TimeItType.runMeta.copy(
             color = onBg.copy(alpha = if (next == null) 0f else 0.9f),
             textAlign = TextAlign.Center,

@@ -77,6 +77,7 @@ import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupPositionProvider
 import androidx.compose.ui.window.PopupProperties
 import com.nuclearfessel.timeit.tokens.TimeItComponent
+import com.nuclearfessel.timeit.tokens.TimeItDomain
 import com.nuclearfessel.timeit.tokens.TimeItPrimitive
 import kotlin.math.ceil
 import kotlin.math.max
@@ -121,7 +122,7 @@ private fun MenuSurface(modifier: Modifier = Modifier, content: @Composable () -
             .background(colors.surfaceElevated, shape)
             .border(BorderStroke(1.dp, colors.line), shape)
             .clip(shape)
-            .padding(vertical = 8.dp),
+            .padding(vertical = TimeItDomain.menuPaddingY.dp),
     ) { content() }
 }
 
@@ -139,9 +140,9 @@ fun TimeItMenuItem(label: String, onClick: () -> Unit, color: Color = TimeIt.col
     Box(
         Modifier
             .fillMaxWidth()
-            .heightIn(min = 48.dp)
+            .heightIn(min = TimeItDomain.menuItemMinHeight.dp)
             .timeItPressable(onClick, RoundedCornerShape(0.dp))
-            .padding(horizontal = 12.dp),
+            .padding(horizontal = TimeItDomain.menuItemPaddingX.dp),
         contentAlignment = Alignment.CenterStart,
     ) {
         BasicText(label, style = TimeItType.body.copy(color = color))

@@ -369,7 +369,11 @@ private fun MiniStrip() {
             ) {
                 BasicText(
                     label,
-                    style = TimeItType.materialBody.copy(color = Color.White, fontWeight = FontWeight.Bold, fontSize = 12.sp),
+                    style = TimeItType.materialBody.copy(
+                        color = TimeIt.colors.onChrome,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = TimeItPrimitive.space3.sp,
+                    ),
                 )
             }
         }

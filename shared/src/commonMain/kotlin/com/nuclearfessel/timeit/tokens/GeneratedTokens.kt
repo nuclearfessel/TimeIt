@@ -309,6 +309,12 @@ object TimeItPrimitive {
     const val fontLineDigits: Double = 72.0
     const val fontLineDigitsSm: Double = 48.0
     const val fontLineTight: Double = 1.0
+    const val fontSize135: Double = 13.5
+    const val fontSize14: Double = 14.0
+    const val fontSize16: Double = 16.0
+    const val fontSize18: Double = 18.0
+    const val fontSize20: Double = 20.0
+    const val fontSize26: Double = 26.0
     const val fontSize2xl: Double = 28.0
     const val fontSizeDisplay: Double = 72.0
     const val fontSizeDisplaySm: Double = 48.0
@@ -338,6 +344,8 @@ object TimeItPrimitive {
     const val space7: Double = 24.0
     const val space8: Double = 32.0
     const val space9: Double = 40.0
+    const val spaceFine: Double = 2.0
+    const val spaceSnug: Double = 6.0
 }
 
 /** Semantic dimensions in dp / sp / px as Figma exports them (font weights are numeric). */
@@ -380,7 +388,11 @@ object TimeItComponent {
     const val dialogPadding: Double = 24.0
     const val dialogRadius: Double = 8.0
     const val dropdownBorderWidth: Double = 1.0
+    const val emptyBody: Double = 14.0
+    const val emptyBodyLandscape: Double = 13.5
     const val emptyGap: Double = 16.0
+    const val emptyHeadline: Double = 26.0
+    const val emptyHeadlineLandscape: Double = 22.0
     const val emptyMark: Double = 112.0
     const val emptyMarkLandscape: Double = 72.0
     const val emptyPadX: Double = 28.0
@@ -404,8 +416,8 @@ object TimeItComponent {
     const val onChromeGap: Double = 8.0
     const val onChromeGapWide: Double = 10.0
     const val onChromeHeight: Double = 56.0
+    const val onChromeHeightSecondary: Double = 48.0
     const val onChromeHeightWide: Double = 64.0
-    const val onChromeSecondaryHeight: Double = 48.0
     const val phaseBandMinHeight: Double = 120.0
     const val phaseRowDot: Double = 12.0
     const val phaseRowPaddingX: Double = 12.0
@@ -431,6 +443,15 @@ object TimeItComponent {
     const val snackbarRadius: Double = 8.0
     const val switchHeight: Double = 32.0
     const val switchWidth: Double = 52.0
+}
+
+/** Domain dimensions in dp / sp / px as Figma exports them (font weights are numeric). */
+object TimeItDomain {
+    const val menuItemMinHeight: Double = 48.0
+    const val menuItemPaddingX: Double = 12.0
+    const val menuPaddingY: Double = 8.0
+    const val wheelFontSelected: Double = 28.0
+    const val wheelFontUnselected: Double = 20.0
 }
 
 object TimeItFonts {

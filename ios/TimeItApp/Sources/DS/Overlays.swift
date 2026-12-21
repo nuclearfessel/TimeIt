@@ -44,8 +44,12 @@ private struct MenuSurface: View {
 
     private func row(_ entry: MenuEntry) -> some View {
         TimeItText(text: entry.label, style: TimeItTextStyles.body, color: entry.color ?? colors.fg)
-            .padding(.horizontal, 12)
-            .frame(maxWidth: width == nil ? nil : .infinity, minHeight: 48, alignment: .leading)
+            .padding(.horizontal, TimeItDomain.menuItemPaddingX)
+            .frame(
+                maxWidth: width == nil ? nil : .infinity,
+                minHeight: TimeItDomain.menuItemMinHeight,
+                alignment: .leading
+            )
             .contentShape(Rectangle())
     }
 
@@ -61,7 +65,7 @@ private struct MenuSurface: View {
                 }
             }
         }
-        .padding(.vertical, 8)
+        .padding(.vertical, TimeItDomain.menuPaddingY)
         .frame(width: width)
         .background(shape.fill(colors.surfaceElevated))
         .overlay(shape.stroke(colors.line, lineWidth: 1))

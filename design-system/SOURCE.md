@@ -13,13 +13,17 @@ TimeIt is native, so the apps mainly consume **tokens** from that system. The Fl
 `tools/tokens/gen_tokens.py` prefers the sibling dump at
 `../Do-It-Suite-DS/lib/src/tokens/figma/foundations.tokens.json` when that repo is present, then falls back to this snapshot.
 
-To refresh the snapshot after a Foundations publish:
+After every Foundations publish, keep CI’s vendored dump hash-matched with the sibling DS dump:
 
 ```bash
 # from Do-It-Suite-DS, after figma_export_tokens + npm run sync:tokens
 copy lib\src\tokens\figma\foundations.tokens.json ..\Timed\design-system\foundations.tokens.json
+# from Timed
 python tools/tokens/gen_tokens.py
+python tools/tokens/gen_tokens.py --check
 ```
+
+`gen_tokens.py` emits `TimeItDomain` from `4-domain-timeit` and skips ShopIt/MeasureIt domain collections. Keep `tools/tokens/overrides.json` extras empty once Foundations carries those values. Composed type lives only in `tools/tokens/text-styles.json` (not the DTCG dump).
 
 Figma libraries: Foundations `jr4P6fM9lFaP3hBpxiA2sL`, Components `Od2k1UKepsn9MCVPH6nyiu`.
 Product user flow stays in TimeIt: `kIMFDhPsFzdv7NhEn4FTWT`.

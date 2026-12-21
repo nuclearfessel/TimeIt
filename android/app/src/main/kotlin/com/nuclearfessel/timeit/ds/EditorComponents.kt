@@ -49,6 +49,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.nuclearfessel.timeit.core.PhaseType
 import com.nuclearfessel.timeit.tokens.TimeItComponent
+import com.nuclearfessel.timeit.tokens.TimeItDomain
 import com.nuclearfessel.timeit.tokens.TimeItPrimitive
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -260,7 +261,11 @@ fun TimeItWheel(count: Int, selected: Int, onSelected: (Int) -> Unit, modifier: 
                 BasicText(
                     "${n + labelOffset}",
                     style = TimeItType.header.copy(
-                        fontSize = if (isSelected) 28.sp else 20.sp,
+                        fontSize = if (isSelected) {
+                            TimeItDomain.wheelFontSelected.sp
+                        } else {
+                            TimeItDomain.wheelFontUnselected.sp
+                        },
                         color = if (isSelected) colors.fg else colors.mute,
                     ),
                 )

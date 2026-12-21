@@ -34,7 +34,7 @@ struct RunView: View {
     }
 
     var body: some View {
-        let onBg = Color.white
+        let onBg = colors.onChrome
         let hasNext = !finished && state.index + 1 < state.totalSteps
         VStack(spacing: 0) {
             TimerPane(
@@ -50,9 +50,9 @@ struct RunView: View {
                 onClose: onClose,
                 onBg: onBg
             )
-            Spacer().frame(height: 12)
+            Spacer().frame(height: TimeItSemantic.spaceInsetSm)
             UpNext(next: hasNext ? model.nextStep() : nil, onBg: onBg)
-            Spacer().frame(height: 12)
+            Spacer().frame(height: TimeItSemantic.spaceInsetSm)
             Controls(
                 status: state.status,
                 onReset: { model.engine.stop() },
@@ -67,7 +67,12 @@ struct RunView: View {
                 onSkip: finished ? nil : { model.engine.skip() }
             )
         }
-        .padding(EdgeInsets(top: 8, leading: 12, bottom: 12, trailing: 12))
+        .padding(EdgeInsets(
+            top: TimeItPrimitive.space2,
+            leading: TimeItSemantic.spaceInsetSm,
+            bottom: TimeItSemantic.spaceInsetSm,
+            trailing: TimeItSemantic.spaceInsetSm
+        ))
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(background.ignoresSafeArea())
         .preferredColorScheme(.dark) // light status bar over the phase color
@@ -188,12 +193,12 @@ private struct UpNext: View {
             text: text, style: TimeItTextStyles.runMeta,
             color: onBg.opacity(next == nil ? 0 : 0.9), alignment: .center
         )
-        .padding(.horizontal, 12)
-        .padding(.vertical, 12)
+        .padding(.horizontal, TimeItSemantic.spaceInsetSm)
+        .padding(.vertical, TimeItSemantic.spaceInsetSm)
         .frame(maxWidth: .infinity)
         .background(
             RoundedRectangle(cornerRadius: timeItControlRadius, style: .continuous)
-                .fill(next == nil ? Color.clear : Color.black.opacity(0.18))
+                .fill(next == nil ? Color.clear : colors.onChromeInk.opacity(0.18))
         )
     }
 }
